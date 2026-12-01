@@ -23,6 +23,7 @@ const { tarjeta, aTexto } = require('../lib/plantillas-salida');
 const inscripcion = require('./inscripcion');
 const { miembrosConAvisos, correoReto, enviarATodos } = require('../lib/avisos');
 const plus = require('../lib/plus');
+const T = require('../lib/talleres');
 const { SALIDA_DIAS, RETOS_GUARDADOS } = require('../lib/fotos-config');
 
 // La misma cuenta que tiene permiso en las reglas de Firestore (crm/firestore.rules)
@@ -209,6 +210,35 @@ exports.handler = async (event, context) => {
     }
 
     // El mismo correo que manda la web al apuntarse, para quien se añade o se mueve desde el CRM
+    // ---------- Invitado a un taller: plaza sin pago, mismo correo de plaza y acceso al manual ----------
+    //  {accion:'invitarTaller', eventId:'taller-<edición>', nombre, apellidos, email, telefono}
+    if (b.accion === 'invitarTaller') {
+      const eventId = String(b.eventId || '');
+      if (!eventId.startsWith('taller-')) return res(400, { error: 'no-es-taller' });
+      const d = await T.datos();
+      const ed = T.edicion(d, eventId.slice('taller-'.length));
+      if (!ed) return res(404, { error: 'edicion' });
+      const datosP = {
+        nombre: T.limpio(b.nombre, 80), apellidos: T.limpio(b.apellidos, 120),
+        email: T.limpio(b.email, 160), telefono: T.limpio(b.telefono, 40), origen: 'invitado',
+      };
+      if (!datosP.nombre || !T.emailValido(datosP.email)) return res(400, { error: 'faltan-datos' });
+      const evRef = await T.eventoTaller(fs, d, ed);
+      const persona = await T.personaPorEmail(fs, datosP);
+      const ya = await fs.collection('signups').where('eventId', '==', evRef.id).where('personId', '==', persona.id).limit(1).get();
+      const suRef = ya.empty ? fs.collection('signups').doc() : ya.docs[0].ref;
+      const token = (!ya.empty && ya.docs[0].data().fichaToken) || T.fichaToken();
+      await suRef.set({
+        personId: persona.id, eventId: evRef.id, status: 'confirmado',
+        origen: 'invitado', invitado: true, pagado: false, importe: 0, fichaToken: token,
+        ...(ya.empty ? { attended: false, createdAt: FieldValue.serverTimestamp() } : {}),
+      }, { merge: true });
+      const okCorreo = await T.correoPlazaTaller({ d, ed, nombre: datosP.nombre, email: datosP.email, invitado: true, ficha: T.urlFicha(suRef.id, token) }).catch(() => false);
+      if (okCorreo) await suRef.update({ confirmacionEnviadaEn: FieldValue.serverTimestamp() });
+      // El manual y el mes de MD+ llegan solos dos días antes del taller (lib/talleres-seguimiento.js)
+      return res(200, { ok: true, correo: !!okCorreo });
+    }
+
     if (b.accion === 'confirmacion') {
       const sRef = fs.collection('signups').doc(String(b.signupId || ''));
       const sSnap = await sRef.get();
@@ -217,6 +247,18 @@ exports.handler = async (event, context) => {
       const pSnap = await fs.collection('people').doc(su.personId).get();
       const p = pSnap.exists ? pSnap.data() : null;
       if (!p || !p.email) return res(400, { error: 'sin-email' });
+      // Talleres: el correo de plaza del taller (no el de las salidas)
+      if (String(su.eventId).startsWith('taller-')) {
+        const d = await T.datos();
+        const ed = T.edicion(d, String(su.eventId).slice('taller-'.length));
+        if (!ed) return res(404, { error: 'edicion' });
+        const token = su.fichaToken || T.fichaToken();
+        if (!su.fichaToken) await sRef.update({ fichaToken: token });
+        const okT = await T.correoPlazaTaller({ d, ed, nombre: p.name || '', email: p.email, invitado: !!su.invitado, regalo: su.origen === 'bono', ficha: T.urlFicha(sSnap.id, token) }).catch(() => false);
+        if (!okT) return res(502, { error: 'correo' });
+        await sRef.update({ confirmacionEnviadaEn: FieldValue.serverTimestamp() });
+        return res(200, { ok: true, email: p.email });
+      }
       const evSnap = await fs.collection('events').doc(su.eventId).get();
       const ev = evSnap.exists ? evSnap.data() : {};
       const salida = await inscripcion._salidaDeEvento(su.eventId, ev);

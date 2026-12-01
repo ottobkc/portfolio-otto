@@ -7,6 +7,8 @@
 //  4. Galerías de clientes: avisos de lo pendiente y borrado de las que llevan un mes caducadas.
 //  5. Día 2 de cada mes: las comisiones de Stripe del mes anterior se apuntan como gasto (lib/comisiones.js).
 //  6. Seguimiento de salida: a quien tiene «vino» marcado, un correo (una vez) con los próximos talleres (lib/embudo.js).
+//  7. Talleres: dos días antes, un mes de MD+ online, el manual y un correo de cómo entrar; y recordatorios
+//     de la ficha previa (semanal; diario la última semana). Ver lib/talleres-seguimiento.js.
 // Si en una ejecución programada no hubiera acceso a la administración de cuentas,
 // no se rompe nada: Otto recibe la lista para hacerlo a mano desde el CRM.
 const { db, FieldValue } = require('../lib/firestore');
@@ -88,6 +90,14 @@ exports.handler = async (event, context) => {
 
   // 4. Galerías de clientes
   try { informe.push(...(await galerias.revisar(fs))); } catch (e) { console.error('galerias', e.message); informe.push('No se han podido revisar las galerías de clientes: ' + e.message); }
+
+  // 7. Talleres: dos días antes, MD+ online + manual + correo; recordatorios de la ficha (lib/talleres-seguimiento.js)
+  try {
+    const r = await require('../lib/talleres-seguimiento').seguimiento(context, fs);
+    if (r.accesos.length) informe.push('Talleres · acceso dado (MD+ online un mes + manual):\n' + r.accesos.join('\n'));
+    if (r.recordatorios.length) informe.push('Talleres · recordatorio de la ficha a:\n' + r.recordatorios.join('\n'));
+    if (r.errores.length) informe.push('Talleres · OJO, revisa:\n' + r.errores.join('\n'));
+  } catch (e) { console.error('talleres', e.message); informe.push('No se ha podido hacer el seguimiento de los talleres: ' + e.message); }
 
   // 6. Seguimiento de las salidas
   try { const t = await require('../lib/embudo').correosPostSalida(fs, FieldValue); if (t) informe.push(t); }

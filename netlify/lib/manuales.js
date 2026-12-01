@@ -1,6 +1,6 @@
 // Manuales web de los talleres (viven en mirardespacio.es/manuales/<id>/).
 // Solo los ve quien tiene el rol "taller-<id>" en su cuenta (o el admin):
-//   - automáticamente, quien paga una plaza de ese taller o canjea un bono de ese taller
+//   - automáticamente, dos días antes del taller, quien tiene plaza (pagada, bono o invitado): lib/talleres-seguimiento.js
 //   - a mano, a quien Otto le dé acceso desde el CRM (Accesos → Manuales de talleres)
 // La protección está en la función edge «socios» de mirardespacio.es (no hay que tocarla). Al añadir un manual nuevo:
 //   1. su carpeta en MirarDespacio/manuales/<id>/

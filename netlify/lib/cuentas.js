@@ -201,6 +201,28 @@ async function darManual(context, email, tallerId) {
 // Invitación a un reto concreto (para quien no es MD+). Si no tiene cuenta, se crea solo con ese reto.
 // No manda el correo de cuenta nueva: el CRM manda uno propio con el reto.
 // Devuelve 'invitado' (cuenta nueva) | 'ya-existe' | 'ya-tenia' | 'es-plus' | 'error'
+// Acceso que va con un taller: Mirar Despacio+ (rol member) + el manual de ese taller, en un solo paso
+// y SIN correos de invitación (el correo lo manda talleres-seguimiento.js, con todo explicado).
+// Devuelve 'invitado' (cuenta nueva) | 'ya-existe' | 'error'
+async function darAccesoTaller(context, email, tallerId) {
+  email = fb.normal(email);
+  if (MODO() === 'doble') {
+    const a = await invitarCon(context, email, 'plus');
+    const m = await darManual(context, email, tallerId);
+    return /^error|sin-identity/.test(a) ? a : m;
+  }
+  try {
+    const d = await cuentaPorEmail(email);
+    const actuales = d ? d.data().roles || [] : [];
+    const roles = actuales.includes('admin') ? actuales : [...rolesPara(actuales, 'plus'), rolManual(tallerId)];
+    await guardar(email, [...new Set([...actuales.filter((r) => r === 'admin'), ...roles])]);
+    return d ? 'ya-existe' : 'invitado';
+  } catch (e) {
+    console.error('darAccesoTaller', e.message);
+    return 'error';
+  }
+}
+
 async function invitarReto(email, retoId, { nombre } = {}) {
   email = fb.normal(email);
   const rol = rolReto(retoId);
@@ -257,6 +279,6 @@ async function usuarioDe(event, context) {
 
 module.exports = {
   MODO, ROLES_ACCESO, rolesPara, rolManual, manualesDe, rolReto, retosDe, accesoDe,
-  listar, porEmail, porId, ponerRoles, invitarCon, darManual, quitarManual, invitarReto, usuarioDe,
+  listar, porEmail, porId, ponerRoles, invitarCon, darManual, darAccesoTaller, quitarManual, invitarReto, usuarioDe,
   guardarEnFirebase, cuentaPorEmail, desdeIdentity, desdeFirestore,
 };

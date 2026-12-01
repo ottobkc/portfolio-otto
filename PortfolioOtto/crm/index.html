@@ -452,6 +452,18 @@
       <button onclick="addToRoster()">Añadir</button>
       </div>
     </details>
+    <details class="card" id="invitarTallerCard" style="display:none;">
+      <summary class="card-title" style="cursor:pointer;margin:0;">+ Invitar a este taller (sin pago)</summary>
+      <div style="margin-top:10px;">
+      <div class="person-meta" style="margin-bottom:8px;">Entra como confirmado con la etiqueta «Invitado», le llega el mismo correo de plaza que a quien paga (con la ficha previa) y, como a todos, dos días antes del taller recibe el manual y un mes de Mirar Despacio+ online. No se apunta ningún ingreso. Ocupa una plaza.</div>
+      <input type="text" id="invNombre" placeholder="Nombre">
+      <input type="text" id="invApellidos" placeholder="Apellidos (opcional)">
+      <input type="email" id="invEmail" placeholder="Email (obligatorio: ahí le llega todo)">
+      <input type="tel" id="invTelefono" placeholder="Teléfono (opcional)">
+      <button onclick="invitarTaller()">Invitar</button>
+      <div class="person-meta" id="invEstado"></div>
+      </div>
+    </details>
     <div class="card-title">Lista (toca el check para pasar lista el día del evento)</div>
     <div id="rosterList"></div>
   </div>
@@ -575,7 +587,7 @@
     <div class="subvista" id="sub-manuales">
     <div class="card">
       <div class="card-title">Manuales de talleres</div>
-      <div class="person-meta">Cada manual solo lo abre quien tiene acceso a ese manual. Se da solo al pagar una plaza o canjear un bono de ese taller; aquí puedes dárselo a mano (acompañantes, invitados…). No depende de MD+: aunque se le acabe el mes, el manual se queda. Si la persona no tiene cuenta, le llega la invitación para crear su contraseña.</div>
+      <div class="person-meta">Cada manual solo lo abre quien tiene acceso a ese manual. Se da solo dos días antes del taller a quien tiene plaza (pagada, regalo o invitado), junto con un mes de MD+ online; aquí puedes dárselo a mano antes o a quien no vaya al taller. No depende de MD+: aunque se le acabe el mes, el manual se queda. Si la persona no tiene cuenta, le llega la invitación para entrar.</div>
       <div class="row" style="margin-top:8px;">
         <input type="email" id="manualEmail" placeholder="Email">
         <select id="manualTaller"></select>
@@ -1989,7 +2001,24 @@ window.openEvent = function(id) {
       .sort((a, b) => b.date.localeCompare(a.date))
       .map(e => `<option value="${e.id}">${escapeHtml(e.name)} — ${e.date}</option>`).join('');
   }
+  document.getElementById('invitarTallerCard').style.display = String(id).startsWith('taller-') ? 'block' : 'none';
+  document.getElementById('invEstado').textContent = '';
   renderRoster();
+};
+
+// Invitado a un taller: plaza sin pago + correo de plaza + manual (función fotos-admin, acción invitarTaller)
+window.invitarTaller = async function() {
+  const v = (id) => document.getElementById(id).value.trim();
+  const datos = { nombre: v('invNombre'), apellidos: v('invApellidos'), email: v('invEmail'), telefono: v('invTelefono') };
+  const est = document.getElementById('invEstado');
+  if (!datos.nombre || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email)) { est.textContent = 'Pon al menos el nombre y un email válido.'; return; }
+  if (!confirm(`¿Invitar a ${datos.nombre} (${datos.email}) a este taller? Le llegará el correo de plaza.`)) return;
+  est.textContent = 'Invitando…';
+  try {
+    const r = await admin({ accion: 'invitarTaller', eventId: currentEventId, ...datos });
+    est.textContent = r.correo ? 'Invitado ✓ · correo de plaza enviado' : 'Invitado ✓ · OJO: no se pudo mandar el correo (reenvíalo con ✉️)';
+    ['invNombre', 'invApellidos', 'invEmail', 'invTelefono'].forEach(id => { document.getElementById(id).value = ''; });
+  } catch (e) { est.textContent = 'Error: ' + e.message; }
 };
 
 // Nombre completo (nombre + apellidos) para mostrar
@@ -2134,7 +2163,7 @@ function renderRoster() {
       div.innerHTML = `
         <div class="attend-check ${s.attended ? 'checked' : ''}" onclick="toggleAttended('${s.id}')">${s.attended ? '✓' : ''}</div>
         <div class="person-main">
-          <div class="person-name">${escapeHtml(nombreCompleto(person))} ${timesAttended > 1 ? `<span class="badge" title="Salidas a las que consta que ha venido (marcadas como asistió)">ha venido ${timesAttended} veces</span>` : ''}</div>
+          <div class="person-name">${escapeHtml(nombreCompleto(person))} ${timesAttended > 1 ? `<span class="badge" title="Salidas a las que consta que ha venido (marcadas como asistió)">ha venido ${timesAttended} veces</span>` : ''} ${s.invitado ? '<span class="badge" style="background:#7a5aa6;" title="Invitado: plaza sin pago">Invitado</span>' : ''}</div>
           <div class="person-meta">${escapeHtml(person.email || '')}${telefonoHtml(person.telefono)}</div>
           ${fichaTallerHtml(s)}
         </div>

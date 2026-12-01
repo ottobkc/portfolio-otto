@@ -182,7 +182,7 @@ function datosEdicion(d, ed) {
   return { t, filas, cal };
 }
 
-async function correoPlazaTaller({ d, ed, nombre, email, regalo, ficha }) {
+async function correoPlazaTaller({ d, ed, nombre, email, regalo, invitado, ficha }) {
   const { t, filas, cal } = datosEdicion(d, ed);
   const html = tarjeta({
     boton: ficha ? { antes: 'Para prepararlo a tu medida, cuéntame en dos minutos qué cámara llevas, tu nivel y qué te gustaría llevarte del taller:', url: ficha, texto: '✍️ Rellenar mi ficha' } : null,
@@ -190,14 +190,20 @@ async function correoPlazaTaller({ d, ed, nombre, email, regalo, ficha }) {
     nombre,
     intro: [regalo
       ? 'Ya has canjeado tu regalo: tienes plaza en el taller. Estos son los datos:'
-      : 'Te confirmo tu plaza en el taller de Mirar Despacio. Estos son los datos:'],
+      : invitado
+        ? 'Vienes invitado al taller de Mirar Despacio: tienes tu plaza y no tienes que pagar nada. Estos son los datos:'
+        : 'Te confirmo tu plaza en el taller de Mirar Despacio. Estos son los datos:'],
     filas,
     calendario: cal,
     cuerpo: [
       'El punto de encuentro exacto y lo que conviene llevar te los mando en un mail unos días antes.',
       'Incluye: ' + esc((t.incluye || []).join(', ').toLowerCase()) + '.',
-      'Si por lo que sea ese día no puedes, avísame cuanto antes: con 7 días o más de antelación te devuelvo el importe o te cambio la fecha; con menos, puedes pasar la plaza a otra fecha o a otra persona.',
-      'El taller necesita un mínimo de ' + (Number(t.minimo) || 4) + ' personas. Si 72 horas antes no se llega, te escribo para que elijas entre otra fecha o la devolución íntegra.',
+      ...(invitado ? [
+        'Si por lo que sea ese día no puedes, avísame cuanto antes para dejarle el sitio a otra persona.',
+      ] : [
+        'Si por lo que sea ese día no puedes, avísame cuanto antes: con 7 días o más de antelación te devuelvo el importe o te cambio la fecha; con menos, puedes pasar la plaza a otra fecha o a otra persona.',
+        'El taller necesita un mínimo de ' + (Number(t.minimo) || 4) + ' personas. Si 72 horas antes no se llega, te escribo para que elijas entre otra fecha o la devolución íntegra.',
+      ]),
     ],
   });
   return enviar({ para: email, asunto: `Tienes plaza · Taller ${t.titulo || ''}, ${fechaLarga(ed.fechaISO, ed.fecha).toLowerCase()}`, html, texto: aTexto(html) });
