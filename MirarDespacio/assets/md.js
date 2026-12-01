@@ -5,6 +5,11 @@
   var menu = document.querySelector('.nav ul');
   if (boton && menu) {
     var ponMenu = function (abrir) {
+      if (abrir) {
+        // El menú empieza justo debajo de la barra, esté donde esté (con la franja de Navidad arriba, la barra baja)
+        var abajo = Math.max(0, Math.round(boton.closest('header, nav, .nav').getBoundingClientRect().bottom));
+        menu.style.top = abajo + 'px'; menu.style.height = 'calc(100dvh - ' + abajo + 'px)';
+      }
       menu.classList.toggle('abierto', abrir);
       boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
       document.documentElement.classList.toggle('menu-abierto', abrir);  // la página de detrás no se mueve
