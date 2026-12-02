@@ -6,12 +6,13 @@
 // Para cambiar una cláusula: edita el texto y SUBE la VERSION (p. ej. '2026-12-b').
 // Para añadir un tipo nuevo (salidas, clientes…): añade una entrada en TIPOS.
 
-const VERSION = '2026-12-a';
+const VERSION = '2026-12-b';
 const CONTACTO = 'info@mirardespacio.es';
 
 // Cláusulas comunes: van en todos los tipos, después de las específicas
 const COMUNES = [
-  'Esta autorización es gratuita y no supone ningún pago para ninguna de las partes. Mirar Despacio no venderá el material ni lo cederá a terceros, y no usará tu imagen o tu voz para publicidad de marcas ni para ningún otro fin comercial distinto de los usos que marques arriba.',
+  'Esta autorización es gratuita y no supone ningún pago para ninguna de las partes. Mirar Despacio no cederá el material a terceros, y no usará tu imagen o tu voz para publicidad de marcas ni para ningún otro fin comercial distinto de los usos que marques arriba.',
+  'Ninguna de las partes podrá vender las fotografías objeto de esta autorización, salvo acuerdo previo entre ambas.',
   `Puedes retirar esta autorización cuando quieras escribiendo a ${CONTACTO}. Se retirará el contenido de las plataformas propias de Mirar Despacio en un máximo de 15 días. La retirada no afecta a los usos ya realizados ni a las copias que terceros hayan descargado o compartido antes.`,
   `Tu imagen y tu voz son datos personales. El responsable de su tratamiento es Otto Kolschinske Castro y la finalidad es la que describe este documento, con base en tu consentimiento. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${CONTACTO}, y reclamar ante la Agencia Española de Protección de Datos. Se guardan tu nombre, tu correo, tu firma y la fecha de la firma como justificante de este consentimiento.`,
 ];
@@ -46,7 +47,6 @@ const TIPOS = {
     usos: [
       { id: 'web-redes', obligatorio: true, texto: 'Mostrar la fotografía en la web y en las redes sociales de Otto Kols y de Mirar Despacio.' },
       { id: 'concursos', obligatorio: false, texto: 'Presentarla a exposiciones, concursos y publicaciones (en papel o en pantalla).' },
-      { id: 'copias', obligatorio: false, texto: 'Vender copias impresas de la fotografía.' },
     ],
     especificas: [
       'Si quieres ver la fotografía antes de que se publique, pídesela a Otto por correo y te la enviará. No se publicará con tu nombre salvo que lo pidas tú.',
