@@ -150,7 +150,7 @@
     pagina = p;
     $('titulo').textContent = p.titulo;
     if (p.marca && p.marca !== 'Mirar Despacio') {
-      var lg = document.querySelector('.logo'); if (lg) lg.hidden = true;
+      var lg = document.querySelector('.logo'); if (lg) { lg.src = 'https://ottokols.es/assets/logo/otto-kols-nombre-negro.svg'; lg.alt = p.marca; lg.style.width = '190px'; }
       document.title = 'Autorización · ' + p.marca;
       var pie = document.querySelector('footer'); if (pie) pie.firstChild.textContent = p.marca + ' · ';
     }
