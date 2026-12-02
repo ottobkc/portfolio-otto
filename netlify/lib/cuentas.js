@@ -278,7 +278,7 @@ async function usuarioDe(event, context) {
 }
 
 module.exports = {
-  MODO, ROLES_ACCESO, rolesPara, rolManual, manualesDe, rolReto, retosDe, accesoDe,
+  ADMIN, MODO, ROLES_ACCESO, rolesPara, rolManual, manualesDe, rolReto, retosDe, accesoDe,
   listar, porEmail, porId, ponerRoles, invitarCon, darManual, darAccesoTaller, quitarManual, invitarReto, usuarioDe,
   guardarEnFirebase, cuentaPorEmail, desdeIdentity, desdeFirestore,
 };

@@ -6,5 +6,6 @@ Disallow: /cuaderno/
 Disallow: /retos/
 Disallow: /manuales/
 Disallow: /subir/
+Disallow: /autorizacion/
 
 Sitemap: https://mirardespacio.es/sitemap.xml

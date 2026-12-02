@@ -379,6 +379,7 @@
     <button class="item" data-tab="tienda"><span class="ico">◫</span>Tienda <span id="tiendaPendientes" class="badge" style="display:none" title="Pedidos por preparar"></span></button>
     <button class="item" data-tab="regalos"><span class="ico">✧</span>Regalos</button>
     <button class="item" data-tab="suscriptores"><span class="ico">✉</span>Suscriptores</button>
+    <button class="item" data-tab="autorizaciones"><span class="ico">✎</span>Autorizaciones</button>
     <button class="item" data-tab="resenas"><span class="ico">★</span>Reseñas</button>
     <div class="pie">
       <button class="tema" id="botonTema" type="button" onclick="cambiarTema()"></button>
@@ -754,6 +755,27 @@
     <div id="suscList"></div>
   </div>
 
+  <!-- AUTORIZACIONES de uso de imagen y voz (firma desde el móvil de la otra persona) -->
+  <div class="view" id="view-autorizaciones">
+    <div class="card">
+      <div class="card-title">Nueva autorización</div>
+      <div class="person-meta">Creas un enlace, se lo enseñas como QR o se lo mandas, y la persona lee, marca y firma con el dedo desde su móvil. Tú ves aquí la firma y a ella le llega una copia por correo.</div>
+      <select id="autTipo" onchange="autCampos()" style="margin-top:12px;">
+        <option value="podcast">Aparición en el pódcast</option>
+        <option value="calle">Fotografía callejera</option>
+      </select>
+      <div id="autCampos"></div>
+      <div class="row">
+        <input type="text" id="autNombre" placeholder="Nombre (opcional: sale ya escrito)" maxlength="80">
+        <input type="email" id="autEmail" placeholder="Correo (opcional)" maxlength="120">
+      </div>
+      <button onclick="crearAutorizacion()" id="autCrear">Crear enlace</button>
+      <div class="copy-hint" id="autHint"></div>
+      <div id="autNueva"></div>
+    </div>
+    <div id="autLista"></div>
+  </div>
+
   <!-- RESEÑAS (textos de opiniones de Google que la API no da) -->
   <div class="view" id="view-resenas">
     <div class="card">
@@ -803,6 +825,7 @@
 </main>
 </div>
 
+<script src="/assets/qrcode.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -982,6 +1005,7 @@ const TITULOS = {
   contabilidad: ['Contabilidad', 'Facturas, cobros, gastos y suscripciones'], tienda: ['Tienda', 'Productos, stock y pedidos'],
   regalos: ['Regalos', 'Bonos regalo vendidos: talleres y Mirar Despacio+'],
   suscriptores: ['Suscriptores', 'Quién ha pedido la guía gratis'],
+  autorizaciones: ['Autorizaciones', 'Uso de imagen y voz: firma con enlace o QR'],
   resenas: ['Reseñas', 'Textos de opiniones de Google para las webs'],
 };
 document.querySelectorAll('[data-tab]').forEach(t => {
@@ -1028,6 +1052,7 @@ window.showTab = function(name) {
   if (name === 'tienda') cargarModulos().then(([, t]) => t.mostrar());
   if (name === 'regalos') renderBonos();
   if (name === 'suscriptores') cargarSuscriptores();
+  if (name === 'autorizaciones') cargarAutorizaciones();
   if (name === 'resenas') cargarResenas();
 };
 
@@ -1619,6 +1644,116 @@ window.csvSuscriptores = function() {
   const blob = new Blob(['\ufeff' + filas.map(r => r.map(q).join(';')).join('\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = document.getElementById('suscLista').value === 'suscriptores_ok' ? 'suscriptores-poses-ottokols.csv' : 'suscriptores-guia.csv'; a.click();
 };
+
+// ---------- AUTORIZACIONES (uso de imagen y voz) ----------
+const AUT_CAMPOS = {
+  podcast: [['episodio', 'Episodio o fecha de la grabación (ej. Episodio 3 · 30 de noviembre de 2026)']],
+  calle: [['lugar', 'Dónde se hizo la foto (ej. Malasaña, Madrid)'], ['fecha', 'Cuándo']],
+};
+const AUT_ESTADO = { pendiente: ['pendiente', '#b58a2a'], firmada: ['firmada', '#5a7a5d'], revocada: ['retirada', '#b5463a'], caducada: ['caducada', '#8a8378'] };
+async function autLlamar(cuerpo) {
+  const token = await auth.currentUser.getIdToken();
+  const r = await fetch('/.netlify/functions/autorizacion', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(cuerpo),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ('error ' + r.status));
+  return j;
+}
+window.autCampos = function() {
+  const tipo = document.getElementById('autTipo').value;
+  document.getElementById('autCampos').innerHTML = (AUT_CAMPOS[tipo] || []).map(([id, ph]) =>
+    `<input type="text" id="autC_${id}" placeholder="${escapeHtml(ph)}" maxlength="120" style="margin-top:10px;">`).join('');
+  if (tipo === 'calle') document.getElementById('autC_fecha').value = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+function autQR(url, el) {
+  try {
+    const q = qrcode(0, 'M'); q.addData(url); q.make();
+    el.innerHTML = q.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
+    const svg = el.querySelector('svg'); if (svg) { svg.style.width = '100%'; svg.style.maxWidth = '260px'; svg.style.height = 'auto'; svg.style.background = '#fff'; svg.style.borderRadius = '8px'; }
+  } catch (e) { el.textContent = 'No se ha podido dibujar el QR'; }
+}
+function autBloqueEnlace(url) {
+  return `<div style="margin-top:14px;">
+    <input type="text" readonly value="${escapeHtml(url)}" onclick="this.select()" style="margin-bottom:8px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button onclick="autCopiar('${escapeHtml(url)}', this)">Copiar enlace</button>
+      ${navigator.share ? `<button class="secondary" onclick="autCompartir('${escapeHtml(url)}')">Compartir…</button>` : ''}
+    </div>
+    <div class="qr" style="margin-top:14px;"></div>
+    <div class="person-meta" style="margin-top:6px;">Enséñale el QR para que lo escanee con la cámara de su móvil.</div>
+  </div>`;
+}
+window.autCopiar = async function(url, btn) {
+  try { await navigator.clipboard.writeText(url); const t = btn.textContent; btn.textContent = 'Copiado ✓'; setTimeout(() => btn.textContent = t, 1800); } catch (e) { prompt('Copia el enlace:', url); }
+};
+window.autCompartir = function(url) { navigator.share({ title: 'Autorización de uso de imagen', url }).catch(() => {}); };
+window.crearAutorizacion = async function() {
+  const tipo = document.getElementById('autTipo').value, hint = document.getElementById('autHint'), btn = document.getElementById('autCrear');
+  const contexto = {};
+  (AUT_CAMPOS[tipo] || []).forEach(([id]) => { contexto[id] = document.getElementById('autC_' + id).value.trim(); });
+  btn.disabled = true; hint.textContent = 'Creando…';
+  try {
+    const r = await autLlamar({ accion: 'crear', tipo, contexto, nombre: document.getElementById('autNombre').value.trim(), email: document.getElementById('autEmail').value.trim() });
+    hint.textContent = `Listo. El enlace vale ${r.horas >= 48 ? Math.round(r.horas / 24) + ' días' : r.horas + ' horas'}.`;
+    const cont = document.getElementById('autNueva'); cont.innerHTML = autBloqueEnlace(r.url); autQR(r.url, cont.querySelector('.qr'));
+    cargarAutorizaciones(true);
+  } catch (e) { hint.textContent = 'Error: ' + e.message; }
+  btn.disabled = false;
+};
+let autorizaciones = [];
+window.cargarAutorizaciones = async function(sinTocarFormulario) {
+  const el = document.getElementById('autLista');
+  if (!sinTocarFormulario && !document.getElementById('autCampos').innerHTML) autCampos();
+  try { autorizaciones = (await autLlamar({ accion: 'listar' })).lista; }
+  catch (e) { el.innerHTML = '<div class="empty">Error: ' + escapeHtml(e.message) + '</div>'; return; }
+  if (!autorizaciones.length) { el.innerHTML = '<div class="empty">Todavía no hay autorizaciones</div>'; return; }
+  el.innerHTML = '';
+  autorizaciones.forEach(a => {
+    const [txt, col] = AUT_ESTADO[a.estado] || [a.estado, '#8a8378'];
+    const ctx = Object.values(a.contexto || {}).filter(Boolean).join(' · ');
+    const f = a.firmadaEn || a.creada;
+    const div = document.createElement('div');
+    div.className = 'person-row'; div.style.cursor = 'pointer'; div.style.flexWrap = 'wrap';
+    div.innerHTML = `<div class="person-main" style="min-width:0;">
+      <div class="person-name">${escapeHtml(a.nombre || 'Sin nombre todavía')} <span class="badge" style="background:${col};">${txt}</span> <span class="badge" style="background:#6b655a;">${a.tipo === 'calle' ? 'calle' : 'pódcast'}</span></div>
+      <div class="person-meta">${f ? new Date(f).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }) : ''}${ctx ? ' · ' + escapeHtml(ctx) : ''}</div>
+    </div><div class="aut-det" style="width:100%;"></div>`;
+    div.addEventListener('click', (ev) => { if (!ev.target.closest('.aut-det')) verAutorizacion(a.id, div.querySelector('.aut-det')); });
+    el.appendChild(div);
+  });
+};
+async function verAutorizacion(id, cont) {
+  if (cont.innerHTML) { cont.innerHTML = ''; return; } // segundo toque: se cierra
+  cont.innerHTML = '<div class="person-meta" style="margin-top:10px;">Cargando…</div>';
+  let a; try { a = await autLlamar({ accion: 'ver', id }); } catch (e) { cont.innerHTML = '<div class="person-meta">Error: ' + escapeHtml(e.message) + '</div>'; return; }
+  const lista = (v) => (v || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
+  let h = '<div style="margin-top:12px;">';
+  if (a.estado === 'firmada' || a.estado === 'revocada') {
+    h += `<div class="person-meta"><b>${escapeHtml(a.nombre)}</b> · ${escapeHtml(a.email)}<br>Firmada el ${new Date(a.firmadaEn).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' })} · versión ${escapeHtml(a.version)} · ref. ${escapeHtml((a.hash || '').slice(0, 12))}${a.copiaEnviada === false ? '<br><b>La copia por correo no llegó a salir.</b>' : ''}</div>
+      ${a.revocadaEn ? `<div class="person-meta" style="margin-top:6px;color:#b5463a;">Retirada el ${new Date(a.revocadaEn).toLocaleDateString('es-ES')}${a.motivoRevocacion ? ': ' + escapeHtml(a.motivoRevocacion) : ''}. Hay que quitar el contenido de las plataformas propias en un máximo de 15 días.</div>` : ''}
+      ${a.firma ? `<img src="${a.firma}" alt="Firma" style="display:block;max-width:320px;width:100%;background:#fff;border-radius:8px;margin-top:10px;">` : ''}
+      ${a.texto ? `<details style="margin-top:10px;"><summary>Texto que aceptó</summary><div class="person-meta" style="margin-top:8px;">${escapeHtml(a.texto.intro)}</div>
+        <div class="person-meta" style="margin-top:8px;"><b>Autorizó:</b></div><ul class="person-meta" style="padding-left:18px;">${lista(a.texto.usosAceptados)}</ul>
+        ${(a.texto.usosNoAceptados || []).length ? `<div class="person-meta"><b>No autorizó:</b></div><ul class="person-meta" style="padding-left:18px;">${lista(a.texto.usosNoAceptados)}</ul>` : ''}
+        <div class="person-meta"><b>Condiciones:</b></div><ul class="person-meta" style="padding-left:18px;">${lista(a.texto.clausulas)}</ul></details>` : ''}`;
+    if (a.estado === 'firmada') h += '<div style="margin-top:12px;"><button class="secondary" data-acc="revocar">Marcar como retirada</button></div>';
+  } else {
+    h += `<div class="person-meta">${a.estado === 'caducada' ? 'El enlace ha caducado.' : 'Pendiente de firma.'} ${a.nombre ? 'Para ' + escapeHtml(a.nombre) + '.' : ''}</div>`;
+    if (a.estado === 'pendiente') h += autBloqueEnlace(a.url);
+    h += '<div style="margin-top:12px;"><button class="secondary" data-acc="borrar">Borrar</button></div>';
+  }
+  cont.innerHTML = h + '</div>';
+  const qr = cont.querySelector('.qr'); if (qr) autQR(a.url, qr);
+  cont.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', async (ev) => {
+    ev.stopPropagation();
+    const acc = b.dataset.acc;
+    let motivo = '';
+    if (acc === 'revocar') { motivo = prompt('¿Quieres anotar un motivo? (opcional)', '') ; if (motivo === null) return; }
+    else if (!confirm('¿Borrar este enlace sin firmar?')) return;
+    try { await autLlamar({ accion: acc, id, motivo }); cargarAutorizaciones(true); } catch (e) { alert('Error: ' + e.message); }
+  }));
+}
 
 // ---------- RESEÑAS (textos pegados a mano) ----------
 let resenasTextos = [];

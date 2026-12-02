@@ -73,6 +73,13 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
+# Autorizaciones de imagen: el enlace lleva un código personal, así que ni se indexa ni se pasa a otras webs
+[[headers]]
+  for = "/autorizacion/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

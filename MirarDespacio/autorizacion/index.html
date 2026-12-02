@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Autorización · Mirar Despacio</title>
+  <link rel="stylesheet" href="/assets/fuentes/fuentes.css">
+  <style>
+    /* Pensada para firmar en el móvil, de pie y con prisa: letra grande, pocos pasos. */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #fbfbfa; --bg2: #f1f1ef; --ink: #17191c; --muted: #5a5f66; --border: #dcdcd8; --ok: #3f7a45;
+      --naranja: #e8821a; --rosa: #e8347a; --grad: linear-gradient(90deg, var(--naranja), var(--rosa)); }
+    body { background: var(--bg); color: var(--ink); font-family: 'Jost', system-ui, sans-serif; font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    [hidden] { display: none !important; }
+    button, input { font: inherit; color: inherit; }
+    .barra-top { height: 6px; background: var(--grad); }
+    main { max-width: 600px; margin: 0 auto; padding: 26px 16px 70px; }
+    .logo { display: block; width: 150px; margin: 0 auto 22px; }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: 1.7rem; line-height: 1.2; margin-bottom: 12px; }
+    h2 { font-family: Georgia, serif; font-weight: 400; font-size: 1.2rem; margin: 26px 0 10px; }
+    p { margin-bottom: 12px; }
+    .tarjeta { background: #fff; border-radius: 14px; padding: 18px; margin-top: 16px; box-shadow: 0 2px 10px rgba(23,25,28,.06); }
+    label.campo { display: block; font-size: .95rem; color: var(--muted); margin-bottom: 4px; }
+    input[type=text], input[type=email] { width: 100%; min-height: 50px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; background: #fff; margin-bottom: 14px; font-size: 1.05rem; }
+    .check { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 2px solid var(--border); border-radius: 10px; margin-bottom: 10px; cursor: pointer; }
+    .check:has(input:checked) { border-color: var(--rosa); background: #fff5f9; }
+    .check input { width: 26px; height: 26px; accent-color: var(--rosa); flex: none; margin-top: 1px; }
+    .check small { display: block; color: var(--muted); font-size: .85rem; }
+    .clausulas { font-size: .95rem; color: #3b3f45; padding-left: 20px; }
+    .clausulas li { margin-bottom: 8px; }
+    .firma-caja { position: relative; border: 2px dashed var(--border); border-radius: 12px; background: #fff; }
+    #firma { display: block; width: 100%; height: 190px; touch-action: none; cursor: crosshair; }
+    .firma-guia { position: absolute; left: 14px; right: 14px; bottom: 38px; border-bottom: 1px solid var(--border); pointer-events: none; }
+    .firma-pista { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: .85rem; color: #a5a8ad; pointer-events: none; }
+    .enlace { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: .95rem; margin-top: 6px; }
+    .grande { display: block; width: 100%; min-height: 62px; border: 0; border-radius: 12px; background: var(--grad); color: #fff; font-size: 1.2rem; font-weight: 500; cursor: pointer; padding: 14px; margin-top: 18px; }
+    .grande:disabled { opacity: .55; cursor: wait; }
+    .error { color: #b5463a; font-weight: 500; margin-top: 12px; }
+    .aviso { background: var(--bg2); border-radius: 10px; padding: 14px 16px; color: var(--muted); }
+    .trampa { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+    footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 40px; }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <meta name="theme-color" content="#17191c">
+</head>
+<body>
+<div class="barra-top"></div>
+<main>
+  <img class="logo" src="https://res.cloudinary.com/dybxateci/image/upload/v1785276700/logoMD_gizjap.png" alt="Mirar Despacio">
+
+  <div id="cargando" class="aviso">Cargando…</div>
+  <div id="estado" hidden></div>
+
+  <form id="form" hidden novalidate autocomplete="on">
+    <h1 id="titulo"></h1>
+    <p id="intro"></p>
+
+    <div class="tarjeta">
+      <label class="campo" for="nombre">Tu nombre y apellidos</label>
+      <input type="text" id="nombre" autocomplete="name" maxlength="80" required>
+      <label class="campo" for="email">Tu correo (te mando una copia)</label>
+      <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120" required>
+      <div class="trampa" aria-hidden="true"><input type="text" id="web" tabindex="-1" autocomplete="off"></div>
+    </div>
+
+    <h2>Qué autorizas</h2>
+    <div id="usos"></div>
+
+    <h2>Condiciones</h2>
+    <ul class="clausulas" id="clausulas"></ul>
+
+    <div class="tarjeta" style="margin-top:20px;">
+      <label class="check" style="margin-bottom:0;"><input type="checkbox" id="mayor"><span>Soy mayor de edad y he leído lo anterior.</span></label>
+    </div>
+
+    <h2>Tu firma</h2>
+    <div class="firma-caja">
+      <canvas id="firma" aria-label="Espacio para firmar con el dedo"></canvas>
+      <div class="firma-guia"></div>
+      <div class="firma-pista" id="pista">Firma aquí con el dedo</div>
+    </div>
+    <button type="button" class="enlace" id="borrar">Borrar y volver a firmar</button>
+
+    <p class="error" id="error" hidden></p>
+    <button type="submit" class="grande" id="enviar">Firmar</button>
+  </form>
+
+  <footer>Mirar Despacio · <a href="/privacidad/" style="color:inherit;">Privacidad</a></footer>
+</main>
+
+<script>
+(function () {
+  var API = '/api/f/autorizacion';
+  var id = new URLSearchParams(location.search).get('t') || '';
+  var $ = function (s) { return document.getElementById(s); };
+  var form = $('form'), cargando = $('cargando'), estado = $('estado');
+  var enviando = false;
+
+  function mensaje(titulo, texto) {
+    cargando.hidden = true; form.hidden = true; estado.hidden = false;
+    estado.innerHTML = '';
+    var h = document.createElement('h1'); h.textContent = titulo;
+    var p = document.createElement('p'); p.textContent = texto;
+    estado.appendChild(h); estado.appendChild(p);
+  }
+  function llamar(cuerpo) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
+  }
+
+  // ---- Firma con el dedo ----
+  var cv = $('firma'), ctx = cv.getContext('2d');
+  var trazos = 0, largo = 0, dibujando = false, ultimo = null;
+  function ajustar() {
+    var r = cv.getBoundingClientRect(), d = Math.max(window.devicePixelRatio || 1, 1);
+    if (!r.width) return;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#17191c';
+    trazos = 0; largo = 0; $('pista').hidden = false;
+  }
+  function punto(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  cv.addEventListener('pointerdown', function (e) {
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    dibujando = true; ultimo = punto(e); trazos++; $('pista').hidden = true;
+    ctx.beginPath(); ctx.arc(ultimo.x, ultimo.y, 1.2, 0, 6.3); ctx.fillStyle = '#17191c'; ctx.fill();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!dibujando) return; e.preventDefault();
+    var p = punto(e);
+    ctx.beginPath(); ctx.moveTo(ultimo.x, ultimo.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    largo += Math.hypot(p.x - ultimo.x, p.y - ultimo.y); ultimo = p;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { cv.addEventListener(n, function () { dibujando = false; }); });
+  $('borrar').addEventListener('click', ajustar);
+  window.addEventListener('orientationchange', function () { setTimeout(ajustar, 300); });
+
+  function firmaPng() {
+    // Se guarda sobre fondo blanco, para que se vea igual en cualquier pantalla
+    var o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height;
+    var c = o.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, o.width, o.height); c.drawImage(cv, 0, 0);
+    return o.toDataURL('image/png');
+  }
+
+  // ---- Cargar el texto ----
+  var pagina = null;
+  function pintar(p) {
+    pagina = p;
+    $('titulo').textContent = p.titulo;
+    $('intro').textContent = p.intro;
+    $('nombre').value = p.nombre || ''; $('email').value = p.email || '';
+    var u = $('usos'); u.innerHTML = '';
+    p.usos.forEach(function (x) {
+      var l = document.createElement('label'); l.className = 'check';
+      var i = document.createElement('input'); i.type = 'checkbox'; i.value = x.id; i.dataset.obligatorio = x.obligatorio ? '1' : '';
+      var s = document.createElement('span'); s.textContent = x.texto;
+      var sm = document.createElement('small'); sm.textContent = x.obligatorio ? 'Necesario para esta autorización' : 'Opcional';
+      s.appendChild(sm); l.appendChild(i); l.appendChild(s); u.appendChild(l);
+    });
+    var c = $('clausulas'); c.innerHTML = '';
+    p.clausulas.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; c.appendChild(li); });
+    cargando.hidden = true; estado.hidden = true; form.hidden = false;
+    ajustar();
+  }
+  if (!/^[A-Za-z0-9_-]{16,40}$/.test(id)) {
+    mensaje('Este enlace no es válido', 'Pídele a Otto que te lo vuelva a enviar.');
+  } else {
+    llamar({ accion: 'leer', id: id }).then(function (r) {
+      var j = r.j;
+      if (r.status === 404) return mensaje('Este enlace no es válido', 'Pídele a Otto que te lo vuelva a enviar.');
+      if (r.status === 429) return mensaje('Demasiados intentos', 'Espera unos minutos y vuelve a abrir el enlace.');
+      if (!r.ok) return mensaje('Algo ha fallado', 'Prueba de nuevo en un momento.');
+      if (j.estado === 'firmada') return mensaje('Ya está firmada', 'Esta autorización ya se firmó. Si quieres cambiar algo, escríbeme a info@mirardespacio.es.');
+      if (j.estado === 'revocada') return mensaje('Autorización retirada', 'Esta autorización se retiró. Si quieres firmar otra, pídeme un enlace nuevo.');
+      if (j.estado === 'caducada') return mensaje('El enlace ha caducado', 'Pídele a Otto uno nuevo, por favor.');
+      pintar(j);
+    }).catch(function () { mensaje('Sin conexión', 'Comprueba tu conexión y vuelve a abrir el enlace.'); });
+  }
+
+  // ---- Enviar ----
+  function fallo(t) { var e = $('error'); e.textContent = t; e.hidden = false; e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault(); if (enviando || !pagina) return;
+    $('error').hidden = true;
+    var nombre = $('nombre').value.trim(), email = $('email').value.trim();
+    if (nombre.length < 3) return fallo('Escribe tu nombre y apellidos.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fallo('Revisa tu correo: parece que falta algo.');
+    var cajas = Array.prototype.slice.call(document.querySelectorAll('#usos input'));
+    if (cajas.some(function (c) { return c.dataset.obligatorio && !c.checked; })) return fallo('Marca los usos necesarios para poder firmar.');
+    if (!$('mayor').checked) return fallo('Marca que eres mayor de edad y has leído las condiciones.');
+    if (trazos < 1 || largo < 60) return fallo('Falta tu firma: dibújala con el dedo en el recuadro.');
+    enviando = true; var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+    llamar({
+      accion: 'firmar', id: id, nombre: nombre, email: email, mayor: true, web: $('web').value,
+      usos: cajas.filter(function (c) { return c.checked; }).map(function (c) { return c.value; }), firma: firmaPng(),
+    }).then(function (r) {
+      if (r.ok) {
+        return mensaje('Hecho, gracias', r.j.copia === false
+          ? 'Tu autorización está firmada. No he podido mandarte la copia por correo; si la quieres, escríbeme a info@mirardespacio.es.'
+          : 'Tu autorización está firmada. Te he mandado una copia a ' + email + ' (mira también en spam).');
+      }
+      enviando = false; b.disabled = false; b.textContent = 'Firmar';
+      var e = r.j.error;
+      if (r.status === 409) return mensaje('Ya está firmada', 'Esta autorización ya se firmó.');
+      if (r.status === 410) return mensaje('El enlace ha caducado', 'Pídele a Otto uno nuevo, por favor.');
+      if (r.status === 429) return fallo('Demasiados intentos. Espera unos minutos.');
+      fallo(e === 'firma' ? 'La firma no se ha podido guardar: bórrala y vuelve a dibujarla.' : 'No se ha podido enviar. Prueba de nuevo en un momento.');
+    }).catch(function () { enviando = false; b.disabled = false; b.textContent = 'Firmar'; fallo('Sin conexión. Prueba de nuevo.'); });
+  });
+})();
+</script>
+</body>
+</html>
