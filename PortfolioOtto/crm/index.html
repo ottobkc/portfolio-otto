@@ -760,7 +760,11 @@
     <div class="card">
       <div class="card-title">Nueva autorización</div>
       <div class="person-meta">Creas un enlace, se lo enseñas como QR o se lo mandas, y la persona lee, marca y firma con el dedo desde su móvil. Tú ves aquí la firma y a ella le llega una copia por correo.</div>
-      <select id="autTipo" onchange="autCampos()" style="margin-top:12px;">
+      <select id="autMarca" style="margin-top:12px;">
+        <option value="md">Para Mirar Despacio</option>
+        <option value="ok">Para Otto Kols</option>
+      </select>
+      <select id="autTipo" onchange="autCampos()" style="margin-top:8px;">
         <option value="podcast">Aparición en el pódcast</option>
         <option value="calle">Fotografía callejera</option>
       </select>
@@ -1694,7 +1698,7 @@ window.crearAutorizacion = async function() {
   (AUT_CAMPOS[tipo] || []).forEach(([id]) => { contexto[id] = document.getElementById('autC_' + id).value.trim(); });
   btn.disabled = true; hint.textContent = 'Creando…';
   try {
-    const r = await autLlamar({ accion: 'crear', tipo, contexto, nombre: document.getElementById('autNombre').value.trim(), email: document.getElementById('autEmail').value.trim() });
+    const r = await autLlamar({ accion: 'crear', tipo, marca: document.getElementById('autMarca').value, contexto, nombre: document.getElementById('autNombre').value.trim(), email: document.getElementById('autEmail').value.trim() });
     hint.textContent = `Listo. El enlace vale ${r.horas >= 48 ? Math.round(r.horas / 24) + ' días' : r.horas + ' horas'}.`;
     const cont = document.getElementById('autNueva'); cont.innerHTML = autBloqueEnlace(r.url); autQR(r.url, cont.querySelector('.qr'));
     cargarAutorizaciones(true);
@@ -1716,7 +1720,7 @@ window.cargarAutorizaciones = async function(sinTocarFormulario) {
     const div = document.createElement('div');
     div.className = 'person-row'; div.style.cursor = 'pointer'; div.style.flexWrap = 'wrap';
     div.innerHTML = `<div class="person-main" style="min-width:0;">
-      <div class="person-name">${escapeHtml(a.nombre || 'Sin nombre todavía')} <span class="badge" style="background:${col};">${txt}</span> <span class="badge" style="background:#6b655a;">${a.tipo === 'calle' ? 'calle' : 'pódcast'}</span></div>
+      <div class="person-name">${escapeHtml(a.nombre || 'Sin nombre todavía')} <span class="badge" style="background:${col};">${txt}</span> <span class="badge" style="background:#6b655a;">${a.tipo === 'calle' ? 'calle' : 'pódcast'}</span> <span class="badge" style="background:#6b655a;">${a.marca === 'ok' ? 'Otto Kols' : 'Mirar Despacio'}</span></div>
       <div class="person-meta">${f ? new Date(f).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }) : ''}${ctx ? ' · ' + escapeHtml(ctx) : ''}</div>
     </div><div class="aut-det" style="width:100%;"></div>`;
     div.addEventListener('click', (ev) => { if (!ev.target.closest('.aut-det')) verAutorizacion(a.id, div.querySelector('.aut-det')); });

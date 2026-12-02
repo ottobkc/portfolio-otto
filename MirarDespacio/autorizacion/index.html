@@ -149,6 +149,11 @@
   function pintar(p) {
     pagina = p;
     $('titulo').textContent = p.titulo;
+    if (p.marca && p.marca !== 'Mirar Despacio') {
+      var lg = document.querySelector('.logo'); if (lg) lg.hidden = true;
+      document.title = 'Autorización · ' + p.marca;
+      var pie = document.querySelector('footer'); if (pie) pie.firstChild.textContent = p.marca + ' · ';
+    }
     $('intro').textContent = p.intro;
     $('nombre').value = p.nombre || ''; $('email').value = p.email || '';
     var u = $('usos'); u.innerHTML = '';

@@ -36,7 +36,7 @@ const FIRMA_MAX = 400 * 1024;
 function resumen(id, d) {
   const caducada = d.estado === 'pendiente' && ms(d.caduca) && ms(d.caduca) < Date.now();
   return {
-    id, tipo: d.tipo, estado: caducada ? 'caducada' : d.estado,
+    id, tipo: d.tipo, marca: d.marca || 'md', estado: caducada ? 'caducada' : d.estado,
     contexto: d.contexto || {}, nombre: (d.firmante && d.firmante.nombre) || d.nombrePrevisto || '',
     email: (d.firmante && d.firmante.email) || d.emailPrevisto || '',
     creada: ms(d.creada), caduca: ms(d.caduca), firmadaEn: ms(d.firmadaEn), revocadaEn: ms(d.revocadaEn),
@@ -51,7 +51,7 @@ function correoCopia(d, texto, firmadaEn, hash) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 14px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#ffffff;border-radius:6px;">
 <tr><td style="padding:30px 30px 10px;font:15px/1.6 'Helvetica Neue',Arial,sans-serif;color:#1a1814;">
-<p style="margin:0 0 6px;font:12px/1 'Courier New',monospace;letter-spacing:2px;color:#e8821a;text-transform:uppercase;">Mirar Despacio</p>
+<p style="margin:0 0 6px;font:12px/1 'Courier New',monospace;letter-spacing:2px;color:#e8821a;text-transform:uppercase;">${esc(texto.marca || 'Mirar Despacio')}</p>
 <h1 style="margin:0 0 16px;font:400 24px/1.25 Georgia,serif;">Copia de tu autorización</h1>
 <p style="margin:0 0 14px;">Hola, ${esc(d.nombre)}. Gracias por firmar. Aquí tienes una copia de lo que has leído y aceptado.</p>
 <p style="margin:0 0 14px;color:#4a463e;">${esc(texto.intro)}</p>
@@ -63,7 +63,7 @@ ${texto.usosNoAceptados.length ? `<p style="margin:0 0 6px;"><b>No has autorizad
 <p style="margin:0 0 6px;">Si quieres retirar tu autorización, responde a este correo o escribe a ${esc(T.CONTACTO)}.</p>
 <p style="margin:0 0 24px;">Otto</p>
 </td></tr></table></td></tr></table></body></html>`;
-  return { para: d.email, asunto: 'Copia de tu autorización · Mirar Despacio', html, texto: aTexto(html) };
+  return { para: d.email, asunto: 'Copia de tu autorización · ' + (texto.marca || 'Mirar Despacio'), html, texto: aTexto(html) };
 }
 
 function avisoOtto(d, tipoNombre, contexto) {
@@ -107,7 +107,7 @@ exports.handler = async (event) => {
         const id = crypto.randomBytes(12).toString('base64url'); // 16 caracteres, imposible de adivinar
         const horas = Math.min(Math.max(Number(b.horas) || (tipo === 'calle' ? 24 : 24 * 14), 1), 24 * 60);
         await col.doc(id).set({
-          tipo, estado: 'pendiente', contexto,
+          tipo, marca: T.MARCAS[b.marca] ? b.marca : 'md', estado: 'pendiente', contexto,
           nombrePrevisto: limpio(b.nombre, 80), emailPrevisto: limpio(b.email, 120).toLowerCase(),
           creada: FieldValue.serverTimestamp(), caduca: new Date(Date.now() + horas * 3600e3),
         });
@@ -161,13 +161,13 @@ exports.handler = async (event) => {
       if (d.estado === 'firmada') return res(200, { estado: 'firmada' });
       if (d.estado === 'revocada') return res(200, { estado: 'revocada' });
       if (caducada) return res(200, { estado: 'caducada' });
-      return res(200, { estado: 'pendiente', ...T.paraPagina(d.tipo, d.contexto), nombre: d.nombrePrevisto || '', email: d.emailPrevisto || '' });
+      return res(200, { estado: 'pendiente', ...T.paraPagina(d.tipo, d.contexto, d.marca), nombre: d.nombrePrevisto || '', email: d.emailPrevisto || '' });
     }
 
     // firmar
     if (d.estado !== 'pendiente') return res(409, { error: 'ya-firmada' });
     if (caducada) return res(410, { error: 'caducada' });
-    const pagina = T.paraPagina(d.tipo, d.contexto);
+    const pagina = T.paraPagina(d.tipo, d.contexto, d.marca);
     const nombre = limpio(b.nombre, 80);
     const email = limpio(b.email, 120).toLowerCase();
     if (nombre.length < 3) return res(400, { error: 'nombre' });
@@ -182,7 +182,7 @@ exports.handler = async (event) => {
     if (!m || firma.length > FIRMA_MAX || m[1].length < FIRMA_MIN) return res(400, { error: 'firma' });
     if (Buffer.from(m[1].slice(0, 16), 'base64').slice(1, 4).toString('latin1') !== 'PNG') return res(400, { error: 'firma' });
 
-    const texto = T.textoFirmado(d.tipo, d.contexto, usos);
+    const texto = T.textoFirmado(d.tipo, d.contexto, usos, d.marca);
     const ahora = Date.now();
     const hash = crypto.createHash('sha256').update(JSON.stringify({ id: s.id, texto, nombre, email, ahora })).digest('hex');
     const hd = event.headers || {};
