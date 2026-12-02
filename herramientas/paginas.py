@@ -553,6 +553,16 @@ def construir(g):
             'title': 'Taller de fotografía nocturna en Madrid · Curso corto · Mirar Despacio',
             'desc': 'Taller de fotografía callejera nocturna en Madrid, {precio} €: luz artificial, ISO y velocidad sin miedo, siluetas y reflejos. Grupos de {plazas} y algo para tomar al final.',
         },
+        'nocturna-analogica': {
+            'h1': 'La noche, <em>en carrete.</em>',
+            'promesa': 'Una Navidad a través del objetivo: aprende a fotografiar las luces de Madrid en analógico.',
+            'para': ['Tienes una cámara analógica y de noche no te atreves a usarla.', 'Te apetece experimentar con luces de Navidad, escaparates y neones.', 'Quieres entender el grano, los colores raros y las exposiciones imperfectas, y sacarles partido.'],
+            'dia': ['Comenzamos con una breve introducción a la exposición nocturna y a lo particular de la película.', 'Salimos a fotografiar las luces de Navidad de Madrid con ejercicios y propuestas creativas.', 'Resolvemos dudas y revisamos los ajustes de cada cámara por el camino.', 'Dejamos el carrete para revelarlo y escanearlo, y te llegan las fotos después.'],
+            'ponentes': 'Lo dan <strong>Beatriz Tamarit</strong>, de <a href="https://www.instagram.com/the.golden.hour.girl/" rel="noopener">@the.golden.hour.girl</a> y La Peliculera, y <a href="/sobre-mi/">Otto Kols</a>, fotógrafo en Madrid y autor del podcast Mirar Despacio.',
+            'cierre': 'El objetivo no es conseguir fotos técnicamente perfectas, sino aprender a mirar la noche y descubrir todo lo que la analógica puede hacer con ella.',
+            'title': 'Taller de fotografía nocturna analógica en Madrid · Luces de Navidad · Mirar Despacio',
+            'desc': 'Taller de fotografía nocturna en analógico en Madrid, {precio} €: luces de Navidad, exposición y medición de luz, con carrete ISO 800, revelado y escaneado incluidos. Grupos de {plazas}.',
+        },
         'atardecer': {
             'h1': 'La calle <em>a la hora dorada.</em>',
             'promesa': 'Aprovecha la mejor luz del día sin que se te escape: del sol rasante a la hora azul.',
@@ -583,6 +593,11 @@ def construir(g):
         para = ''.join(f'<li>{html.escape(x)}</li>' for x in L['para'])
         temas = ''.join(f'<li>{html.escape(x)}</li>' for x in t['temas'])
         incluye = ''.join(f'<li>{html.escape(x)}</li>' for x in t['incluye'])
+        trae_html = ('<p class="antetitulo" style="margin-top:20px;">Qué traer</p><ul class="lista">' + ''.join(f'<li>{html.escape(x)}</li>' for x in t['trae']) + '</ul>') if t.get('trae') else ''
+        cierre_html = f"<p class=\"aviso\">{html.escape(L['cierre'])}</p>" if L.get('cierre') else ''
+        dia_html = ''.join(f'<li>{html.escape(x)}</li>' for x in L['dia']) if L.get('dia') else (
+            "<li>Un rato de explicación y, sobre todo, calle: practicamos desde el primer minuto.</li>\n            "
+            f"<li>Terminamos viendo las fotos juntos{', tomando algo' if 'consumici' in ' '.join(t['incluye']).lower() else ''}.</li>")
         otros = ''.join(f'<li><a href="/talleres/{o["id"]}/">{html.escape(o["titulo"])}</a> · {html.escape(o["subtitulo"])}</li>' for o in td['talleres'] if o['id'] != t['id'])
         cuerpo_t = f"""
     <section class="portada">
@@ -624,15 +639,14 @@ def construir(g):
             <li>Reservas tu plaza con tarjeta; te llega al momento la confirmación.</li>
             <li>Te pido en una ficha corta qué cámara llevas y qué esperas, para preparar el taller pensando en el grupo.</li>
             <li>Unos días antes te mando el punto de encuentro, en el centro de Madrid.</li>
-            <li>Un rato de explicación y, sobre todo, calle: practicamos desde el primer minuto.</li>
-            <li>Terminamos viendo las fotos juntos{', tomando algo' if 'consumici' in ' '.join(t['incluye']).lower() else ''}.</li>
+            {dia_html}
           </ol>
         </div>
         <div>
           <p class="antetitulo">Qué te llevas</p>
           <h2>Y después, <em>a seguir.</em></h2>
-          <ul class="lista">{incluye}</ul>
-          <p>Lo da <a href="/sobre-mi/">Otto Kols</a>, fotógrafo en Madrid y autor del podcast Mirar Despacio.</p>
+          <ul class="lista">{incluye}</ul>{trae_html}
+          <p>{L.get('ponentes') or 'Lo da <a href="/sobre-mi/">Otto Kols</a>, fotógrafo en Madrid y autor del podcast Mirar Despacio.'}</p>{cierre_html}
         </div>
       </div>
     </section>

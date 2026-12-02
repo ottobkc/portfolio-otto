@@ -40,6 +40,38 @@
       "precioNormal": 75
     },
     {
+      "id": "nocturna-analogica",
+      "titulo": "Nocturna en analógico",
+      "subtitulo": "Una Navidad a través del objetivo",
+      "precio": 90,
+      "duracion": "2 a 3 horas",
+      "hora": "19:00",
+      "plazas": 8,
+      "nivel": "Para quien tiene una cámara analógica de 35 mm y quiere perderle el miedo a la noche. No hace falta experiencia previa de noche",
+      "descripcion": "Un recorrido por las luces de Navidad de Madrid para aprender a fotografiar la noche en analógico. Pequeñas explicaciones técnicas y ejercicios prácticos por algunos de los rincones más iluminados de la ciudad.",
+      "temas": [
+        "Cómo se trabaja con película cuando hay poca luz",
+        "Exposición de noche: ISO, apertura y velocidad",
+        "El carrete ISO 800: qué da de sí",
+        "Medir la luz artificial y decidir qué exponer",
+        "Velocidades lentas: estelas y movimiento",
+        "Luces de Navidad, escaparates y neones",
+        "Composición nocturna: reflejos, siluetas y encuadres",
+        "Grano, dominantes de color y errores que valen"
+      ],
+      "incluye": [
+        "Un carrete ISO 800 por persona",
+        "Revelado y escaneado de tu carrete"
+      ],
+      "trae": [
+        "Tu cámara analógica de 35 mm, mejor con control manual de velocidad y apertura",
+        "Fotómetro, si lo tienes (si no, te decimos una app para el móvil)",
+        "Ropa de abrigo y ganas de experimentar"
+      ],
+      "bonoPago": "",
+      "minimo": 5
+    },
+    {
       "id": "atardecer",
       "titulo": "Callejera al atardecer",
       "subtitulo": "La hora en que la calle se vuelve dorada",
