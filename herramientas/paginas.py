@@ -558,7 +558,14 @@ def construir(g):
             'promesa': 'Una Navidad a través del objetivo: aprende a fotografiar las luces de Madrid en analógico.',
             'para': ['Tienes una cámara analógica y de noche no te atreves a usarla.', 'Te apetece experimentar con luces de Navidad, escaparates y neones.', 'Quieres entender el grano, los colores raros y las exposiciones imperfectas, y sacarles partido.'],
             'dia': ['Comenzamos con una breve introducción a la exposición nocturna y a lo particular de la película.', 'Salimos a fotografiar las luces de Navidad de Madrid con ejercicios y propuestas creativas.', 'Resolvemos dudas y revisamos los ajustes de cada cámara por el camino.', 'Dejamos el carrete para revelarlo y escanearlo, y te llegan las fotos después.'],
-            'ponentes': 'Lo dan <strong>Beatriz Tamarit</strong>, de <a href="https://www.instagram.com/the.golden.hour.girl/" rel="noopener">@the.golden.hour.girl</a> y La Peliculera, y <a href="/sobre-mi/">Otto Kols</a>, fotógrafo en Madrid y autor del podcast Mirar Despacio.',
+            'con': {
+                'nombre': 'Beatriz Tamarit Carabias',
+                'ig': 'the.golden.hour.girl',
+                'foto': '',  # ej. /assets/talleres/beatriz.jpg (con su permiso). Vacío = círculo con iniciales
+                'titulo': 'Con Beatriz, que <em>vive la analógica</em> a diario.',
+                'bio': 'Beatriz estudió Bellas Artes en TAI y hace fotografía de calle en analógico. Trabaja en La Peliculera, donde revela carretes de otras personas y da talleres de film soup y de retrato analógico. Por eso sabe de primera mano qué le pasa a una película cuando hay poca luz.',
+            },
+            'ponentes': 'Lo dan <strong>Beatriz Tamarit</strong>, especialista en analógico, y <a href="/sobre-mi/">Otto Kols</a>, fotógrafo en Madrid y autor del podcast Mirar Despacio.',
             'cierre': 'El objetivo no es conseguir fotos técnicamente perfectas, sino aprender a mirar la noche y descubrir todo lo que la analógica puede hacer con ella.',
             'title': 'Taller de fotografía nocturna analógica en Madrid · Luces de Navidad · Mirar Despacio',
             'desc': 'Taller de fotografía nocturna en analógico en Madrid, {precio} €: luces de Navidad, exposición y medición de luz, con carrete ISO 800, revelado y escaneado incluidos. Grupos de {plazas}.',
@@ -593,6 +600,26 @@ def construir(g):
         para = ''.join(f'<li>{html.escape(x)}</li>' for x in L['para'])
         temas = ''.join(f'<li>{html.escape(x)}</li>' for x in t['temas'])
         incluye = ''.join(f'<li>{html.escape(x)}</li>' for x in t['incluye'])
+        con_html = ''
+        if L.get('con'):
+            C = L['con']
+            ini = ''.join(w[0] for w in C['nombre'].split()[:2]).upper()
+            foto_c = (f'<img src="{C["foto"]}" alt="{html.escape(C["nombre"])}" width="76" height="76" style="width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;">' if C.get('foto')
+                      else f'<span style="width:76px;height:76px;border-radius:50%;background:#e9e4da;color:#555;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">{ini}</span>')
+            con_html = f"""
+    <section class="seccion">
+      <div class="envoltura estrecho">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:34px 0 22px;">
+          <img src="/assets/logo-md-cabecera.webp" alt="Mirar Despacio" width="120" height="40" style="height:44px;width:auto;">
+          <span style="font-size:2rem;line-height:1;opacity:.55;">+</span>
+          {foto_c}
+          <span style="line-height:1.3;"><strong>{html.escape(C['nombre'])}</strong><br><a href="https://www.instagram.com/{C['ig']}/" rel="noopener" style="opacity:.75;">@{C['ig']}</a></span>
+        </div>
+        <p class="antetitulo">Con quién</p>
+        <h2>{C['titulo']}</h2>
+        <p>{html.escape(C['bio'])}</p>
+      </div>
+    </section>"""
         trae_html = ('<p class="antetitulo" style="margin-top:20px;">Qué traer</p><ul class="lista">' + ''.join(f'<li>{html.escape(x)}</li>' for x in t['trae']) + '</ul>') if t.get('trae') else ''
         cierre_html = f"<p class=\"aviso\">{html.escape(L['cierre'])}</p>" if L.get('cierre') else ''
         dia_html = ''.join(f'<li>{html.escape(x)}</li>' for x in L['dia']) if L.get('dia') else (
@@ -604,13 +631,13 @@ def construir(g):
       <div class="envoltura estrecho">
         <p class="antetitulo">Taller · {html.escape(t['titulo'])} · Madrid</p>
         <h1>{L['h1']}</h1>
-        <p class="entradilla">{html.escape(L['promesa'])}</p>
+        <p class="entradilla">{html.escape(L['promesa'])}</p>{(f'<p style="margin:-6px 0 18px;">Con <strong>{html.escape(L["con"]["nombre"])}</strong> (<a href="https://www.instagram.com/{L["con"]["ig"]}/" rel="noopener">@{L["con"]["ig"]}</a>), especialista en analógico.</p>') if L.get('con') else ''}
         <ul class="datos" style="max-width:520px;"><li><span>Precio</span><span data-taller-precio="{t['id']}">{precio_html(t)}</span></li><li><span>Duración</span><span>{html.escape(t['duracion'])}</span></li><li><span>Grupo</span><span>{t['plazas']} personas como mucho</span></li></ul>{f'<p class="oferta">{html.escape(td["ofertas"]["talleres"])}</p>' if t.get('precioNormal') and td.get('ofertas', {}).get('talleres') else ''}
         <p class="antetitulo" style="margin:24px 0 8px;">Próximas fechas</p>
         <div data-ediciones="{t['id']}" style="max-width:560px;"><p class="aviso" style="margin:0">Cargando fechas…</p></div>
         <div class="botones"><a class="boton claro" data-bono="{t['id']}" href="mailto:{EMAIL}?subject=Quiero%20regalar%20el%20taller%20{html.escape(t['titulo'])}">🎁 Regalar este taller</a></div>
       </div>
-    </section>
+    </section>{con_html}
 {f'''
     <section style="padding:0 0 56px;"><div class="envoltura"><figure style="margin:0;"><img src="/assets/talleres/{t['id']}.jpg" alt="{html.escape(L['foto_alt'])}" style="width:100%;height:auto;display:block;border-radius:6px;" loading="lazy" width="1456" height="971"><figcaption class="aviso" style="margin-top:8px;">{html.escape(L['foto_alt'])}. Foto de Otto Kols.</figcaption></figure></div></section>''' if L.get('foto_alt') else ''}
     <section class="seccion papel">
@@ -667,6 +694,8 @@ def construir(g):
     </section>"""
         evs = [e for e in eventos_taller if e['url'].endswith('#' + t['id'])]
         for e in evs:
+            if L.get('con'):
+                e['performer'] = [e.get('performer'), {"@type": "Person", "name": L['con']['nombre'], "url": f"https://www.instagram.com/{L['con']['ig']}/"}]
             e['url'] = DOM + ruta
             e['offers']['url'] = DOM + ruta
         escribir(ruta, pagina(ruta, L['title'], L['desc'].format(precio=t['precio'], plazas=t['plazas']), cuerpo_t,
