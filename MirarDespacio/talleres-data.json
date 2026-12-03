@@ -167,6 +167,17 @@
       "activa": true
     },
     {
+      "id": "nocturna-analogica-2027-01-04",
+      "taller": "nocturna-analogica",
+      "fecha": "Lunes 4 de enero",
+      "hora": "19:00",
+      "fechaISO": "2027-01-04T19:00:00+01:00",
+      "fechaFinISO": "2027-01-04T22:00:00+01:00",
+      "zona": "Centro",
+      "pago": "",
+      "activa": true
+    },
+    {
       "id": "atardecer-2026-12-19",
       "taller": "atardecer",
       "fecha": "Sábado 19 de diciembre",
