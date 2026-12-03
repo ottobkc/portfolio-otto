@@ -175,7 +175,7 @@
       "fechaISO": "2027-01-04T19:00:00+01:00",
       "fechaFinISO": "2027-01-04T22:00:00+01:00",
       "zona": "Plaza de España",
-      "pago": "",
+      "pago": "https://buy.stripe.com/fZu14hf5PeeAdtGf3PdjO0f",
       "activa": true
     },
     {
