@@ -65,11 +65,11 @@
       ],
       "trae": [
         "Tu cámara analógica de 35 mm, mejor con control manual de velocidad y apertura",
-        "Fotómetro, si lo tienes (si no, te decimos una app para el móvil)",
+        "Fotómetro, si lo tienes (si no, la app Lghtmtr en el móvil)",
         "Ropa de abrigo y ganas de experimentar"
       ],
       "bonoPago": "",
-      "minimo": 5
+      "minimo": 3
     },
     {
       "id": "atardecer",
@@ -173,7 +173,7 @@
       "hora": "19:00",
       "fechaISO": "2027-01-04T19:00:00+01:00",
       "fechaFinISO": "2027-01-04T22:00:00+01:00",
-      "zona": "Centro",
+      "zona": "Plaza de España",
       "pago": "",
       "activa": true
     },
