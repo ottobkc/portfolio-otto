@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Exposición nocturna en analógico · Mirar Despacio +</title>
+  <link rel="stylesheet" href="/assets/fuentes/fuentes.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fbfbfa; --ink: #17191c; --muted: #62676e;
+      --accent: #c8a97a; --md-orange: #e8821a; --md-pink: #e8347a; --border: #dcdcd8;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-sans: 'Jost', sans-serif;
+    }
+    body { background: var(--bg); font-family: var(--font-sans); font-weight: 300; -webkit-font-smoothing: antialiased; }
+    #app-loading {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100svh; color: var(--muted); font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    #app-root { display: none; }
+    nav {
+      background: rgba(251,251,250,0.95); border-bottom: 1px solid var(--border);
+      padding: 0 2rem; height: 60px; display: flex; align-items: center;
+      justify-content: space-between; position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(6px);
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 1rem; color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-back {
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--ink); }
+    .btn-logout-nav {
+      background: none; border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; font-family: var(--font-sans); padding: 0.4rem 0.9rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-logout-nav:hover { border-color: var(--ink); color: var(--ink); }
+    @media (max-width: 600px) { nav { padding: 0 1.25rem; } }
+
+    main { max-width: 720px; margin: 0 auto; padding: 2.2rem 1.25rem 4rem; color: var(--ink); }
+    main h1 { font-family: var(--font-serif); font-weight: 400; font-size: 1.9rem; margin-bottom: .5rem; }
+    main .lead { color: var(--muted); font-size: 1rem; line-height: 1.55; margin-bottom: 1.6rem; }
+    .caja { border: 1px solid var(--border); background: #fff; padding: 1.1rem 1.1rem 1.2rem; margin-bottom: 1.2rem; }
+    .caja h2 { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: .8rem; }
+    .fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+    .fila.dos { grid-template-columns: repeat(2, 1fr); }
+    label { display: block; font-size: .78rem; color: var(--muted); margin-bottom: .25rem; }
+    select, input { width: 100%; font: inherit; font-size: 1rem; padding: .55rem .6rem; border: 1px solid var(--border); background: #fff; color: var(--ink); border-radius: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+    th { text-align: left; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 400; padding: .3rem .2rem .5rem; }
+    td { padding: .55rem .2rem; border-top: 1px solid var(--border); }
+    td.num { font-variant-numeric: tabular-nums; }
+    .si { color: #1c6b3a; } .no { color: var(--muted); }
+    .nota { font-size: .85rem; color: var(--muted); line-height: 1.5; margin-top: .8rem; }
+    .ev { font-size: .9rem; color: var(--muted); margin-top: .6rem; }
+    @media (max-width: 480px) { .fila { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="8f2ba4b0-e3aa-4d28-b1ec-282e448736f8" data-domains="mirardespacio.es,ottokols.es,www.ottokols.es" data-exclude-hash="true"></script>
+  <link rel="manifest" href="/app.webmanifest">
+  <meta name="theme-color" content="#17191c">
+  <link rel="apple-touch-icon" href="/assets/app-180.png">
+  <meta name="apple-mobile-web-app-title" content="Mirar Despacio">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/assets/tema.css?v=1949d29d">
+</head>
+<body>
+
+  <div id="app-loading">Verificando acceso…</div>
+
+  <div id="app-root">
+    <nav>
+      <span class="nav-logo">Mirar Despacio +</span>
+      <div class="nav-right">
+        <a href="/socios/" class="nav-back">← Recursos</a>
+        <button class="btn-logout-nav" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </nav>
+    <main>
+      <h1>Exposición nocturna en analógico</h1>
+      <p class="lead">Mide la luz con tu fotómetro o con una app, apunta lo que te dice y la herramienta te da combinaciones para tu carrete. Pensada para el taller de nocturna, pero vale para cualquier noche.</p>
+
+      <div class="caja">
+        <h2>1 · Lo que te dice el fotómetro</h2>
+        <div class="fila">
+          <div><label for="m-ap">Apertura</label><select id="m-ap"></select></div>
+          <div><label for="m-t">Velocidad</label><select id="m-t"></select></div>
+          <div><label for="m-iso">ISO del fotómetro</label><select id="m-iso"></select></div>
+        </div>
+        <p class="ev" id="ev-txt"></p>
+      </div>
+
+      <div class="caja">
+        <h2>2 · Tu carrete y tu cámara</h2>
+        <div class="fila">
+          <div><label for="c-iso">ISO del carrete</label><select id="c-iso"></select></div>
+          <div><label for="c-comp">Ajuste</label>
+            <select id="c-comp">
+              <option value="-1">−1 (subexponer)</option>
+              <option value="0" selected>0 (tal cual)</option>
+              <option value="1">+1 (sobreexponer)</option>
+            </select></div>
+          <div><label for="c-f">Focal (mm)</label><input id="c-f" type="number" inputmode="numeric" min="8" max="400" value="35"></div>
+        </div>
+        <p class="nota">Con negativo de color, si dudas, sobreexpón un punto: perdona mucho mejor que quedarse corto. Mide sobre las sombras donde quieras ver detalle y deja que las luces fuertes se quemen.</p>
+      </div>
+
+      <div class="caja">
+        <h2>3 · Combinaciones para tu carrete</h2>
+        <table>
+          <thead><tr><th>Apertura</th><th>Velocidad</th><th>A pulso</th></tr></thead>
+          <tbody id="resultado"></tbody>
+        </table>
+        <p class="nota" id="aviso-larga"></p>
+        <p class="nota">«A pulso» marca las velocidades que no son más lentas que 1/focal. Si es más lenta, apoya la cámara en una barandilla o un banco, o acepta algo de movimiento. En una escena nocturna con luces, el movimiento también puede ser parte de la foto.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/sesion.js"></script>
+  <script src="/js/acceso.js" data-init="no"></script>
+  <script>
+    function showApp() {
+      document.getElementById('app-loading').style.display = 'none';
+      document.getElementById('app-root').style.display = 'block';
+    }
+    var isPreview = !/mirar/.test(window.location.hostname);
+    if (isPreview) { showApp(); }
+    try {
+      if (typeof netlifyIdentity === "undefined") { throw new Error("netlifyIdentity no disponible"); }
+      netlifyIdentity.on('init', function(user) {
+        if (!user && !isPreview) { window.location.replace('/acceso/'); } else { showApp(); }
+      });
+      netlifyIdentity.init();
+    } catch (e) { console.warn('Netlify Identity no disponible:', e); showApp(); }
+    var lb = document.getElementById('logoutBtn');
+    lb && lb.addEventListener('click', function () {
+      if (typeof netlifyIdentity !== "undefined") netlifyIdentity.logout();
+      window.location.replace('/socios/#acceso');
+    });
+  </script>
+  <script>
+  (function () {
+    // Escala de tercios de punto
+    var APERTURAS = [1.4, 1.8, 2, 2.8, 3.5, 4, 5.6, 8, 11, 16];
+    var ISOS = [50, 100, 200, 400, 800, 1600, 3200, 6400];
+    // Velocidades estándar (segundos), en tercios de punto, de 30 s a 1/1000
+    var VEL = [];
+    (function () { for (var i = -15; i <= 30; i++) { VEL.push(Math.pow(2, -i / 3)); } })();
+    var VEL_TXT = { 30: '30"', 25: '25"', 20: '20"', 15: '15"', 13: '13"', 10: '10"', 8: '8"', 6: '6"', 5: '5"', 4: '4"', 3.2: '3,2"', 2.5: '2,5"', 2: '2"', 1.6: '1,6"', 1.3: '1,3"', 1: '1"' };
+    var $ = function (id) { return document.getElementById(id); };
+
+    function fmtVel(t) {
+      if (t >= 1) {
+        var r = Math.round(t * 10) / 10;
+        return (r % 1 === 0 ? r : String(r).replace('.', ',')) + '"';
+      }
+      var d = 1 / t;
+      var cands = [1.3, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10, 13, 15, 20, 25, 30, 40, 50, 60, 80, 100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000];
+      var mejor = cands[0];
+      cands.forEach(function (c) { if (Math.abs(Math.log(c / d)) < Math.abs(Math.log(mejor / d))) mejor = c; });
+      return '1/' + String(mejor).replace('.', ',');
+    }
+    function nearestStd(t) {
+      var mejor = VEL[0];
+      VEL.forEach(function (v) { if (Math.abs(Math.log(v / t)) < Math.abs(Math.log(mejor / t))) mejor = v; });
+      return mejor;
+    }
+    function opts(sel, arr, fmt, def) {
+      arr.forEach(function (v) {
+        var o = document.createElement('option');
+        o.value = v; o.textContent = fmt(v);
+        if (v === def) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+    opts($('m-ap'), APERTURAS, function (v) { return 'f/' + String(v).replace('.', ','); }, 2);
+    opts($('m-t'), VEL.filter(function (v) { return v <= 30.5 && v >= 1 / 1100; }), fmtVel, undefined);
+    opts($('m-iso'), ISOS, String, 800);
+    opts($('c-iso'), ISOS.filter(function (v) { return v >= 50 && v <= 3200; }), String, 800);
+    // velocidad por defecto: la más cercana a 1/15
+    (function () {
+      var d = nearestStd(1 / 15), s = $('m-t');
+      for (var i = 0; i < s.options.length; i++) { if (Math.abs(Math.log(parseFloat(s.options[i].value) / d)) < 1e-6) s.selectedIndex = i; }
+    })();
+
+    // Reciprocidad: orientativa y genérica para negativo de color (depende del carrete)
+    function recip(t) {
+      if (t <= 1) return 0;
+      if (t <= 4) return 1 / 3;
+      if (t <= 16) return 2 / 3;
+      return 1;
+    }
+
+    function calcular() {
+      var N = parseFloat($('m-ap').value), t = parseFloat($('m-t').value), iso = parseFloat($('m-iso').value);
+      var isoC = parseFloat($('c-iso').value), comp = parseFloat($('c-comp').value), f = parseFloat($('c-f').value) || 35;
+      var ev100 = Math.log2(N * N / t) - Math.log2(iso / 100);
+      $('ev-txt').textContent = 'Eso equivale a EV ' + (Math.round(ev100 * 10) / 10).toString().replace('.', ',') + ' (a ISO 100).';
+      var evC = ev100 + Math.log2(isoC / 100) - comp; // EV a ISO del carrete, con el ajuste
+      var tb = $('resultado'); tb.innerHTML = '';
+      var larga = false;
+      APERTURAS.forEach(function (n) {
+        var tv = n * n / Math.pow(2, evC);
+        var extra = recip(tv);
+        var tAj = tv * Math.pow(2, extra);
+        var tStd = nearestStd(tAj);
+        if (tStd > 30.5 || tStd < 1 / 1100) return;
+        if (extra > 0) larga = true;
+        var pulso = tStd <= 1 / f;
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td class="num">f/' + String(n).replace('.', ',') + '</td><td class="num">' + fmtVel(tStd) + '</td><td class="' + (pulso ? 'si' : 'no') + '">' + (pulso ? 'Sí' : 'Apoya la cámara') + '</td>';
+        tb.appendChild(tr);
+      });
+      $('aviso-larga').textContent = larga ? 'Las velocidades de más de 1 segundo incluyen una compensación aproximada por reciprocidad (la película pierde sensibilidad con exposiciones largas). Es orientativa y depende del carrete: mira la ficha del tuyo.' : '';
+    }
+    ['m-ap', 'm-t', 'm-iso', 'c-iso', 'c-comp', 'c-f'].forEach(function (id) { $(id).addEventListener('input', calcular); $(id).addEventListener('change', calcular); });
+    calcular();
+  })();
+  </script>
+  <script defer src="/assets/sello.js?v=9748e2d4"></script>
+</body>
+</html>
