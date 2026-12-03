@@ -563,7 +563,7 @@ def construir(g):
                 'ig': 'the.golden.hour.girl',
                 'foto': '',  # ej. /assets/talleres/beatriz.jpg (con su permiso). Vacío = círculo con iniciales
                 'titulo': 'Con Beatriz, que <em>vive la analógica</em> a diario.',
-                'bio': 'Beatriz estudió Bellas Artes en TAI y hace fotografía de calle en analógico. Trabaja en una tienda y laboratorio de fotografía analógica, donde revela carretes de otras personas y da talleres de film soup y de retrato analógico. Por eso sabe de primera mano qué le pasa a una película cuando hay poca luz.',
+                'bio': 'Beatriz estudió Bellas Artes en TAI y hace fotografía de calle en analógico. Trabaja en una tienda y laboratorio de fotografía analógica, donde da talleres de film soup y de retrato analógico.',
             },
             'ponentes': 'Lo dan <strong>Beatriz Tamarit</strong>, especialista en analógico, y <a href="/sobre-mi/">Otto Kols</a>, fotógrafo en Madrid y autor del podcast Mirar Despacio.',
             'cierre': 'El objetivo no es conseguir fotos técnicamente perfectas, sino aprender a mirar la noche y descubrir todo lo que la analógica puede hacer con ella.',
