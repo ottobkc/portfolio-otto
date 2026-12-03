@@ -561,7 +561,7 @@ def construir(g):
             'con': {
                 'nombre': 'Beatriz Tamarit Carabias',
                 'ig': 'the.golden.hour.girl',
-                'foto': '',  # ej. /assets/talleres/beatriz.jpg (con su permiso). Vacío = círculo con iniciales
+                'foto': '/assets/talleres/beatriz.jpg',  # vacío = círculo con iniciales
                 'titulo': 'Con Beatriz, que <em>vive la analógica</em> a diario.',
                 'bio': 'Beatriz estudió Bellas Artes en TAI y hace fotografía de calle en analógico. Trabaja en una tienda y laboratorio de fotografía analógica, donde da talleres de film soup y de retrato analógico.',
             },
