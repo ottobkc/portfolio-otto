@@ -15,6 +15,8 @@ const MANUALES = {
     despues: ['Tu calle, de noche', 'Retrato de escaparate', 'Movimiento a propósito'] },
   iniciacion: { titulo: 'Primeros pasos', listo: true,
     despues: ['Tres diafragmas', 'Congelado o movido', 'Media hora sin automático'] },
+  'nocturna-analogica': { titulo: 'Nocturna en analógico', listo: true,
+    despues: [] }, // sin retos para casa: las fotos son de carrete y llegan reveladas
   composicion: { titulo: 'Composición en la calle', listo: true,
     despues: ['Un sitio, cinco encuadres', 'Tres capas', 'Rompe una regla'] },
 };

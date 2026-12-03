@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manual · Nocturna en analógico · Mirar Despacio</title>
+  <link rel="stylesheet" href="/assets/fuentes/fuentes.css">
+  <style>
+    :root {
+      --papel: #fbfbfa;
+      --papel-2: #f1f1ef;
+      --tinta: #17191c;
+      --gris: #62676e;
+      --linea: #dcdcd8;
+      --naranja: #e8821a;
+      --rosa: #e8347a;
+      --azul: #2b4a6f;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --mano: 'Caveat', cursive;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration-color: var(--naranja); text-underline-offset: 3px; }
+    .envoltura { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+    /* Portada: el degradado del cielo de noviembre, de la hora dorada a la hora azul */
+    .portada { background: linear-gradient(180deg, #f2c27a 0%, #e8821a 34%, #b9466a 62%, #2b4a6f 100%); color: #fff; padding: 56px 0 44px; position: relative; overflow: hidden; }
+    .portada::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: repeating-linear-gradient(90deg, rgba(23,25,28,.0) 0 22px, rgba(23,25,28,.22) 22px 23px); mask: linear-gradient(transparent, #000); pointer-events: none; }
+    .marca { font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; opacity: .9; }
+    .portada .envoltura { position: relative; }
+    .logo-md { position: absolute; top: -8px; right: 20px; z-index: 1; }
+    .logo-md img { display: block; width: 132px; height: auto; }
+    @media (max-width: 560px) { .logo-md img { width: 104px; } .portada .marca { max-width: 55%; } }
+    .portada h1 { font: 300 clamp(40px, 9vw, 64px)/1.02 var(--serif); margin: 18px 0 10px; letter-spacing: -.01em; }
+    .portada h1 em { font-style: italic; font-weight: 500; }
+    .portada p.sub { font: 300 italic 20px/1.4 var(--serif); margin: 0; max-width: 30ch; }
+    .portada .nota { font: 600 24px/1.1 var(--mano); margin-top: 26px; transform: rotate(-2deg); display: inline-block; }
+
+    nav.indice { border-bottom: 1px solid var(--linea); background: var(--papel); position: sticky; top: 0; z-index: 5; }
+    nav.indice ul { list-style: none; margin: 0 auto; padding: 0 20px; max-width: 720px; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+    nav.indice ul::-webkit-scrollbar { display: none; }
+    nav.indice a { display: block; padding: 13px 0; font: 500 14px/1 var(--sans); text-decoration: none; white-space: nowrap; color: var(--gris); }
+    /* En pantallas anchas el índice cabe entero en varias líneas; en el móvil se desliza y un degradado avisa de que hay más */
+    @media (min-width: 760px) { nav.indice ul { flex-wrap: wrap; overflow: visible; column-gap: 20px; row-gap: 0; } nav.indice a { padding: 10px 0; } }
+    @media (max-width: 759px) { nav.indice { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); } nav.indice ul { padding-right: 48px; } }
+    nav.indice a:hover { color: var(--tinta); }
+
+    section { padding: 44px 0 8px; }
+    .antetitulo { font: 600 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--naranja); margin: 0 0 10px; }
+    h2 { font: 300 clamp(30px, 6vw, 40px)/1.1 var(--serif); margin: 0 0 18px; }
+    h2 em { font-style: italic; color: var(--rosa); }
+    h3 { font: 500 21px/1.3 var(--serif); margin: 30px 0 8px; }
+    p { margin: 0 0 14px; }
+    .entradilla { font: 300 20px/1.5 var(--serif); }
+    .mano { font: 600 23px/1.15 var(--mano); color: var(--rosa); }
+    .aparte { border-left: 3px solid var(--naranja); padding: 4px 0 4px 16px; margin: 20px 0; }
+    .aparte.azul { border-left-color: var(--azul); }
+    ul.lista { padding-left: 20px; margin: 0 0 14px; }
+    ul.lista li { margin-bottom: 6px; }
+    strong { font-weight: 600; }
+
+    /* Calculadora de luz */
+    .luz { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 20px; margin: 22px 0; }
+    .luz label { font: 500 14px/1 var(--sans); color: var(--gris); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .luz input, .luz select { font: 500 16px var(--sans); padding: 8px 10px; border: 1px solid var(--linea); border-radius: 8px; background: var(--papel); color: var(--tinta); }
+    .franja { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; border-radius: 10px; overflow: hidden; }
+    .franja div { padding: 12px 10px; color: #fff; }
+    .franja div:nth-child(1) { background: #e9a64a; color: var(--tinta); }
+    .franja div:nth-child(2) { background: var(--naranja); }
+    .franja div:nth-child(3) { background: #9c4466; }
+    .franja div:nth-child(4) { background: var(--azul); }
+    .franja b { display: block; font: 500 22px/1.1 var(--serif); }
+    .franja span { font: 500 12px/1.3 var(--sans); }
+    .luz .falta { font: 600 22px/1.2 var(--mano); color: var(--rosa); margin: 14px 0 0; }
+    .luz small { display: block; color: var(--gris); font-size: 13px; margin-top: 8px; }
+
+    /* Tabla de ajustes */
+    .ajustes { width: 100%; border-collapse: collapse; margin: 18px 0 8px; font-size: 15px; }
+    .ajustes th { text-align: left; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); padding: 8px 8px 8px 0; border-bottom: 1.5px solid var(--tinta); }
+    .ajustes td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+    .ajustes td:first-child { font-weight: 600; }
+    @media (max-width: 560px) {
+      .ajustes thead { display: none; }
+      .ajustes tr { display: block; border-bottom: 1px solid var(--linea); padding: 12px 0; }
+      .ajustes td { display: block; border: 0; padding: 2px 0; }
+      .ajustes td:not(:first-child)::before { content: attr(data-t) ': '; color: var(--gris); font-size: 13px; }
+      .franja { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Ejercicios */
+    .ejercicio { background: var(--papel-2); border-radius: 14px; padding: 18px 20px; margin: 16px 0; position: relative; }
+    .ejercicio h3 { margin: 0 0 6px; padding-right: 40px; }
+    .ejercicio .cuando { font: 600 20px/1 var(--mano); color: var(--naranja); }
+    .ejercicio p:last-child { margin-bottom: 0; }
+    .ejercicio input[type=checkbox] { position: absolute; top: 18px; right: 18px; width: 24px; height: 24px; accent-color: var(--rosa); }
+    .ejercicio.hecho { opacity: .65; }
+
+    .errores dt { font: 500 19px/1.3 var(--serif); margin-top: 18px; }
+    .errores dd { margin: 4px 0 0; }
+
+    footer { margin-top: 48px; padding: 30px 0 48px; border-top: 1px solid var(--linea); color: var(--gris); font-size: 14px; }
+    footer .mano { font-size: 26px; }
+    @media print { nav.indice { display: none; } .portada { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  
+    /* Retos para después y autores */
+    .reto-casa { border: 1.5px solid var(--tinta); border-radius: 14px; padding: 18px 20px; margin: 16px 0; position: relative; background: #fff; }
+    .reto-casa .num { display: block; font: 300 34px/1 var(--serif); color: var(--naranja); margin: 0 0 6px; }
+    .reto-casa h3 { margin: 0 0 6px; }
+    .reto-casa p:last-child { margin-bottom: 0; }
+    .enviar { background: var(--tinta); color: var(--papel); border-radius: 14px; padding: 22px 20px; margin: 22px 0; }
+    .enviar h3 { margin: 0 0 8px; color: var(--papel); }
+    .enviar ul { padding-left: 18px; margin: 0 0 16px; }
+    .enviar li { margin-bottom: 6px; }
+    .enviar a.boton { display: inline-block; background: var(--naranja); color: #fff; text-decoration: none; font: 600 16px/1 var(--sans); padding: 14px 20px; border-radius: 999px; }
+    .enviar small { display: block; margin-top: 12px; opacity: .75; font-size: 13px; }
+    .autor { border-top: 1px solid var(--linea); padding: 16px 0 4px; }
+    .autor h3 { margin: 0 0 4px; }
+    .autor .que { font: 600 20px/1.2 var(--mano); color: var(--rosa); margin: 0 0 6px; }
+
+    /* Esquemas de composición */
+    .esquema { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; margin: 18px 0; }
+    .esquema svg { width: 96px; height: 72px; background: #fff; border: 1px solid var(--linea); border-radius: 6px; }
+    .esquema h3 { margin-top: 0; }
+    /* Simulador de exposición */
+    .sim { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 20px; margin: 22px 0; }
+    .sim .controles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .sim label { font: 500 13px/1.3 var(--sans); color: var(--gris); display: block; }
+    .sim select { width: 100%; margin-top: 4px; font: 500 16px var(--sans); padding: 8px; border: 1px solid var(--linea); border-radius: 8px; background: var(--papel); color: var(--tinta); }
+    .sim .escena { margin-top: 12px; }
+    .sim .resultado { margin-top: 16px; display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: center; }
+    .sim .foto { height: 80px; border-radius: 8px; background: linear-gradient(135deg, #c98a3c, #6d7f8f 55%, #2d3a45); position: relative; overflow: hidden; }
+    .sim .foto::after { content: ''; position: absolute; inset: 0; background: var(--velo, transparent); }
+    .sim .veredicto { font: 600 22px/1.15 var(--mano); color: var(--rosa); }
+    .sim ul { margin: 10px 0 0; padding-left: 18px; font-size: 15px; }
+    @media (max-width: 560px) { .sim .controles { grid-template-columns: 1fr; } }
+
+    /* Portada de este manual */
+    .portada { background: linear-gradient(180deg, #2b4a6f 0%, #1b2233 45%, #0e0f15 100%); }
+    .portada::after { background: repeating-linear-gradient(90deg, rgba(232,130,26,0) 0 38px, rgba(232,130,26,.35) 38px 40px, rgba(232,52,122,0) 40px 77px, rgba(232,52,122,.3) 77px 79px); }
+    .portada h1 em { color: #f2c27a; }
+  </style>
+  <link rel="manifest" href="/app.webmanifest">
+  <meta name="theme-color" content="#17191c">
+  <link rel="apple-touch-icon" href="/assets/app-180.png">
+  <meta name="apple-mobile-web-app-title" content="Mirar Despacio">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/assets/tema.css?v=1949d29d">
+</head>
+<body>
+
+  <header class="portada">
+    <div class="envoltura">
+      <a href="/socios/" class="logo-md" title="Mirar Despacio+"><img src="/assets/logo-md-blanco.png" alt="Mirar Despacio" width="150" height="50"></a>
+      <div class="marca">Manual del taller</div>
+      <h1>La noche,<br><em>en carrete</em></h1>
+      <p class="sub">Las luces de Navidad de Madrid, con película y sin red.</p>
+      <span class="nota">con Beatriz Tamarit y Otto</span>
+    </div>
+  </header>
+
+  <nav class="indice" aria-label="Índice">
+    <ul>
+      <li><a href="#antes">Antes</a></li>
+      <li><a href="#medir">Medir la luz</a></li>
+      <li><a href="#carrete">El carrete</a></li>
+      <li><a href="#despues">Después</a></li>
+    </ul>
+  </nav>
+
+  <main class="envoltura">
+
+    <section id="antes">
+      <p class="antetitulo">Antes de salir</p>
+      <h2>Lo que vamos a <em>hacer.</em></h2>
+      <p class="entradilla">Empezamos con una introducción corta a la exposición nocturna y a cómo se comporta la película con poca luz. Salimos a fotografiar las luces de Navidad de Madrid con ejercicios y propuestas creativas, y por el camino resolvemos dudas y revisamos los ajustes de cada cámara.</p>
+      <p>No buscamos fotos técnicamente perfectas, sino aprender a mirar la noche y ver todo lo que la analógica puede hacer con ella.</p>
+
+      <h3>Qué traer</h3>
+      <ul class="lista">
+        <li><strong>Tu cámara analógica de 35 mm</strong>, mejor con control manual de velocidad y apertura. Si no sabes si la tuya lo tiene, escríbeme antes y lo miramos.</li>
+        <li><strong>Un fotómetro, si lo tienes.</strong> Si no, la app Lghtmtr en el móvil. Yo llevo uno de mano, así que no te quedas sin medir.</li>
+        <li><strong>Ropa de abrigo y ganas de experimentar.</strong> Vamos a estar mucho rato en la calle, quietos esperando la foto.</li>
+        <li><strong>El carrete va incluido</strong> (ISO 800, uno por persona), y también su revelado y escaneado.</li>
+      </ul>
+      <p class="aparte">Nada de flash: mata las luces, que es lo que venimos a fotografiar. Con gente alrededor, la mochila por delante y la correa puesta.</p>
+    </section>
+
+    <section id="medir">
+      <p class="antetitulo">La parte técnica</p>
+      <h2>Medir la luz <em>de noche.</em></h2>
+      <p>De noche, el fotómetro se lía: tiene delante una escena casi negra con bombillas muy brillantes, y no sabe qué es lo importante.</p>
+      <ul class="lista">
+        <li><strong>Mide lo que quieres que se vea</strong>, no la bombilla. Apunta a la zona de luz media (una cara iluminada, un escaparate, una fachada) y no al foco.</li>
+        <li><strong>En negativo de color, mejor pasarse que quedarse corto.</strong> La película perdona bastante la sobreexposición, pero lo que queda sin luz en el negativo no se recupera. Ante la duda, dale un punto más de luz.</li>
+        <li><strong>A mano alzada</strong>, una velocidad de 1/30 con un objetivo de 50 mm suele ser el límite razonable. Por debajo, apoya la cámara en algo.</li>
+        <li><strong>Exposiciones largas:</strong> a partir de un segundo la película pierde sensibilidad y necesita algo más de tiempo del que marca el fotómetro. Lo probamos en el taller.</li>
+      </ul>
+      <p class="aparte">En la zona de socios de Mirar Despacio+ tienes la calculadora de exposición nocturna en analógico: le dices lo que marca tu fotómetro y te da las combinaciones posibles. Entras desde <a href="/socios/">mirardespacio.es/socios</a>.</p>
+    </section>
+
+    <section id="carrete">
+      <p class="antetitulo">La película</p>
+      <h2>Un carrete de <em>ISO 800.</em></h2>
+      <p>Es una película rápida, pensada justo para esto: tiene sensibilidad de sobra para la noche sin necesitar trípode.</p>
+      <ul class="lista">
+        <li><strong>El grano</strong> se nota más que en una película lenta, y de noche es parte del encanto. No lo trates de arreglar.</li>
+        <li><strong>Los colores</strong> cambian con cada luz: las bombillas cálidas tiran a naranja o rojo, los neones y las farolas, a verdes y azules. Puede salir algo distinto de lo que viste, y no pasa nada.</li>
+        <li><strong>Las luces fuertes</strong> dejan un halo alrededor. En las luces de Navidad queda muy bien.</li>
+        <li><strong>Pocas fotos, y no ves nada hasta el revelado.</strong> Cada disparo cuenta: piensa antes de apretar.</li>
+      </ul>
+    </section>
+
+    <section id="despues">
+      <p class="antetitulo">Después del taller</p>
+      <h2>Tus fotos <em>llegan después.</em></h2>
+      <ul class="lista">
+        <li>Al terminar dejamos los carretes para revelar y escanear.</li>
+        <li>Te llegan las fotos escaneadas por correo cuando estén listas.</li>
+        <li>Si tienes dudas con alguna, escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="envoltura">
+      <p class="mano">la noche también se revela</p>
+      <p>Manual del taller Nocturna en analógico · Mirar Despacio · Otto Kols. Solo para quien ha hecho el taller: por favor, no lo compartas.</p>
+    </div>
+  </footer>
+
+  <script src="/js/sesion.js"></script>
+  <script src="/js/instalar.js" defer></script>
+  <script defer src="/assets/sello.js?v=9748e2d4"></script>
+</body>
+</html>
