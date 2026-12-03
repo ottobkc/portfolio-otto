@@ -614,9 +614,9 @@ def construir(g):
             foto_c = (f'<img src="{C["foto"]}" alt="{html.escape(C["nombre"])}" width="76" height="76" style="width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;">' if C.get('foto')
                       else f'<span style="width:76px;height:76px;border-radius:50%;background:#e9e4da;color:#555;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">{ini}</span>')
             con_html = f"""
-    <section class="seccion">
+    <section style="padding:0 0 clamp(28px,4vw,44px);">
       <div class="envoltura estrecho">
-        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:34px 0 22px;">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 22px;">
           <img src="/assets/logo-md-cabecera.webp" alt="Mirar Despacio" width="120" height="40" style="height:44px;width:auto;">
           <span style="font-size:2rem;line-height:1;opacity:.55;">+</span>
           {foto_c}
@@ -643,7 +643,7 @@ def construir(g):
             f"<li>Terminamos viendo las fotos juntos{', tomando algo' if 'consumici' in ' '.join(t['incluye']).lower() else ''}.</li>")
         otros = ''.join(f'<li><a href="/talleres/{o["id"]}/">{html.escape(o["titulo"])}</a> · {html.escape(o["subtitulo"])}</li>' for o in td['talleres'] if o['id'] != t['id'])
         cuerpo_t = f"""
-    <section class="portada">
+    <section class="portada"{' style="padding-bottom:clamp(28px,4vw,44px);"' if L.get('con') else ''}>
       <div class="envoltura estrecho">
         <p class="antetitulo">Taller · {html.escape(t['titulo'])} · Madrid</p>
         <h1>{L['h1']}</h1>
