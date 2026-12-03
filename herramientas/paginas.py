@@ -564,6 +564,13 @@ def construir(g):
                 'foto': '/assets/talleres/beatriz.jpg',  # vacío = círculo con iniciales
                 'titulo': 'Con Beatriz, que <em>vive la analógica</em> a diario.',
                 'bio': 'Beatriz estudió Bellas Artes en TAI y hace fotografía de calle en analógico. Trabaja en una tienda y laboratorio de fotografía analógica, donde da talleres de film soup y de retrato analógico.',
+                'galeria': [
+                    ('/assets/talleres/nocturna-analogica-bea-1.jpg', 'Un tiovivo de dos pisos con miles de bombillas, fotografiado de noche en analógico'),
+                    ('/assets/talleres/nocturna-analogica-bea-2.jpg', 'Un puesto de Navidad iluminado con neones rojos y siluetas en primer plano'),
+                    ('/assets/talleres/nocturna-analogica-bea-3.jpg', 'Un cartel luminoso amarillo bajo un neón rojo, con colores saturados de película'),
+                    ('/assets/talleres/nocturna-analogica-bea-4.jpg', 'Gente en una pista de hielo de noche, con luces desenfocadas y reflejos de colores'),
+                ],
+                'galeria_pie': 'Fotos de Beatriz con el mismo carrete que usaremos en el taller, hechas en enero por esta misma zona.',
             },
             'ponentes': 'Lo dan <strong>Beatriz Tamarit</strong>, especialista en analógico, y <a href="/sobre-mi/">Otto Kols</a>, fotógrafo en Madrid y autor del podcast Mirar Despacio.',
             'cierre': 'El objetivo no es conseguir fotos técnicamente perfectas, sino aprender a mirar la noche y descubrir todo lo que la analógica puede hacer con ella.',
@@ -618,6 +625,15 @@ def construir(g):
         <p class="antetitulo">Con quién</p>
         <h2>{C['titulo']}</h2>
         <p>{html.escape(C['bio'])}</p>
+      </div>
+    </section>"""
+            if C.get('galeria'):
+                figs = ''.join(f'<img src="{src}" alt="{html.escape(alt)}" width="700" height="700" loading="lazy" style="width:100%;height:auto;display:block;border-radius:4px;padding:0;background:none;border:0;box-shadow:none;margin:0;">' for src, alt in C['galeria'])
+                con_html += f"""
+    <section style="padding:0 0 48px;">
+      <div class="envoltura">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">{figs}</div>
+        <p class="aviso" style="margin-top:10px;">{html.escape(C.get('galeria_pie', ''))}</p>
       </div>
     </section>"""
         trae_html = ('<p class="antetitulo" style="margin-top:20px;">Qué traer</p><ul class="lista">' + ''.join(f'<li>{html.escape(x)}</li>' for x in t['trae']) + '</ul>') if t.get('trae') else ''
