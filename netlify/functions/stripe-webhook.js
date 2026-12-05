@@ -76,6 +76,17 @@ async function compra(fs, context, s) {
   const base = { importe, moneda: String(s.currency || 'eur').toUpperCase(), email, nombre, pagoId: s.id };
   const avisos = [];
 
+  // ---------- Señal de una sesión de ottokols.es (actores / retrato) ----------
+  if (String(s.client_reference_id || '').startsWith('sesion_')) {
+    const id = String(s.client_reference_id).slice(7);
+    const r = await require('./sesiones').confirmarPago(fs, id, { id: s.id, importe });
+    await T.ingreso(fs, idPago, { ...base, categoria: 'sesiones-ottokols', concepto: 'Señal sesión' + (r ? ' · ' + r.sesion + ' · ' + r.dia : '') });
+    await T.avisoOtto(r ? `Sesión reservada: ${r.sesion} · ${r.cuando} · ${r.nombre}` : '⚠️ Señal de sesión sin reserva, revísala',
+      r ? [['Sesión', r.sesion], ['Cuándo', r.cuando], ['Nombre', r.nombre], ['Email', r.email], ['Teléfono', r.telefono || '—'], ['Mensaje', r.mensaje || '—'], ['Señal', T.eur(importe)]]
+        : [['Referencia', s.client_reference_id], ['Email', email], ['Importe', T.eur(importe)]], r ? r.email : email).catch(() => {});
+    return ok('sesion');
+  }
+
   const d = await T.datos();
   let prod = T.producto(d, s.client_reference_id);
   if (!prod && s.payment_link) prod = T.producto(d, null, await S.urlDeEnlace(s.payment_link).catch(() => ''));

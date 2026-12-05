@@ -94,3 +94,6 @@ exports.handler = async (event) => {
   return { statusCode: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=120',
     'Access-Control-Allow-Origin': ORIGENES.test(o) ? o : 'https://mirardespacio.es', Vary: 'Origin' }, body: JSON.stringify(lista) };
 };
+
+// Para que otras funciones (reservas de sesiones de ottokols) sepan qué días hay salida o taller
+exports.eventos = eventos;
