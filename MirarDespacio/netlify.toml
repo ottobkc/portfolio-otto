@@ -68,6 +68,13 @@
     Strict-Transport-Security = "max-age=31536000"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(self), payment=()"
 
+# Ajustes preestablecidos de las guías de edición de los manuales: que se descarguen, no que se abran como texto
+[[headers]]
+  for = "/manuales/*.xmp"
+  [headers.values]
+    Content-Disposition = "attachment"
+    Content-Type = "application/octet-stream"
+
 [[headers]]
   for = "/descargas/*"
   [headers.values]

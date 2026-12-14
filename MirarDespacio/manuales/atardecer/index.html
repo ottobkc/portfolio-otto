@@ -119,6 +119,32 @@
     .autor h3 { margin: 0 0 4px; }
     .autor .que { font: 600 20px/1.2 var(--mano); color: var(--rosa); margin: 0 0 6px; }
     @media print { nav.indice { display: none; } .portada { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+    /* Guía de edición */
+    .ed-pasos { counter-reset: paso; list-style: none; padding: 0; margin: 18px 0; }
+    .ed-pasos li { counter-increment: paso; position: relative; padding: 0 0 12px 46px; }
+    .ed-pasos li::before { content: counter(paso); position: absolute; left: 0; top: -4px; font: 300 30px/1 var(--serif); color: var(--naranja); }
+    .ed-programa { display: inline-block; font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; background: var(--tinta); color: var(--papel); padding: 6px 10px; border-radius: 999px; margin: 28px 0 0; }
+    .ed-programa.movil { background: var(--papel-2); color: var(--tinta); border: 1px solid var(--linea); }
+    .ed-tabla { width: 100%; border-collapse: collapse; margin: 14px 0 8px; font-size: 15px; }
+    .ed-tabla th { text-align: left; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); padding: 8px 8px 8px 0; border-bottom: 1.5px solid var(--tinta); }
+    .ed-tabla td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+    .ed-tabla td:first-child { font-weight: 600; white-space: nowrap; }
+    .ed-tabla td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 560px) {
+      .ed-tabla thead { display: none; }
+      .ed-tabla tr { display: block; border-bottom: 1px solid var(--linea); padding: 10px 0; }
+      .ed-tabla td { display: block; border: 0; padding: 2px 0; white-space: normal !important; }
+      .ed-tabla td:nth-child(2) { color: var(--rosa); font-weight: 600; }
+    }
+    .ed-ajuste { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; border: 1px solid var(--linea); background: #fff; border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+    .ed-ajuste h3 { margin: 0; font-size: 19px; }
+    .ed-ajuste p { grid-column: 1; margin: 0; font-size: 15px; color: var(--gris); }
+    .ed-ajuste a { grid-column: 2; grid-row: 1 / span 2; text-decoration: none; font: 600 14px/1 var(--sans); background: var(--tinta); color: var(--papel); padding: 12px 16px; border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 560px) { .ed-ajuste { grid-template-columns: 1fr; } .ed-ajuste a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; } }
+    details.ed-instalar { background: var(--papel-2); border-radius: 14px; padding: 14px 18px; margin: 16px 0; }
+    details.ed-instalar summary { cursor: pointer; font-weight: 600; }
+    details.ed-instalar p:last-child { margin-bottom: 0; }
   </style>
   <link rel="manifest" href="/app.webmanifest">
   <meta name="theme-color" content="#17191c">
@@ -152,7 +178,7 @@
       <li><a href="#retos">Retos para casa</a></li>
       <li><a href="#donde">Dónde practicar</a></li>
       <li><a href="#autores">Autores</a></li>
-      <li><a href="#despues">Después</a></li>
+      <li><a href="#despues">Edición</a></li>
     </ul>
   </nav>
 
@@ -432,13 +458,95 @@
 
     <section id="despues">
       <p class="antetitulo">Después del taller</p>
-      <h2>Elegir es parte <em>de la foto.</em></h2>
+      <h2>El atardecer ya trae <em>el color.</em></h2>
+      <p class="entradilla">La luz de la tarde ya es cálida, tiene contraste y sombras largas. La edición no tiene que añadir nada: solo recuperar el cielo, decidir cuánta calidez quieres y no pasarte con la saturación.</p>
+      <p class="aparte"><strong>Ningún número de esta guía es una receta.</strong> Son orientaciones para que sepas hacia dónde mover cada control y, más o menos, cuánto. Cada foto pide lo suyo: si una te pide otra cosa, hazle caso a la foto. Y compara cada poco con el antes (en Lightroom, tecla <strong>\</strong>; en el móvil, deja el dedo pulsado sobre la foto).</p>
+      <h3>En qué orden</h3>
+      <ol class="ed-pasos">
+        <li><strong>Elige antes de editar.</strong> Elige tres. No veinte: tres. Las que mejor cuentan la luz de esa tarde.</li>
+        <li><strong>Endereza y recorta.</strong> Con el sol bajo los horizontes y los edificios se tuercen sin darte cuenta. Ponlos rectos.</li>
+        <li><strong>La luz de toda la foto:</strong> exposición, contraste, altas luces, sombras, blancos y negros.</li>
+        <li><strong>El color:</strong> temperatura primero, luego intensidad y, si hace falta, color a color.</li>
+        <li><strong>Los retoques por zonas,</strong> solo si la foto los pide.</li>
+        <li><strong>Para.</strong> Deja la foto una hora y vuelve a mirarla. Casi siempre sobra algo.</li>
+      </ol>
+      <span class="ed-programa">Lightroom o Camera Raw</span>
+      <h3>Paso a paso</h3>
+      <table class="ed-tabla">
+        <thead><tr><th>Control</th><th>Orientación</th><th>Para qué</th></tr></thead>
+        <tbody>
+          <tr><td>Corrección de objetivo</td><td>activar</td><td>Perfil del objetivo y «Quitar aberración cromática»: en los contraluces salen bordes de color.</td></tr>
+          <tr><td>Temperatura</td><td>no la «corrijas»</td><td>Déjala como quieras recordar la tarde. En RAW, 5500–6500 K para la hora dorada y 4000–5000 K para la azul. En JPG, de +5 a +15 o de −5 a −15.</td></tr>
+          <tr><td>Exposición</td><td>−0,3 a +0,3</td><td>Si mediste bien, apenas hay que tocarla.</td></tr>
+          <tr><td>Altas luces</td><td>−40 a −80</td><td>Recupera el cielo. Si está blanco del todo, no hay nada que recuperar.</td></tr>
+          <tr><td>Sombras</td><td>+10 a +30</td><td>Abre las caras en luz rasante. En siluetas, 0 o incluso negativo.</td></tr>
+          <tr><td>Blancos / Negros</td><td>−10 a +10 / −5 a −20</td><td>En siluetas, negros hasta −35: que el negro sea limpio.</td></tr>
+          <tr><td>Contraste</td><td>+5 a +15</td><td>La luz baja ya da contraste.</td></tr>
+          <tr><td>Neblina</td><td>−15 a +10</td><td>En negativo suaviza el contraluz y da sensación de aire y luz. En positivo, solo si el cielo ha salido lavado.</td></tr>
+          <tr><td>Intensidad / Saturación</td><td>+5 a +15 / −10 a 0</td><td>Sube intensidad y, si acaso, baja saturación. El atardecer ya tiene color de sobra.</td></tr>
+          <tr><td>Mezcla de color</td><td>naranja −5 a −20</td><td>Pieles menos anaranjadas. Luminancia del naranja +5 para darles luz. En la hora azul, azul +5 a +15.</td></tr>
+          <tr><td>Gradación de color</td><td>sutil</td><td>Luces cálidas (tono 35–45, saturación 10–20) y sombras frías (tono 210–225, saturación 5–10).</td></tr>
+          <tr><td>Enfoque</td><td>cantidad 30–50</td><td>Con ISO bajo apenas hay ruido: no hace falta reducirlo.</td></tr>
+        </tbody>
+      </table>
+      <h3>Por zonas</h3>
       <ul class="lista">
-        <li><strong>Elige tres.</strong> No veinte: tres. Las que mejor cuentan la luz de esa tarde.</li>
-        <li><strong>Edición mínima:</strong> ajusta la temperatura de color al gusto, baja las altas luces para recuperar el cielo y levanta un poco las sombras si hace falta. Cuidado con la saturación: el atardecer ya tiene color de sobra.</li>
-        <li><strong>Repite el ejercicio de la esquina</strong> otro día, en tu barrio. Es la mejor manera de aprender cuánto cambia la luz en una hora.</li>
-        <li>Si tienes dudas con alguna foto, escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</li>
+        <li><strong>Cielo:</strong> «Seleccionar cielo» y exposición −0,2 a −0,5, o un degradado lineal desde arriba. Mejor que bajar toda la foto.</li>
+        <li><strong>Una cara a contraluz:</strong> máscara radial con exposición +0,3 a +0,5 y algo de sombras. Sin que parezca que lleva un foco.</li>
+        <li><strong>Siluetas:</strong> pincel sobre la figura con sombras y negros hacia abajo, para que el recorte quede limpio.</li>
       </ul>
+      <span class="ed-programa movil">En el móvil, con Snapseed</span>
+      <ol class="ed-pasos">
+        <li><strong>Herramientas → Ajustar imagen.</strong> Luces −30 a −70, Sombras +5 a +25 (0 en siluetas), Contraste +5 a +15.</li>
+        <li><strong>Calidez:</strong> +5 a +15 para la hora dorada, −5 a −15 para la azul. Saturación entre −10 y 0. Ambiente como mucho +10.</li>
+        <li><strong>Pincel → Exposición</strong> sobre el cielo, en −0,3 o −0,7, si ha quedado claro.</li>
+        <li><strong>Retoque selectivo:</strong> un punto en la cara a contraluz para darle brillo.</li>
+        <li><strong>Detalles:</strong> Estructura y Nitidez como mucho +15.</li>
+        <li><strong>Viñeta</strong> suave si quieres cerrar la foto. Y Exportar → Guardar una copia.</li>
+      </ol>
+      <h3>Ajustes preestablecidos</h3>
+      <p>Uno para cada momento de la tarde. Aplica el que corresponde a la luz de esa foto, no el mismo a todas. Sirven para Lightroom (ordenador y móvil) y Camera Raw. No tocan la exposición ni la temperatura, porque eso depende de cada foto: ajústalas tú.</p>
+      <p class="mano">después de aplicarlo, baja la «Cantidad»: casi siempre queda mejor entre 50 y 80</p>
+      <div class="ed-ajuste">
+        <h3>MD · Hora dorada</h3>
+        <p>Luz cálida sin pasarse: cielo recuperado, sombras abiertas y pieles que no parecen naranjas.</p>
+        <a href="/manuales/atardecer/ajustes/md-hora-dorada.xmp" download>Descargar</a>
+      </div>
+      <div class="ed-ajuste">
+        <h3>MD · Contraluz y silueta</h3>
+        <p>Negros limpios y cielo con color. Para figuras recortadas contra el sol.</p>
+        <a href="/manuales/atardecer/ajustes/md-contraluz-silueta.xmp" download>Descargar</a>
+      </div>
+      <div class="ed-ajuste">
+        <h3>MD · Hora azul</h3>
+        <p>Azules profundos y farolas recién encendidas, cálidas pero sin chillar.</p>
+        <a href="/manuales/atardecer/ajustes/md-hora-azul.xmp" download>Descargar</a>
+      </div>
+      <details class="ed-instalar">
+        <summary>Cómo instalarlos</summary>
+        <p><strong>Lightroom en el móvil (vale la versión gratis):</strong> descarga el archivo, abre cualquier foto en Lightroom, entra en <em>Ajustes preestablecidos</em>, ve a los tuyos, toca los tres puntos y elige <em>Importar</em>. Busca el archivo en Descargas (o en Archivos, en el iPhone).</p>
+        <p><strong>Lightroom Classic:</strong> en el panel <em>Ajustes preestablecidos</em>, toca el <em>+</em> y elige <em>Importar ajustes preestablecidos</em>.</p>
+        <p><strong>Camera Raw (Photoshop):</strong> pestaña <em>Ajustes preestablecidos</em>, menú de los tres puntos, <em>Importar perfiles y ajustes preestablecidos</em>.</p>
+        <p>Te aparecen en el grupo <em>Mirar Despacio</em>. Si los instalas en el ordenador con tu cuenta de Adobe, pasan solos al móvil.</p>
+      </details>
+      <h3>Errores típicos al editar</h3>
+      <dl class="errores">
+        <dt>El naranja fluorescente</dt>
+        <dd>Saturación demasiado alta. Bájala hasta que la foto parezca la tarde que viviste, no una postal.</dd>
+        <dt>Siluetas grises</dt>
+        <dd>Has subido las sombras. En una silueta, la figura es negra: bájalas, y los negros también.</dd>
+        <dt>Todo iluminado por igual</dt>
+        <dd>Sombras a tope y luces a tope dan un efecto HDR que se come la hora. La luz de la tarde tiene zonas oscuras: déjalas.</dd>
+        <dt>Pieles de zanahoria</dt>
+        <dd>Baja la saturación del naranja y súbele un poco la luminancia.</dd>
+      </dl>
+      <h3>Antes de publicar</h3>
+      <ul class="lista">
+        <li><strong>Instagram:</strong> vertical, 1080 × 1350 px (4:5) o 1080 × 1440 px (3:4). En JPG, calidad 80–90 % y espacio de color sRGB.</li>
+        <li><strong>Edita con el brillo de la pantalla a media altura.</strong> Con el brillo a tope, las fotos se ven más claras de lo que son y luego en otros móviles salen oscuras.</li>
+        <li>Si al publicar le añades un filtro de Instagram encima, deshaces tu edición. Mejor no.</li>
+      </ul>
+      <p>¿Dudas con alguna foto? Súbela en los <a href="#retos">retos para casa</a> y te la comento, o escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</p>
     </section>
 
   </main>

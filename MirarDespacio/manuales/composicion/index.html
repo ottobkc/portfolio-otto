@@ -146,6 +146,32 @@
     .portada .marca { color: var(--naranja); }
     .portada h1 em { color: var(--rosa); }
     .portada .nota { color: var(--naranja); }
+
+    /* Guía de edición */
+    .ed-pasos { counter-reset: paso; list-style: none; padding: 0; margin: 18px 0; }
+    .ed-pasos li { counter-increment: paso; position: relative; padding: 0 0 12px 46px; }
+    .ed-pasos li::before { content: counter(paso); position: absolute; left: 0; top: -4px; font: 300 30px/1 var(--serif); color: var(--naranja); }
+    .ed-programa { display: inline-block; font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; background: var(--tinta); color: var(--papel); padding: 6px 10px; border-radius: 999px; margin: 28px 0 0; }
+    .ed-programa.movil { background: var(--papel-2); color: var(--tinta); border: 1px solid var(--linea); }
+    .ed-tabla { width: 100%; border-collapse: collapse; margin: 14px 0 8px; font-size: 15px; }
+    .ed-tabla th { text-align: left; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); padding: 8px 8px 8px 0; border-bottom: 1.5px solid var(--tinta); }
+    .ed-tabla td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+    .ed-tabla td:first-child { font-weight: 600; white-space: nowrap; }
+    .ed-tabla td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 560px) {
+      .ed-tabla thead { display: none; }
+      .ed-tabla tr { display: block; border-bottom: 1px solid var(--linea); padding: 10px 0; }
+      .ed-tabla td { display: block; border: 0; padding: 2px 0; white-space: normal !important; }
+      .ed-tabla td:nth-child(2) { color: var(--rosa); font-weight: 600; }
+    }
+    .ed-ajuste { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; border: 1px solid var(--linea); background: #fff; border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+    .ed-ajuste h3 { margin: 0; font-size: 19px; }
+    .ed-ajuste p { grid-column: 1; margin: 0; font-size: 15px; color: var(--gris); }
+    .ed-ajuste a { grid-column: 2; grid-row: 1 / span 2; text-decoration: none; font: 600 14px/1 var(--sans); background: var(--tinta); color: var(--papel); padding: 12px 16px; border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 560px) { .ed-ajuste { grid-template-columns: 1fr; } .ed-ajuste a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; } }
+    details.ed-instalar { background: var(--papel-2); border-radius: 14px; padding: 14px 18px; margin: 16px 0; }
+    details.ed-instalar summary { cursor: pointer; font-weight: 600; }
+    details.ed-instalar p:last-child { margin-bottom: 0; }
   </style>
   <link rel="manifest" href="/app.webmanifest">
   <meta name="theme-color" content="#17191c">
@@ -179,7 +205,7 @@
       <li><a href="#retos">Retos para casa</a></li>
       <li><a href="#donde">Dónde practicar</a></li>
       <li><a href="#autores">Autores</a></li>
-      <li><a href="#despues">Después</a></li>
+      <li><a href="#despues">Edición</a></li>
     </ul>
   </nav>
 
@@ -405,13 +431,96 @@
 
     <section id="despues">
       <p class="antetitulo">Después del taller</p>
-      <h2>Recortar también <em>es componer.</em></h2>
+      <h2>Editar también <em>es componer.</em></h2>
+      <p class="entradilla">En este taller la edición no va de colores bonitos. Va de que la mirada llegue donde tú quieres: recortar lo que sobra, enderezar, oscurecer lo que distrae y dar un poco de luz a lo importante.</p>
+      <p class="aparte"><strong>Ningún número de esta guía es una receta.</strong> Son orientaciones para que sepas hacia dónde mover cada control y, más o menos, cuánto. Cada foto pide lo suyo: si una te pide otra cosa, hazle caso a la foto. Y compara cada poco con el antes (en Lightroom, tecla <strong>\</strong>; en el móvil, deja el dedo pulsado sobre la foto).</p>
+      <h3>En qué orden</h3>
+      <ol class="ed-pasos">
+        <li><strong>Elige antes de editar.</strong> Elige tres y pregúntate por qué funcionan: qué herramienta de composición usaste en cada una.</li>
+        <li><strong>Endereza y recorta.</strong> Aquí es donde más se juega. Abajo tienes cómo.</li>
+        <li><strong>La luz de toda la foto:</strong> exposición, contraste, altas luces, sombras, blancos y negros.</li>
+        <li><strong>El color:</strong> temperatura primero, luego intensidad y, si hace falta, color a color.</li>
+        <li><strong>Los retoques por zonas,</strong> solo si la foto los pide.</li>
+        <li><strong>Para.</strong> Deja la foto una hora y vuelve a mirarla. Casi siempre sobra algo.</li>
+      </ol>
+      <h3>Recortar con intención</h3>
       <ul class="lista">
-        <li><strong>Elige tres</strong> y pregúntate por qué funcionan: qué herramienta usaste en cada una.</li>
-        <li><strong>Recorta con intención:</strong> endereza el horizonte (o tuércelo del todo) y quita lo que sobra en los bordes. Pero no recortes para salvar una foto: la próxima vez acércate al disparar.</li>
-        <li><strong>Practica una herramienta por salida:</strong> un día solo líneas, otro solo capas, otro solo espacio negativo. Así se aprende a ver.</li>
-        <li>Si tienes dudas con alguna foto, escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</li>
+        <li><strong>Endereza el horizonte</strong> o las verticales de los edificios. O tuércelo del todo, a propósito. Lo que no funciona es «casi recto».</li>
+        <li><strong>Quita lo que sobra en los bordes:</strong> medio coche, un brazo cortado, una mancha de luz en la esquina.</li>
+        <li><strong>Mantén la proporción</strong> (3:2, la de tu cámara, o 4:5 para Instagram). Cambiarla en cada foto rompe la serie.</li>
+        <li><strong>No recortes para salvar una foto:</strong> si tienes que quitar la mitad, la próxima vez acércate al disparar.</li>
       </ul>
+      <span class="ed-programa">Lightroom o Camera Raw</span>
+      <h3>Paso a paso</h3>
+      <table class="ed-tabla">
+        <thead><tr><th>Control</th><th>Orientación</th><th>Para qué</th></tr></thead>
+        <tbody>
+          <tr><td>Geometría / Upright</td><td>«Nivelado» o «Vertical»</td><td>Endereza solo. Si deforma demasiado, hazlo a mano con la herramienta de recorte.</td></tr>
+          <tr><td>Exposición</td><td>−0,3 a +0,3</td><td>Lo justo para que la foto respire.</td></tr>
+          <tr><td>Contraste</td><td>+5 a +20</td><td>Separa capas y marca las líneas.</td></tr>
+          <tr><td>Altas luces</td><td>−20 a −50</td><td>Una zona muy clara se lleva la mirada. Si no es tu sujeto, bájala.</td></tr>
+          <tr><td>Sombras</td><td>−10 a +20</td><td>Ojo: las sombras también componen. Si las aclaras mucho, desaparece la forma.</td></tr>
+          <tr><td>Negros</td><td>−5 a −20</td><td>Da peso a las zonas oscuras.</td></tr>
+          <tr><td>Claridad</td><td>+5 a +15</td><td>Ayuda a que se lean las líneas. Más, y se ve artificial.</td></tr>
+          <tr><td>Saturación</td><td>−10 a 0</td><td>Que el color no compita con la forma.</td></tr>
+          <tr><td>Mezcla de color</td><td>el color que distrae</td><td>Ese cartel rojo en la esquina: bájale saturación (−20 a −50) y luminancia, y deja de llamar la atención.</td></tr>
+          <tr><td>Viñeta</td><td>−5 a −20</td><td>Cierra los bordes y lleva la mirada al centro. Que no se note como un círculo oscuro.</td></tr>
+        </tbody>
+      </table>
+      <h3>Por zonas: aclarar y oscurecer</h3>
+      <ul class="lista">
+        <li><strong>El sujeto:</strong> una máscara radial con exposición +0,2 a +0,4. Es lo que hacían en el cuarto oscuro con las manos.</li>
+        <li><strong>Lo que distrae:</strong> pincel con exposición −0,3 a −0,7 sobre esa zona clara del borde.</li>
+        <li><strong>Borrar cosas:</strong> solo lo pequeño (un papel en el suelo, una mancha del sensor). En foto de calle no se quita a nadie ni se cambia lo que pasó.</li>
+      </ul>
+      <p class="aparte azul"><strong>Un truco:</strong> pasa la foto a blanco y negro un momento. Sin color se ve enseguida si las líneas, las capas y el equilibrio funcionan. Luego vuelve al color, o quédate en blanco y negro.</p>
+      <span class="ed-programa movil">En el móvil, con Snapseed</span>
+      <ol class="ed-pasos">
+        <li><strong>Recortar:</strong> elige la proporción (4:5 para Instagram) y encuadra.</li>
+        <li><strong>Girar</strong> para enderezar, y <strong>Perspectiva</strong> si los edificios se caen hacia atrás.</li>
+        <li><strong>Ajustar imagen:</strong> Contraste +5 a +20, Luces −20 a −50, Saturación −10 a 0.</li>
+        <li><strong>Pincel → Exposición</strong> para oscurecer lo que distrae (−0,3 a −0,7) y aclarar el sujeto (+0,3).</li>
+        <li><strong>Viñeta:</strong> exterior −10 a −20, con el centro sobre tu sujeto.</li>
+        <li><strong>Blanco y negro</strong> para comprobar la composición. Si te gusta, quédate así. Y Exportar → Guardar una copia.</li>
+      </ol>
+      <h3>Ajustes preestablecidos</h3>
+      <p>Dos puntos de partida sobrios: la idea es que la foto se sostenga por la composición, no por el ajuste. Sirven para Lightroom (ordenador y móvil) y Camera Raw. No tocan la exposición ni la temperatura, porque eso depende de cada foto: ajústalas tú.</p>
+      <p class="mano">después de aplicarlo, baja la «Cantidad»: casi siempre queda mejor entre 50 y 80</p>
+      <div class="ed-ajuste">
+        <h3>MD · Composición neutra</h3>
+        <p>Algo de contraste, colores calmados y bordes un poco más oscuros para que la mirada vaya al centro.</p>
+        <a href="/manuales/composicion/ajustes/md-composicion-neutra.xmp" download>Descargar</a>
+      </div>
+      <div class="ed-ajuste">
+        <h3>MD · Forma en blanco y negro</h3>
+        <p>Solo líneas, capas y luces. Úsalo también para comprobar si la composición se sostiene.</p>
+        <a href="/manuales/composicion/ajustes/md-forma-bn.xmp" download>Descargar</a>
+      </div>
+      <details class="ed-instalar">
+        <summary>Cómo instalarlos</summary>
+        <p><strong>Lightroom en el móvil (vale la versión gratis):</strong> descarga el archivo, abre cualquier foto en Lightroom, entra en <em>Ajustes preestablecidos</em>, ve a los tuyos, toca los tres puntos y elige <em>Importar</em>. Busca el archivo en Descargas (o en Archivos, en el iPhone).</p>
+        <p><strong>Lightroom Classic:</strong> en el panel <em>Ajustes preestablecidos</em>, toca el <em>+</em> y elige <em>Importar ajustes preestablecidos</em>.</p>
+        <p><strong>Camera Raw (Photoshop):</strong> pestaña <em>Ajustes preestablecidos</em>, menú de los tres puntos, <em>Importar perfiles y ajustes preestablecidos</em>.</p>
+        <p>Te aparecen en el grupo <em>Mirar Despacio</em>. Si los instalas en el ordenador con tu cuenta de Adobe, pasan solos al móvil.</p>
+      </details>
+      <h3>Errores típicos al editar</h3>
+      <dl class="errores">
+        <dt>Recortar demasiado</dt>
+        <dd>Pierdes calidad y, sobre todo, contexto. Si la foto solo funciona recortada a la mitad, apúntatelo para la próxima salida: acércate.</dd>
+        <dt>Enderezar lo que estaba torcido a propósito</dt>
+        <dd>Si lo inclinaste para dar movimiento, no lo «arregles».</dd>
+        <dt>Una viñeta que se ve</dt>
+        <dd>Si se nota un círculo oscuro, es demasiada. Bájala hasta que deje de verse y solo se sienta.</dd>
+        <dt>Borrar lo que molesta de la escena</dt>
+        <dd>Quitar a una persona o un objeto cambia lo que pasó. En foto de calle, mejor elegir otro encuadre al disparar.</dd>
+      </dl>
+      <h3>Antes de publicar</h3>
+      <ul class="lista">
+        <li><strong>Instagram:</strong> vertical, 1080 × 1350 px (4:5) o 1080 × 1440 px (3:4). En JPG, calidad 80–90 % y espacio de color sRGB.</li>
+        <li><strong>Edita con el brillo de la pantalla a media altura.</strong> Con el brillo a tope, las fotos se ven más claras de lo que son y luego en otros móviles salen oscuras.</li>
+        <li>Si al publicar le añades un filtro de Instagram encima, deshaces tu edición. Mejor no.</li>
+      </ul>
+      <p>¿Dudas con alguna foto? Súbela en los <a href="#retos">retos para casa</a> y te la comento, o escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</p>
     </section>
 
   </main>

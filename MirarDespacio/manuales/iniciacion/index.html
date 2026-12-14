@@ -140,6 +140,32 @@
     /* Portada de este manual */
     .portada { background: linear-gradient(160deg, #f2c27a 0%, #e8821a 45%, #e8347a 100%); }
     .portada::after { height: 100%; mask: none; background: radial-gradient(circle at 82% 58%, transparent 0 46px, rgba(255,255,255,.35) 46px 48px, transparent 48px 70px, rgba(255,255,255,.22) 70px 72px, transparent 72px); }
+
+    /* Guía de edición */
+    .ed-pasos { counter-reset: paso; list-style: none; padding: 0; margin: 18px 0; }
+    .ed-pasos li { counter-increment: paso; position: relative; padding: 0 0 12px 46px; }
+    .ed-pasos li::before { content: counter(paso); position: absolute; left: 0; top: -4px; font: 300 30px/1 var(--serif); color: var(--naranja); }
+    .ed-programa { display: inline-block; font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; background: var(--tinta); color: var(--papel); padding: 6px 10px; border-radius: 999px; margin: 28px 0 0; }
+    .ed-programa.movil { background: var(--papel-2); color: var(--tinta); border: 1px solid var(--linea); }
+    .ed-tabla { width: 100%; border-collapse: collapse; margin: 14px 0 8px; font-size: 15px; }
+    .ed-tabla th { text-align: left; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); padding: 8px 8px 8px 0; border-bottom: 1.5px solid var(--tinta); }
+    .ed-tabla td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+    .ed-tabla td:first-child { font-weight: 600; white-space: nowrap; }
+    .ed-tabla td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 560px) {
+      .ed-tabla thead { display: none; }
+      .ed-tabla tr { display: block; border-bottom: 1px solid var(--linea); padding: 10px 0; }
+      .ed-tabla td { display: block; border: 0; padding: 2px 0; white-space: normal !important; }
+      .ed-tabla td:nth-child(2) { color: var(--rosa); font-weight: 600; }
+    }
+    .ed-ajuste { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; border: 1px solid var(--linea); background: #fff; border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+    .ed-ajuste h3 { margin: 0; font-size: 19px; }
+    .ed-ajuste p { grid-column: 1; margin: 0; font-size: 15px; color: var(--gris); }
+    .ed-ajuste a { grid-column: 2; grid-row: 1 / span 2; text-decoration: none; font: 600 14px/1 var(--sans); background: var(--tinta); color: var(--papel); padding: 12px 16px; border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 560px) { .ed-ajuste { grid-template-columns: 1fr; } .ed-ajuste a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; } }
+    details.ed-instalar { background: var(--papel-2); border-radius: 14px; padding: 14px 18px; margin: 16px 0; }
+    details.ed-instalar summary { cursor: pointer; font-weight: 600; }
+    details.ed-instalar p:last-child { margin-bottom: 0; }
   </style>
   <link rel="manifest" href="/app.webmanifest">
   <meta name="theme-color" content="#17191c">
@@ -174,7 +200,7 @@
       <li><a href="#retos">Retos para casa</a></li>
       <li><a href="#donde">Dónde practicar</a></li>
       <li><a href="#autores">Autores</a></li>
-      <li><a href="#despues">Después</a></li>
+      <li><a href="#despues">Edición</a></li>
     </ul>
   </nav>
 
@@ -453,13 +479,81 @@
 
     <section id="despues">
       <p class="antetitulo">Después del taller</p>
-      <h2>Sal <em>esta semana.</em></h2>
+      <h2>Editar <em>poco y bien.</em></h2>
+      <p class="entradilla">Editar no es arreglar una foto mala: es terminar una buena. Con cinco o seis controles tienes de sobra. Aquí van los básicos, qué hace cada uno y cuánto moverlo más o menos.</p>
+      <p class="aparte"><strong>Ningún número de esta guía es una receta.</strong> Son orientaciones para que sepas hacia dónde mover cada control y, más o menos, cuánto. Cada foto pide lo suyo: si una te pide otra cosa, hazle caso a la foto. Y compara cada poco con el antes (en Lightroom, tecla <strong>\</strong>; en el móvil, deja el dedo pulsado sobre la foto).</p>
+      <h3>RAW o JPG</h3>
+      <p>El <strong>JPG</strong> sale ya procesado por la cámara: pesa poco y se ve bien, pero al editar aguanta menos. El <strong>RAW</strong> guarda todo lo que vio el sensor: hay que editarlo siempre, pero te deja recuperar cielos y sombras. Si tu cámara deja guardar los dos a la vez (RAW + JPG), es una buena forma de empezar.</p>
+      <h3>En qué orden</h3>
+      <ol class="ed-pasos">
+        <li><strong>Elige antes de editar.</strong> Elige tus tres mejores fotos de cada salida y edita solo esas. Editar doscientas no enseña nada.</li>
+        <li><strong>Endereza y recorta.</strong> Que el horizonte esté recto. Es lo primero que se nota cuando no lo está.</li>
+        <li><strong>La luz de toda la foto:</strong> exposición, contraste, altas luces, sombras, blancos y negros.</li>
+        <li><strong>El color:</strong> temperatura primero, luego intensidad y, si hace falta, color a color.</li>
+        <li><strong>Los retoques por zonas,</strong> solo si la foto los pide.</li>
+        <li><strong>Para.</strong> Deja la foto una hora y vuelve a mirarla. Casi siempre sobra algo.</li>
+      </ol>
+      <span class="ed-programa">Lightroom o Camera Raw</span>
+      <h3>Los controles básicos</h3>
+      <table class="ed-tabla">
+        <thead><tr><th>Control</th><th>Orientación</th><th>Para qué</th></tr></thead>
+        <tbody>
+          <tr><td>Exposición</td><td>−0,5 a +0,5</td><td>Aclara u oscurece toda la foto. Si tienes que moverla más de un paso, la próxima vez mide mejor al disparar.</td></tr>
+          <tr><td>Contraste</td><td>+5 a +20</td><td>Separa claros y oscuros. Con más, la foto gana fuerza; con demasiado, se pierden detalles.</td></tr>
+          <tr><td>Altas luces</td><td>−20 a −60</td><td>Baja solo lo más claro: recupera cielos y ventanas.</td></tr>
+          <tr><td>Sombras</td><td>+10 a +30</td><td>Sube solo lo más oscuro: se ven las caras a la sombra. Sin pasarse.</td></tr>
+          <tr><td>Blancos y Negros</td><td>±10 / −5 a −20</td><td>Los extremos: unos negros un poco más profundos dan cuerpo a la foto.</td></tr>
+          <tr><td>Temperatura</td><td>a tu gusto</td><td>Hacia azul, más fría; hacia amarillo, más cálida. Corrige si la foto tiene un color raro que no viste.</td></tr>
+          <tr><td>Intensidad</td><td>+5 a +20</td><td>Sube los colores apagados y respeta las pieles. Úsala antes que la saturación.</td></tr>
+          <tr><td>Saturación</td><td>−10 a +5</td><td>Sube todos los colores por igual. Es fácil pasarse.</td></tr>
+        </tbody>
+      </table>
+      <p class="mano">si te gusta cómo queda, guárdalo como tu propio ajuste y aplícalo a la siguiente</p>
+      <span class="ed-programa movil">En el móvil, con Snapseed</span>
+      <ol class="ed-pasos">
+        <li><strong>Recortar y Girar</strong> para enderezar.</li>
+        <li><strong>Herramientas → Ajustar imagen.</strong> Desliza el dedo arriba y abajo para elegir el control, y a los lados para moverlo.</li>
+        <li>Empieza por <strong>Brillo</strong> (−20 a +20), luego <strong>Contraste</strong> (+5 a +20), <strong>Luces</strong> (−20 a −50) y <strong>Sombras</strong> (+10 a +30).</li>
+        <li><strong>Calidez</strong> si la foto tiene un color raro, y <strong>Saturación</strong> como mucho +10.</li>
+        <li>Mantén pulsada la foto para ver el antes. Si ya te gusta, para.</li>
+        <li><strong>Exportar → Guardar una copia,</strong> así no pierdes la original.</li>
+      </ol>
+      <h3>Ajustes preestablecidos</h3>
+      <p>Dos ajustes para empezar a editar sin perderte. Aplícalos y mira qué ha cambiado en cada control: es la mejor forma de aprender qué hace cada uno. Sirven para Lightroom (ordenador y móvil) y Camera Raw. No tocan la exposición ni la temperatura, porque eso depende de cada foto: ajústalas tú.</p>
+      <p class="mano">después de aplicarlo, baja la «Cantidad»: casi siempre queda mejor entre 50 y 80</p>
+      <div class="ed-ajuste">
+        <h3>MD · Punto de partida</h3>
+        <p>Lo justo para que una foto gane: algo de contraste, cielo recuperado y color natural.</p>
+        <a href="/manuales/iniciacion/ajustes/md-punto-de-partida.xmp" download>Descargar</a>
+      </div>
+      <div class="ed-ajuste">
+        <h3>MD · Blanco y negro suave</h3>
+        <p>Un blanco y negro con grises, sin dramatismo. Bueno para retratos y escenas tranquilas.</p>
+        <a href="/manuales/iniciacion/ajustes/md-bn-suave.xmp" download>Descargar</a>
+      </div>
+      <details class="ed-instalar">
+        <summary>Cómo instalarlos</summary>
+        <p><strong>Lightroom en el móvil (vale la versión gratis):</strong> descarga el archivo, abre cualquier foto en Lightroom, entra en <em>Ajustes preestablecidos</em>, ve a los tuyos, toca los tres puntos y elige <em>Importar</em>. Busca el archivo en Descargas (o en Archivos, en el iPhone).</p>
+        <p><strong>Lightroom Classic:</strong> en el panel <em>Ajustes preestablecidos</em>, toca el <em>+</em> y elige <em>Importar ajustes preestablecidos</em>.</p>
+        <p><strong>Camera Raw (Photoshop):</strong> pestaña <em>Ajustes preestablecidos</em>, menú de los tres puntos, <em>Importar perfiles y ajustes preestablecidos</em>.</p>
+        <p>Te aparecen en el grupo <em>Mirar Despacio</em>. Si los instalas en el ordenador con tu cuenta de Adobe, pasan solos al móvil.</p>
+      </details>
+      <h3>Errores típicos al editar</h3>
+      <dl class="errores">
+        <dt>Mover todos los controles a tope</dt>
+        <dd>Si un control pasa de 50, para y mira la foto de lejos. Casi nunca hace falta tanto.</dd>
+        <dt>Editar para salvar una foto mala</dt>
+        <dd>Una foto movida o desenfocada no se arregla. Mejor elegir otra.</dd>
+        <dt>Cada foto de un estilo</dt>
+        <dd>Si editas una serie, que se parezcan entre sí. Usa el mismo ajuste como base.</dd>
+      </dl>
+      <h3>Antes de publicar</h3>
       <ul class="lista">
-        <li><strong>Sal a hacer fotos en los próximos días,</strong> aunque sea media hora por tu barrio, antes de que se te olvide dónde está cada cosa en la cámara.</li>
-        <li><strong>Repite los ejercicios</strong> sin prisa. La segunda vez se entiende todo mucho mejor.</li>
-        <li><strong>Elige tus tres mejores fotos</strong> de cada salida. Elegir es la mitad de aprender a mirar.</li>
-        <li>Si te atascas con algún ajuste de tu cámara, escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</li>
+        <li><strong>Instagram:</strong> vertical, 1080 × 1350 px (4:5) o 1080 × 1440 px (3:4). En JPG, calidad 80–90 % y espacio de color sRGB.</li>
+        <li><strong>Edita con el brillo de la pantalla a media altura.</strong> Con el brillo a tope, las fotos se ven más claras de lo que son y luego en otros móviles salen oscuras.</li>
+        <li>Si al publicar le añades un filtro de Instagram encima, deshaces tu edición. Mejor no.</li>
       </ul>
+      <p>¿Dudas con alguna foto? Súbela en los <a href="#retos">retos para casa</a> y te la comento, o escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</p>
     </section>
 
   </main>

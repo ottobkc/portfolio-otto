@@ -141,6 +141,32 @@
     .portada { background: linear-gradient(180deg, #2b4a6f 0%, #1b2233 45%, #0e0f15 100%); }
     .portada::after { background: repeating-linear-gradient(90deg, rgba(232,130,26,0) 0 38px, rgba(232,130,26,.35) 38px 40px, rgba(232,52,122,0) 40px 77px, rgba(232,52,122,.3) 77px 79px); }
     .portada h1 em { color: #f2c27a; }
+
+    /* Guía de edición */
+    .ed-pasos { counter-reset: paso; list-style: none; padding: 0; margin: 18px 0; }
+    .ed-pasos li { counter-increment: paso; position: relative; padding: 0 0 12px 46px; }
+    .ed-pasos li::before { content: counter(paso); position: absolute; left: 0; top: -4px; font: 300 30px/1 var(--serif); color: var(--naranja); }
+    .ed-programa { display: inline-block; font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; background: var(--tinta); color: var(--papel); padding: 6px 10px; border-radius: 999px; margin: 28px 0 0; }
+    .ed-programa.movil { background: var(--papel-2); color: var(--tinta); border: 1px solid var(--linea); }
+    .ed-tabla { width: 100%; border-collapse: collapse; margin: 14px 0 8px; font-size: 15px; }
+    .ed-tabla th { text-align: left; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); padding: 8px 8px 8px 0; border-bottom: 1.5px solid var(--tinta); }
+    .ed-tabla td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+    .ed-tabla td:first-child { font-weight: 600; white-space: nowrap; }
+    .ed-tabla td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 560px) {
+      .ed-tabla thead { display: none; }
+      .ed-tabla tr { display: block; border-bottom: 1px solid var(--linea); padding: 10px 0; }
+      .ed-tabla td { display: block; border: 0; padding: 2px 0; white-space: normal !important; }
+      .ed-tabla td:nth-child(2) { color: var(--rosa); font-weight: 600; }
+    }
+    .ed-ajuste { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; border: 1px solid var(--linea); background: #fff; border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+    .ed-ajuste h3 { margin: 0; font-size: 19px; }
+    .ed-ajuste p { grid-column: 1; margin: 0; font-size: 15px; color: var(--gris); }
+    .ed-ajuste a { grid-column: 2; grid-row: 1 / span 2; text-decoration: none; font: 600 14px/1 var(--sans); background: var(--tinta); color: var(--papel); padding: 12px 16px; border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 560px) { .ed-ajuste { grid-template-columns: 1fr; } .ed-ajuste a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; } }
+    details.ed-instalar { background: var(--papel-2); border-radius: 14px; padding: 14px 18px; margin: 16px 0; }
+    details.ed-instalar summary { cursor: pointer; font-weight: 600; }
+    details.ed-instalar p:last-child { margin-bottom: 0; }
   </style>
   <link rel="manifest" href="/app.webmanifest">
   <meta name="theme-color" content="#17191c">
@@ -173,7 +199,7 @@
       <li><a href="#retos">Retos para casa</a></li>
       <li><a href="#donde">Dónde practicar</a></li>
       <li><a href="#autores">Autores</a></li>
-      <li><a href="#despues">Después</a></li>
+      <li><a href="#despues">Edición</a></li>
     </ul>
   </nav>
 
@@ -182,7 +208,7 @@
     <section id="antes">
       <p class="antetitulo">Antes de salir</p>
       <h2>Lo que vamos a <em>hacer.</em></h2>
-      <p class="entradilla">Empezamos sentados, un rato corto, para entender cómo se mide con poca luz. Salimos con la hora azul todavía en el cielo, nos metemos en las calles con más luz artificial y volvemos al mismo sitio a ver las fotos tomando algo.</p>
+      <p class="entradilla">Empezamos sentados, unos 45 minutos y con la consumición incluida, para entender cómo se mide con poca luz. Salimos con la hora azul todavía en el cielo y nos metemos en las calles con más luz artificial. Al terminar, quien quiera se queda a tomar algo (eso ya corre por cuenta de cada uno).</p>
       <p>Lee este manual una vez antes del taller para llegar con el vocabulario, y vuelve a él cuando salgas solo de noche.</p>
 
       <h3>Qué traer</h3>
@@ -444,13 +470,96 @@
     <section id="despues">
       <p class="antetitulo">Después del taller</p>
       <h2>La noche se edita <em>con cuidado.</em></h2>
+      <p class="entradilla">Una buena foto de noche se puede estropear en dos minutos de edición: aclarando para «ver más», quitando el ruido hasta dejar la piel de plástico o dejando que cada farola pinte de un color. Esta guía es para que no pase.</p>
+      <p class="aparte"><strong>Ningún número de esta guía es una receta.</strong> Son orientaciones para que sepas hacia dónde mover cada control y, más o menos, cuánto. Cada foto pide lo suyo: si una te pide otra cosa, hazle caso a la foto. Y compara cada poco con el antes (en Lightroom, tecla <strong>\</strong>; en el móvil, deja el dedo pulsado sobre la foto).</p>
+      <h3>En qué orden</h3>
+      <ol class="ed-pasos">
+        <li><strong>Elige antes de editar.</strong> De una noche salen muchas fotos movidas o desenfocadas. Quédate con las que funcionan antes de tocar ningún control.</li>
+        <li><strong>Endereza y recorta.</strong> Las calles de noche engañan: busca una línea vertical (una farola, el borde de un edificio) y ponla recta.</li>
+        <li><strong>La luz de toda la foto:</strong> exposición, contraste, altas luces, sombras, blancos y negros.</li>
+        <li><strong>El color:</strong> temperatura primero, luego intensidad y, si hace falta, color a color.</li>
+        <li><strong>Los retoques por zonas,</strong> solo si la foto los pide.</li>
+        <li><strong>Para.</strong> Deja la foto una hora y vuelve a mirarla. Casi siempre sobra algo.</li>
+      </ol>
+      <span class="ed-programa">Lightroom o Camera Raw</span>
+      <h3>Paso a paso</h3>
+      <p>Mejor en RAW: de noche es donde más se nota. Con JPG también vale, pero tendrás menos margen en las luces y en el color.</p>
+      <table class="ed-tabla">
+        <thead><tr><th>Control</th><th>Orientación</th><th>Para qué</th></tr></thead>
+        <tbody>
+          <tr><td>Corrección de objetivo</td><td>activar</td><td>Marca el perfil del objetivo y «Quitar aberración cromática»: los neones dejan bordes morados.</td></tr>
+          <tr><td>Temperatura</td><td>decide una</td><td>Cálida (en RAW, 5000–5500 K) o limpia (3800–4300 K). En JPG, de −10 a −20 para limpiar. La misma en toda la serie.</td></tr>
+          <tr><td>Exposición</td><td>−0,3 a +0,3</td><td>Si disparaste a −1 como en el taller, no hace falta subirla. La noche es oscura.</td></tr>
+          <tr><td>Altas luces</td><td>−40 a −80</td><td>Devuelve el color a letreros y escaparates.</td></tr>
+          <tr><td>Sombras</td><td>0 a +20</td><td>Solo lo justo para que se lea una cara. Más, y parece de día.</td></tr>
+          <tr><td>Blancos</td><td>−10 a +10</td><td>Con Alt (Opción en Mac) pulsada ves qué se está quemando.</td></tr>
+          <tr><td>Negros</td><td>−10 a −25</td><td>Que lo negro sea negro.</td></tr>
+          <tr><td>Contraste</td><td>+5 a +15</td><td>Un poco, para que las luces destaquen.</td></tr>
+          <tr><td>Claridad y textura</td><td>0 a +10</td><td>Con más salen halos alrededor de las luces y se marca el ruido.</td></tr>
+          <tr><td>Intensidad / Saturación</td><td>+5 a +15 / 0 a −10</td><td>Mejor intensidad que saturación: respeta las pieles.</td></tr>
+          <tr><td>Mezcla de color</td><td>verde −20 a −40</td><td>Los fluorescentes y algunas farolas LED tiñen de verde. Si el naranja chilla, bájale saturación (−10 a −25).</td></tr>
+          <tr><td>Reducción de ruido</td><td>luminancia 15–35</td><td>Para ISO 3200–6400. Si tu versión tiene «Eliminar ruido» (con IA), úsalo con cantidad 30–50 y deja el deslizador en 0.</td></tr>
+          <tr><td>Enfoque</td><td>cantidad 30–50</td><td>Sube «Máscara» a 50–60 para no enfocar el ruido de las zonas lisas.</td></tr>
+        </tbody>
+      </table>
+      <h3>Por zonas</h3>
       <ul class="lista">
-        <li><strong>Elige tres.</strong> Las que mejor cuentan esa noche.</li>
-        <li><strong>No aclares de más.</strong> La tentación es levantar las sombras para "ver más". Deja que lo oscuro sea oscuro.</li>
-        <li><strong>Reduce el ruido con moderación.</strong> Un poco de grano es noche; demasiada reducción deja la piel como de plástico.</li>
-        <li><strong>Ajusta la temperatura</strong> a la sensación que quieres: cálida y cercana, o fría y urbana.</li>
-        <li>Si tienes dudas con alguna foto, escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</li>
+        <li><strong>Una cara en un escaparate:</strong> una máscara radial sobre la cara, exposición +0,2 a +0,4. Que la cara mande.</li>
+        <li><strong>Un letrero quemado:</strong> pincel encima y altas luces abajo. Si sigue blanco, déjalo: no hay información.</li>
+        <li><strong>El cielo de la hora azul:</strong> «Seleccionar cielo» y un poco de saturación en los azules. Poco.</li>
       </ul>
+      <span class="ed-programa movil">En el móvil, con Snapseed</span>
+      <ol class="ed-pasos">
+        <li><strong>Herramientas → Ajustar imagen.</strong> Luces −30 a −60, Sombras 0 a +15, Contraste +5 a +15, Brillo entre −5 y +5. Ambiente casi a 0: sube el ruido.</li>
+        <li><strong>Calidez</strong> (en Ajustar imagen o en Balance de blancos): de −10 a −25 para una noche limpia, de 0 a +10 para una cálida.</li>
+        <li><strong>Saturación</strong> entre 0 y +10. Si un color ya chilla, no la subas.</li>
+        <li><strong>Detalles:</strong> Estructura y Nitidez como mucho +10. Snapseed no quita bien el ruido, así que no lo intentes: un poco de grano es noche.</li>
+        <li><strong>Retoque selectivo:</strong> un punto sobre la cara para darle un poco de brillo, o sobre un letrero para bajárselo.</li>
+        <li><strong>Viñeta:</strong> exterior −10 a −20 si quieres cerrar la foto. Y luego Exportar → Guardar una copia.</li>
+      </ol>
+      <h3>Ajustes preestablecidos</h3>
+      <p>Tres puntos de partida para las fotos de esta noche. Pruébalos, elige el que va con tu serie y retoca desde ahí. Sirven para Lightroom (ordenador y móvil) y Camera Raw. No tocan la exposición ni la temperatura, porque eso depende de cada foto: ajústalas tú.</p>
+      <p class="mano">después de aplicarlo, baja la «Cantidad»: casi siempre queda mejor entre 50 y 80</p>
+      <div class="ed-ajuste">
+        <h3>MD · Noche cálida</h3>
+        <p>Farolas doradas, sombras profundas y verdes de fluorescente apagados. La noche como la recuerdas.</p>
+        <a href="/manuales/nocturna/ajustes/md-noche-calida.xmp" download>Descargar</a>
+      </div>
+      <div class="ed-ajuste">
+        <h3>MD · Noche limpia</h3>
+        <p>Más urbana y fría: menos naranja de sodio, sombras azuladas y luces blancas.</p>
+        <a href="/manuales/nocturna/ajustes/md-noche-limpia.xmp" download>Descargar</a>
+      </div>
+      <div class="ed-ajuste">
+        <h3>MD · Noche en blanco y negro</h3>
+        <p>Contraste y grano sin miedo, a lo Moriyama. Para cuando los colores se pelean y la foto va de formas.</p>
+        <a href="/manuales/nocturna/ajustes/md-noche-bn.xmp" download>Descargar</a>
+      </div>
+      <details class="ed-instalar">
+        <summary>Cómo instalarlos</summary>
+        <p><strong>Lightroom en el móvil (vale la versión gratis):</strong> descarga el archivo, abre cualquier foto en Lightroom, entra en <em>Ajustes preestablecidos</em>, ve a los tuyos, toca los tres puntos y elige <em>Importar</em>. Busca el archivo en Descargas (o en Archivos, en el iPhone).</p>
+        <p><strong>Lightroom Classic:</strong> en el panel <em>Ajustes preestablecidos</em>, toca el <em>+</em> y elige <em>Importar ajustes preestablecidos</em>.</p>
+        <p><strong>Camera Raw (Photoshop):</strong> pestaña <em>Ajustes preestablecidos</em>, menú de los tres puntos, <em>Importar perfiles y ajustes preestablecidos</em>.</p>
+        <p>Te aparecen en el grupo <em>Mirar Despacio</em>. Si los instalas en el ordenador con tu cuenta de Adobe, pasan solos al móvil.</p>
+      </details>
+      <h3>Errores típicos al editar</h3>
+      <dl class="errores">
+        <dt>Levantar las sombras hasta que parece de día</dt>
+        <dd>Es lo más habitual. Si quieres ver más, la próxima vez busca más luz al disparar; al editar, deja que lo oscuro sea oscuro.</dd>
+        <dt>Piel de plástico</dt>
+        <dd>Demasiada reducción de ruido. Bájala hasta que vuelva a verse algo de grano. El grano de noche no molesta; la cara de cera, sí.</dd>
+        <dt>Halos alrededor de las luces</dt>
+        <dd>Claridad o neblina demasiado altas. Bájalas a 0 y vuelve a subirlas poco a poco.</dd>
+        <dt>Cada farola de un color</dt>
+        <dd>Baja la saturación del verde y, si hace falta, la del naranja. O pásala a blanco y negro.</dd>
+      </dl>
+      <h3>Antes de publicar</h3>
+      <ul class="lista">
+        <li><strong>Instagram:</strong> vertical, 1080 × 1350 px (4:5) o 1080 × 1440 px (3:4). En JPG, calidad 80–90 % y espacio de color sRGB.</li>
+        <li><strong>Edita con el brillo de la pantalla a media altura.</strong> Con el brillo a tope, las fotos se ven más claras de lo que son y luego en otros móviles salen oscuras.</li>
+        <li>Si al publicar le añades un filtro de Instagram encima, deshaces tu edición. Mejor no.</li>
+      </ul>
+      <p>¿Dudas con alguna foto? Súbela en los <a href="#retos">retos para casa</a> y te la comento, o escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</p>
     </section>
 
   </main>
