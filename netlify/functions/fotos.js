@@ -18,7 +18,7 @@
 //  - SIN cuenta, con su enlace personal ottokols.es/subir/?c=<clave> (lo manda Otto desde el CRM
 //    a la gente de cada salida). Es la forma fácil: sin contraseñas. Solo fotos de salidas.
 //  - con sesión y solo el manual de un taller (rol "taller-<id>"): únicamente las fotos de los
-//    ejercicios de después de ESE taller (tipo 'taller', refId '<id>-<n>'), desde la página del manual.
+//    ejercicios de ESE taller, los del día y los de después (tipo 'taller', refId '<id>-<n>' o '<id>-t<n>'), desde la página del manual.
 // Las fotos de cada persona se reconocen por su email, entre por donde entre.
 const { db, FieldValue, conLimite } = require('../lib/firestore');
 const { usuarioDe } = require('../lib/cuentas');
@@ -28,12 +28,14 @@ const { MANUALES, urlManual } = require('../lib/manuales');
 
 // ¿Puede subir fotos de los ejercicios de este taller? (tiene su manual, o es Otto)
 const tieneManual = (yo, id) => !!(MANUALES[id] && yo && (yo.admin || (yo.manuales || []).includes(id)));
-// refId de un ejercicio de taller: '<taller>-<n>' -> {id, n, titulo} o null
+// refId de un ejercicio de taller: '<taller>-<n>' (reto para casa) o '<taller>-t<n>' (ejercicio hecho en el taller)
+// -> {id, n, titulo, enTaller} o null
 function ejercicioTaller(refId) {
-  const m = /^([a-z0-9]+)-(\d{1,2})$/.exec(String(refId || ''));
+  const m = /^([a-z0-9-]+?)-(t?)(\d{1,2})$/.exec(String(refId || ''));
   if (!m || !MANUALES[m[1]]) return null;
-  const titulo = (MANUALES[m[1]].despues || [])[Number(m[2]) - 1];
-  return titulo ? { id: m[1], n: Number(m[2]), titulo } : null;
+  const enTaller = m[2] === 't';
+  const titulo = ((enTaller ? MANUALES[m[1]].durante : MANUALES[m[1]].despues) || [])[Number(m[3]) - 1];
+  return titulo ? { id: m[1], n: Number(m[3]), titulo, enTaller } : null;
 }
 
 const MAX_BYTES = 6 * 1024 * 1024;
@@ -386,7 +388,7 @@ exports.handler = async (event, context) => {
     } else if (tipo === 'taller') {
       const ej = ejercicioTaller(refId);
       if (!ej || !tieneManual(yo, ej.id)) return res(h, 403, { error: 'sin-manual' });
-      refNombre = `Taller ${MANUALES[ej.id].titulo} · ${ej.titulo}`;
+      refNombre = `Taller ${MANUALES[ej.id].titulo} · ${ej.enTaller ? 'En el taller: ' : ''}${ej.titulo}`;
       enlace = urlManual(ej.id);
       docId = `${refId}_${yo.id}`; // una foto por ejercicio (se puede cambiar mientras no esté comentada)
       const previa = mias.find((f) => f.id === docId);

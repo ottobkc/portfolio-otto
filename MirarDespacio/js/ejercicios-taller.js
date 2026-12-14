@@ -1,9 +1,11 @@
-// Ejercicios de después del taller, dentro de la página de cada manual (mirardespacio.es/manuales/<id>/).
+// Fotos de los ejercicios de cada taller, dentro de la página de su manual (mirardespacio.es/manuales/<id>/):
+// los que se hacen durante el taller (.ejercicio, refId '<id>-t<n>') y los retos para casa (.ej-despues, '<id>-<n>').
 // Cada persona sube una foto por ejercicio; Otto la comenta desde el CRM (pestaña Fotos) y le llega
 // un email con el enlace a este manual, donde puede leer el comentario y responder en el hilo.
 //
 // En la página:
 //   <div class="ej-despues" data-n="1"> … enunciado … <div class="ej-zona"></div></div>
+//   <div class="ejercicio" data-ej="1"> … enunciado … <div class="ej-zona"></div></div>
 //   <script src="/js/sesion.js"></script>
 //   <script src="/js/hilo.js"></script>
 //   <script src="/js/ejercicios-taller.js" data-taller="atardecer"></script>
@@ -92,7 +94,12 @@
     });
   }
 
-  var refId = function (n) { return TALLER + '-' + n; };
+  var refId = function (n) { return TALLER + '-' + n; }; // n: '2' (reto para casa) o 't2' (ejercicio del taller)
+  var ZONAS = '.ej-despues .ej-zona, .ejercicio .ej-zona';
+  var numDe = function (zona) {
+    var c = zona.closest('.ej-despues');
+    return c ? c.getAttribute('data-n') : 't' + zona.closest('.ejercicio').getAttribute('data-ej');
+  };
   var miFoto = function (n) { return datos && datos.mias.filter(function (f) { return f.refId === refId(n); })[0]; };
 
   function formulario(n) {
@@ -109,7 +116,7 @@
   }
 
   function pintarZona(el) {
-    var n = el.closest('.ej-despues').getAttribute('data-n');
+    var n = numDe(el);
     var f = miFoto(n);
     if (!f) {
       el.innerHTML = '<button type="button" class="ej-boton" data-abrir="' + n + '">📷 Subir mi foto</button>';
@@ -127,14 +134,14 @@
   }
 
   function pintar() {
-    document.querySelectorAll('.ej-despues .ej-zona').forEach(pintarZona);
+    document.querySelectorAll(ZONAS).forEach(pintarZona);
     if (window.MDHilo) MDHilo.irA();
   }
   function cargar() {
     return llamar('GET', null, '?taller=' + encodeURIComponent(TALLER)).then(function (d) { datos = d; pintar(); }).catch(function (e) {
       var msg = e.codigo === 'sesion' ? 'Para subir tus fotos, <a href="/acceso/?a=manual-' + esc(TALLER) + '">vuelve a entrar con tu cuenta</a>.'
         : 'No se han podido cargar tus fotos. Recarga la página.';
-      document.querySelectorAll('.ej-despues .ej-zona').forEach(function (z) { z.innerHTML = '<p class="ej-estado">' + msg + '</p>'; });
+      document.querySelectorAll(ZONAS).forEach(function (z) { z.innerHTML = '<p class="ej-estado">' + msg + '</p>'; });
     });
   }
 
@@ -195,12 +202,12 @@
   });
 
   if (!window.netlifyIdentity) {
-    document.querySelectorAll('.ej-despues .ej-zona').forEach(function (z) { z.innerHTML = '<p class="ej-estado">No se ha podido cargar la subida de fotos. Recarga la página.</p>'; });
+    document.querySelectorAll(ZONAS).forEach(function (z) { z.innerHTML = '<p class="ej-estado">No se ha podido cargar la subida de fotos. Recarga la página.</p>'; });
     return;
   }
   netlifyIdentity.on('init', function (u) {
     if (u) cargar();
-    else document.querySelectorAll('.ej-despues .ej-zona').forEach(function (z) {
+    else document.querySelectorAll(ZONAS).forEach(function (z) {
       z.innerHTML = '<p class="ej-estado">Para subir tus fotos, <a href="/acceso/?a=manual-' + esc(TALLER) + '">entra con tu cuenta</a>.</p>';
     });
   });

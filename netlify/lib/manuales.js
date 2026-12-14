@@ -5,19 +5,25 @@
 // La protección está en la función edge «socios» de mirardespacio.es (no hay que tocarla). Al añadir un manual nuevo:
 //   1. su carpeta en MirarDespacio/manuales/<id>/
 //   2. 'listo: true' aquí y su nombre en MANUALES_CRM (PortfolioOtto/crm/index.html)
-// 'despues': los «Retos para casa» de cada manual (mismos títulos, mismo orden). Cada persona sube una foto por
-// ejercicio desde el manual (fotos.js, tipo 'taller') y Otto la comenta desde el CRM, pestaña Fotos.
-// El número de cada ejercicio es su posición (1, 2, 3): si cambias el orden, cambian las fotos ya subidas.
+// 'durante': los ejercicios que se hacen en el taller (los «.ejercicio» del manual, mismos títulos, mismo orden).
+// 'despues': los «Retos para casa» de cada manual (mismos títulos, mismo orden). De los dos, cada persona sube una
+// foto por ejercicio desde el manual (fotos.js, tipo 'taller') y Otto la comenta desde el CRM, pestaña Fotos.
+// refId: '<id>-<n>' para los retos para casa y '<id>-t<n>' para los del taller.
+// El número de cada ejercicio es su posición (1, 2, 3…): si cambias el orden, cambian las fotos ya subidas.
 const MANUALES = {
   atardecer: { titulo: 'Callejera al atardecer', listo: true,
+    durante: ['Cara de lado', 'Solo sombras', 'Pesca de silueta', 'La misma esquina, tres veces', 'Luz contra luz'],
     despues: ['Tu esquina, tres luces', 'Una silueta con historia', 'Cruzar la luz'] },
   nocturna: { titulo: 'Callejera nocturna', listo: true,
+    durante: ['Calle con cielo', 'Retrato de escaparate', 'Silueta contra la luz', 'El doble', 'Barrido'],
     despues: ['Tu calle, de noche', 'Retrato de escaparate', 'Movimiento a propósito'] },
   iniciacion: { titulo: 'Primeros pasos', listo: true,
+    durante: ['f/2 contra f/11', 'Congela y mueve', 'Tres de la misma', 'Sol y sombra', 'Cinco sin caras'],
     despues: ['Tres diafragmas', 'Congelado o movido', 'Media hora sin automático'] },
   'nocturna-analogica': { titulo: 'Nocturna en analógico', listo: true,
     despues: [] }, // sin retos para casa: las fotos son de carrete y llegan reveladas
   composicion: { titulo: 'Composición en la calle', listo: true,
+    durante: ['Cinco encuadres, un sitio', 'Sigue la línea', 'Tres capas', 'Espacio negativo', 'La correcta y la otra'],
     despues: ['Un sitio, cinco encuadres', 'Tres capas', 'Rompe una regla'] },
 };
 const URL_BASE = 'https://mirardespacio.es';
