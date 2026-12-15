@@ -3,6 +3,8 @@
 // - No sale en las páginas donde la gente se está apuntando o comprando (talleres, salidas, regalo, tienda,
 //   tutorías): ahí estorbaba (dic. 2026: 57 vistas, 1 pedida).
 // - En el móvil sale como una franja abajo (no tapa la página: Google penaliza las ventanas a pantalla completa).
+//   El botón de la franja lleva a /guia/ en vez de abrir ahí el formulario: con el teclado del iPhone la franja
+//   se movía al tocar «Mándamela» y el toque caía en la casilla de avisos (dic. 2026).
 // - Si la cierras no vuelve en 30 días; si pides la guía, no vuelve nunca. Se guarda en este navegador
 //   (localStorage, sin cookies). Si el navegador no deja guardar, simplemente puede volver a salir.
 // - Cualquier elemento [data-guia-form] de la página (p. ej. /guia/) usa el mismo envío.
@@ -21,8 +23,8 @@
     '.gd button.enviar{background:#17191c;color:#fff;border:0;padding:12px;font:inherit;font-weight:500;border-radius:6px;cursor:pointer}' +
     '.gd .cerrar{position:absolute;top:8px;right:10px;background:none;border:0;font-size:1.5rem;line-height:1;color:#62676e;cursor:pointer;padding:6px}' +
     '.gd .legal{font-size:.75rem;color:#7a746a;margin:4px 0 0}.gd .legal a{color:inherit}.gd .gd-trampa{position:absolute;left:-9999px}' +
-    '.gd-barra{position:fixed;left:10px;right:10px;bottom:10px;z-index:900;max-width:none;width:auto;padding:16px 16px 14px}.gd-barra h3{font-size:1.15rem;padding-right:28px}.gd-barra p{font-size:.88rem;margin-bottom:10px}' +
-    '.gd-barra:not(.abierta) form{display:none}';
+    '.gd-barra{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:900;max-width:none;width:auto;padding:16px 16px 14px}.gd-barra h3{font-size:1.15rem;padding-right:28px}.gd-barra p{font-size:.88rem;margin-bottom:10px}' +
+    '.gd-barra form{display:none}.gd a.enviar{display:block;text-align:center;text-decoration:none;padding:14px;border-radius:6px;background:#17191c;color:#fff;font-weight:500;touch-action:manipulation}';
   var FORM = '<form data-guia-form><input type="email" name="email" placeholder="Tu correo" required autocomplete="email">' +
     '<input class="gd-trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<label class="ck"><input type="checkbox" name="avisos"> Quiero recibir también avisos de salidas y talleres (pocos, lo prometo).</label>' +
@@ -62,7 +64,7 @@
     caja.innerHTML = '<button class="cerrar" type="button" aria-label="Cerrar">×</button>' +
       '<h3>10 ejercicios para volver a <em>disfrutar haciendo fotos.</em></h3>' +
       '<p>Diez retos cortos para tu próxima salida. Gratis, te llega al correo en un minuto y vale cualquier cámara, también el móvil.</p>' +
-      (movil ? '<button class="enviar" type="button" data-abrir style="width:100%">Quiero la guía</button>' : '') + FORM;
+      (movil ? '<a class="enviar" href="/guia/" data-abrir>Quiero la guía</a>' : '') + FORM;
     var fondo = null;
     if (movil) document.body.appendChild(caja);
     else { fondo = document.createElement('div'); fondo.className = 'gd-fondo'; fondo.appendChild(caja); document.body.appendChild(fondo);
@@ -73,7 +75,7 @@
     document.addEventListener('keydown', tecla);
     caja.querySelector('.cerrar').addEventListener('click', cerrar);
     var abrir = caja.querySelector('[data-abrir]');
-    if (abrir) abrir.addEventListener('click', function () { track('guia-abrir'); caja.classList.add('abierta'); abrir.remove(); caja.querySelector('input[type=email]').focus(); });
+    if (abrir) abrir.addEventListener('click', function () { track('guia-abrir'); guardar({ cerrado: Date.now() }); });
     conectar(caja.querySelector('form'), movil ? 'barra' : 'ventana', function () { setTimeout(quitar, 6000); });
     track('guia-vista');
   }
