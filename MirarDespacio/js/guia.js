@@ -1,12 +1,14 @@
 // Guía gratis «10 ejercicios» a cambio del correo.
-// - Ventana que aparece a los 15 s o al bajar media página (lo que llegue antes), una vez por visita.
+// - Ventana que aparece a los 30 s o al bajar el 60 % de la página (lo que llegue antes), una vez por visita.
+// - No sale en las páginas donde la gente se está apuntando o comprando (talleres, salidas, regalo, tienda,
+//   tutorías): ahí estorbaba (dic. 2026: 57 vistas, 1 pedida).
 // - En el móvil sale como una franja abajo (no tapa la página: Google penaliza las ventanas a pantalla completa).
 // - Si la cierras no vuelve en 30 días; si pides la guía, no vuelve nunca. Se guarda en este navegador
 //   (localStorage, sin cookies). Si el navegador no deja guardar, simplemente puede volver a salir.
 // - Cualquier elemento [data-guia-form] de la página (p. ej. /guia/) usa el mismo envío.
 (function () {
   var CLAVE = 'md_guia', DIAS = 30, API = '/api/f/guia';
-  var NO = /^\/(socios|cuaderno|acceso|retos|guia|juego|talleres\/ficha)(\/|$)/;
+  var NO = /^\/(socios|cuaderno|acceso|retos|guia|juego|talleres|salidas|regalo|tienda|tutorias|mirar-despacio-plus)(\/|$)/;
   var leer = function () { try { return JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { return null; } };
   var guardar = function (v) { try { localStorage.setItem(CLAVE, JSON.stringify(v)); } catch (e) {} };
   var track = function (n) { try { window.umami && window.umami.track(n); } catch (e) {} };
@@ -59,7 +61,7 @@
     caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-label', 'Guía gratis de Mirar Despacio');
     caja.innerHTML = '<button class="cerrar" type="button" aria-label="Cerrar">×</button>' +
       '<h3>10 ejercicios para volver a <em>disfrutar haciendo fotos.</em></h3>' +
-      '<p>Una guía corta y gratis para salir a la calle a mirar distinto. Vale cualquier cámara, también el móvil.</p>' +
+      '<p>Diez retos cortos para tu próxima salida. Gratis, te llega al correo en un minuto y vale cualquier cámara, también el móvil.</p>' +
       (movil ? '<button class="enviar" type="button" data-abrir style="width:100%">Quiero la guía</button>' : '') + FORM;
     var fondo = null;
     if (movil) document.body.appendChild(caja);
@@ -71,11 +73,11 @@
     document.addEventListener('keydown', tecla);
     caja.querySelector('.cerrar').addEventListener('click', cerrar);
     var abrir = caja.querySelector('[data-abrir]');
-    if (abrir) abrir.addEventListener('click', function () { caja.classList.add('abierta'); abrir.remove(); caja.querySelector('input[type=email]').focus(); });
+    if (abrir) abrir.addEventListener('click', function () { track('guia-abrir'); caja.classList.add('abierta'); abrir.remove(); caja.querySelector('input[type=email]').focus(); });
     conectar(caja.querySelector('form'), movil ? 'barra' : 'ventana', function () { setTimeout(quitar, 6000); });
     track('guia-vista');
   }
-  function alBajar() { if (window.scrollY > (document.documentElement.scrollHeight - window.innerHeight) * 0.5) mostrar(); }
+  function alBajar() { if (window.scrollY > (document.documentElement.scrollHeight - window.innerHeight) * 0.6) mostrar(); }
   window.addEventListener('scroll', alBajar, { passive: true });
-  setTimeout(mostrar, 15000);
+  setTimeout(mostrar, 30000);
 })();

@@ -177,6 +177,19 @@
   status = 301
   force  = true
 
+# Google tenía guardada también la dirección sin .html (salía como 404 en Search Console)
+[[redirects]]
+  from   = "/salidas"
+  to     = "https://mirardespacio.es/salidas/"
+  status = 301
+  force  = true
+
+[[redirects]]
+  from   = "/salidas/"
+  to     = "https://mirardespacio.es/salidas/"
+  status = 301
+  force  = true
+
 [[redirects]]
   from   = "/salidas-data.json"
   to     = "https://mirardespacio.es/salidas-data.json"
