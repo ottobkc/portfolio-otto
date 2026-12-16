@@ -18,8 +18,6 @@ GRUPO = 'Mirar Despacio'
 BASE = {
     'Sharpness': 40, 'SharpenRadius': '+1.0', 'SharpenDetail': 25, 'SharpenEdgeMasking': 50,
     'LuminanceSmoothing': 0, 'ColorNoiseReduction': 25,
-    # la plantilla trae los blancos de la foto de prueba (+85): a cero salvo que el ajuste diga otra cosa
-    'Whites2012': 0,
 }
 
 AJUSTES = {
@@ -96,7 +94,7 @@ CON_SIGNO = ('2012', 'Adjustment', 'Vibrance', 'Saturation', 'Texture', 'Dehaze'
 def valor(k, v):
     if isinstance(v, bool):
         return 'True' if v else 'False'
-    if isinstance(v, int) and v > 0 and any(c in k for c in CON_SIGNO):
+    if isinstance(v, int) and v > 0 and not k.startswith('SplitToning') and any(c in k for c in CON_SIGNO):
         return '+%d' % v
     return str(v)
 
@@ -130,7 +128,10 @@ def xmp(nombre, desc, ajustes, archivo):
                  SplitToningHighlightHue=s['ColorGradeHighlightHue'], SplitToningHighlightSaturation=s['ColorGradeHighlightSat'])
     uid = uuid.uuid5(uuid.NAMESPACE_URL, 'https://mirardespacio.es/ajustes/' + archivo).hex.upper()
     lineas, vistos = [], set()
-    for k, v in pares:
+    # De la plantilla solo la cabecera (hasta ProcessVersion): si el preset llevara todos los deslizadores,
+    # pondría a cero lo que la persona ya hubiera tocado (sombras, curvas, color…) y la foto cambiaría de más.
+    corte = [k for k, _ in pares].index('ProcessVersion') + 1
+    for k, v in pares[:corte]:
         if k == 'Cluster':
             lineas.append(('Cluster', '')); lineas.append(('UUID', uid)); vistos.add('UUID'); continue
         lineas.append((k, valor(k, s[k]) if k in s else v)); vistos.add(k)
@@ -148,11 +149,11 @@ def xmp(nombre, desc, ajustes, archivo):
             '  <rdf:Description rdf:about=""\n'
             '    xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"%s\n'
             '   crs:HasSettings="True">\n'
-            '%s%s%s%s%s   %s'
+            '%s%s%s%s%s%s'
             '  </rdf:Description>\n'
             ' </rdf:RDF>\n'
             '</x:xmpmeta>\n') % (attrs, alt('Name', nombre), alt('ShortName', ''), alt('SortName', ''),
-                                 alt('Group', GRUPO), alt('Description', desc), cola.strip() + '\n')
+                                 alt('Group', GRUPO), alt('Description', desc), '')
 
 
 if __name__ == '__main__':
