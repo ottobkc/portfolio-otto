@@ -23,6 +23,19 @@ BASE = {
 AJUSTES = {
     'nocturna': [
         # Uno por situación. Los de exposición sí tocan la exposición: para eso son.
+        # Más vistoso que el de Mirar Despacio sin perder naturalidad: negros algo levantados (curva),
+        # sombras verdiazuladas y luces cálidas, halo suave alrededor de las luces (claridad y neblina negativas) y grano.
+        ('md-noche-de-pelicula', 'MD · Noche de película',
+         'La noche de cine: el Automático ajusta la luz y encima sombras verdiazuladas, luces cálidas, un halo suave alrededor de las farolas y grano.',
+         dict(AutoTone=True, Clarity2012=-8, Texture=5, Dehaze=-5,
+              HueAdjustmentBlue=-15, SaturationAdjustmentBlue=10, SaturationAdjustmentAqua=10,
+              SaturationAdjustmentGreen=-40, HueAdjustmentGreen=20, SaturationAdjustmentOrange=-5,
+              LuminanceAdjustmentOrange=5, SaturationAdjustmentMagenta=5,
+              ColorGradeShadowHue=195, ColorGradeShadowSat=18, ColorGradeHighlightHue=35, ColorGradeHighlightSat=18,
+              ColorGradeBlending=60,
+              LuminanceSmoothing=25, ColorNoiseReduction=30, SharpenEdgeMasking=60,
+              GrainAmount=20, GrainSize=30, GrainFrequency=45, PostCropVignetteAmount=-12,
+              _curva=[(0, 16), (64, 60), (128, 130), (192, 198), (255, 250)])),
         ('md-noche-oscura', 'MD · Noche oscura',
          'Para las que salieron oscuras: sube la exposición, abre sombras y limpia el ruido que aparece al aclarar.',
          # calibrado con lo que hace el Automático de Camera Raw en una foto de noche de Otto
@@ -154,10 +167,20 @@ def plantilla():
     return [(k, v) for k, v in pares if k not in FUERA], cola
 
 
+def seq_curva(curva):
+    if not curva:
+        return ''
+    li = ''.join('     <rdf:li>%d, %d</rdf:li>\n' % p for p in curva)
+    return '   <crs:ToneCurvePV2012>\n    <rdf:Seq>\n%s    </rdf:Seq>\n   </crs:ToneCurvePV2012>\n' % li
+
+
 def xmp(nombre, desc, ajustes, archivo):
     pares, cola = plantilla()
     s = dict(BASE)
     s.update(ajustes)
+    curva = s.pop('_curva', None)  # curva de tonos: lista de puntos (entrada, salida) de 0 a 255
+    if curva:
+        s['ToneCurveName2012'] = 'Custom'
     if 'PostCropVignetteAmount' in s and s['PostCropVignetteAmount']:
         s.update(PostCropVignetteStyle=1, PostCropVignetteMidpoint=50, PostCropVignetteFeather=50,
                  PostCropVignetteRoundness=0, PostCropVignetteHighlightContrast=0)
@@ -194,7 +217,7 @@ def xmp(nombre, desc, ajustes, archivo):
             '  </rdf:Description>\n'
             ' </rdf:RDF>\n'
             '</x:xmpmeta>\n') % (attrs, alt('Name', nombre), alt('ShortName', ''), alt('SortName', ''),
-                                 alt('Group', GRUPO), alt('Description', desc), '')
+                                 alt('Group', GRUPO), alt('Description', desc), seq_curva(curva))
 
 
 if __name__ == '__main__':
