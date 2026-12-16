@@ -25,8 +25,11 @@ AJUSTES = {
         # Uno por situación. Los de exposición sí tocan la exposición: para eso son.
         ('md-noche-oscura', 'MD · Noche oscura (subexpuesta)',
          'Para las que salieron oscuras: sube la exposición, abre sombras y limpia el ruido que aparece al aclarar.',
-         dict(Exposure2012=0.7, Contrast2012=5, Highlights2012=-25, Shadows2012=35, Whites2012=10, Blacks2012=-5,
-              Vibrance=10, SaturationAdjustmentGreen=-25,
+         # calibrado con lo que hace el Automático de Camera Raw en una foto de noche de Otto
+         # (exp. +0,93, altas −78, sombras +64, negros −21, intensidad +15), algo más contenido y con el color de MD
+         dict(Exposure2012=0.8, Contrast2012=8, Highlights2012=-65, Shadows2012=50, Whites2012=5, Blacks2012=-18,
+              Vibrance=12, Saturation=-5, SaturationAdjustmentGreen=-25, SaturationAdjustmentYellow=-10,
+              ColorGradeShadowHue=220, ColorGradeShadowSat=6, ColorGradeHighlightHue=40, ColorGradeHighlightSat=8,
               LuminanceSmoothing=35, ColorNoiseReduction=30, SharpenEdgeMasking=70)),
         ('md-noche-quemada', 'MD · Noche con luces quemadas (sobreexpuesta)',
          'Para las que salieron claras o con escaparates y farolas reventadas: baja la exposición y recupera las luces.',
