@@ -32,14 +32,14 @@
    crs:Shadows2012="+20"
    crs:Whites2012="+10"
    crs:Blacks2012="-8"
-   crs:Clarity2012="+5"
    crs:Vibrance="+10"
    crs:Saturation="-5"
    crs:SaturationAdjustmentOrange="-10"
+   crs:SaturationAdjustmentYellow="-15"
    crs:SaturationAdjustmentGreen="-30"
    crs:HueAdjustmentGreen="+15"
    crs:ColorGradeShadowHue="220"
-   crs:ColorGradeShadowSat="6"
+   crs:ColorGradeShadowSat="8"
    crs:ColorGradeHighlightHue="40"
    crs:ColorGradeHighlightSat="12"
    crs:PostCropVignetteAmount="-5"
@@ -49,13 +49,13 @@
    crs:PostCropVignetteRoundness="0"
    crs:PostCropVignetteHighlightContrast="0"
    crs:SplitToningShadowHue="220"
-   crs:SplitToningShadowSaturation="6"
+   crs:SplitToningShadowSaturation="8"
    crs:SplitToningHighlightHue="40"
    crs:SplitToningHighlightSaturation="12"
    crs:HasSettings="True">
    <crs:Name>
     <rdf:Alt>
-     <rdf:li xml:lang="x-default">MD · Noche cálida</rdf:li>
+     <rdf:li xml:lang="x-default">MD · Noche cálida (farolas)</rdf:li>
     </rdf:Alt>
    </crs:Name>
    <crs:ShortName>
@@ -75,7 +75,7 @@
    </crs:Group>
    <crs:Description>
     <rdf:Alt>
-     <rdf:li xml:lang="x-default">La noche como la recuerdas: farolas doradas, sombras profundas y verdes de fluorescente apagados.</rdf:li>
+     <rdf:li xml:lang="x-default">Calles con farolas de sodio y bares: dorados que no chillan, sombras algo azules y verdes apagados.</rdf:li>
     </rdf:Alt>
    </crs:Description>
   </rdf:Description>

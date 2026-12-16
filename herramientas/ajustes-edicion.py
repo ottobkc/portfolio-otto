@@ -22,26 +22,36 @@ BASE = {
 
 AJUSTES = {
     'nocturna': [
-        ('md-noche-calida', 'MD · Noche cálida',
-         'La noche como la recuerdas: farolas doradas, sombras profundas y verdes de fluorescente apagados.',
+        # Uno por situación. Los de exposición sí tocan la exposición: para eso son.
+        ('md-noche-oscura', 'MD · Noche oscura (subexpuesta)',
+         'Para las que salieron oscuras: sube la exposición, abre sombras y limpia el ruido que aparece al aclarar.',
+         dict(Exposure2012=0.7, Contrast2012=5, Highlights2012=-25, Shadows2012=35, Whites2012=10, Blacks2012=-5,
+              Vibrance=10, SaturationAdjustmentGreen=-25,
+              LuminanceSmoothing=35, ColorNoiseReduction=30, SharpenEdgeMasking=70)),
+        ('md-noche-quemada', 'MD · Noche con luces quemadas (sobreexpuesta)',
+         'Para las que salieron claras o con escaparates y farolas reventadas: baja la exposición y recupera las luces.',
+         dict(Exposure2012=-0.5, Contrast2012=10, Highlights2012=-70, Shadows2012=10, Whites2012=-20, Blacks2012=-10,
+              Vibrance=5, SaturationAdjustmentGreen=-25, LuminanceSmoothing=20, SharpenEdgeMasking=60)),
+        ('md-noche-neones', 'MD · Neones',
+         'Letreros y luces de color: las saturaciones bajo control, los verdes fuera y las sombras con un punto frío.',
+         dict(Contrast2012=10, Highlights2012=-50, Shadows2012=15, Whites2012=-10, Blacks2012=-10, Dehaze=5,
+              Vibrance=15, Saturation=-10,
+              SaturationAdjustmentGreen=-40, SaturationAdjustmentMagenta=5, SaturationAdjustmentPurple=5,
+              LuminanceAdjustmentBlue=-10, SaturationAdjustmentOrange=-10,
+              ColorGradeShadowHue=200, ColorGradeShadowSat=10, ColorGradeHighlightHue=330, ColorGradeHighlightSat=5,
+              DefringePurpleAmount=3, LuminanceSmoothing=25, SharpenEdgeMasking=60)),
+        ('md-noche-calida', 'MD · Noche cálida (farolas)',
+         'Calles con farolas de sodio y bares: dorados que no chillan, sombras algo azules y verdes apagados.',
          dict(Contrast2012=5, Highlights2012=-35, Shadows2012=20, Whites2012=10, Blacks2012=-8,
-              Clarity2012=5, Vibrance=10, Saturation=-5,
-              SaturationAdjustmentOrange=-10, SaturationAdjustmentGreen=-30, HueAdjustmentGreen=15,
-              ColorGradeShadowHue=220, ColorGradeShadowSat=6, ColorGradeHighlightHue=40, ColorGradeHighlightSat=12,
-              LuminanceSmoothing=25, SharpenEdgeMasking=60, PostCropVignetteAmount=-5)),
-        ('md-noche-limpia', 'MD · Noche limpia',
-         'Más urbana y fría: menos naranja de sodio, sombras azuladas y luces blancas.',
-         dict(Contrast2012=8, Highlights2012=-35, Shadows2012=15, Whites2012=10, Blacks2012=-10,
-              Clarity2012=5, Vibrance=5, Saturation=-10,
-              SaturationAdjustmentOrange=-25, LuminanceAdjustmentOrange=5, SaturationAdjustmentYellow=-15,
-              SaturationAdjustmentGreen=-40, SaturationAdjustmentBlue=10, LuminanceAdjustmentBlue=-10,
-              ColorGradeShadowHue=215, ColorGradeShadowSat=14, ColorGradeHighlightHue=45, ColorGradeHighlightSat=5,
+              Vibrance=10, Saturation=-5,
+              SaturationAdjustmentOrange=-10, SaturationAdjustmentYellow=-15, SaturationAdjustmentGreen=-30, HueAdjustmentGreen=15,
+              ColorGradeShadowHue=220, ColorGradeShadowSat=8, ColorGradeHighlightHue=40, ColorGradeHighlightSat=12,
               LuminanceSmoothing=25, SharpenEdgeMasking=60, PostCropVignetteAmount=-5)),
         ('md-noche-bn', 'MD · Noche en blanco y negro',
          'Contraste y grano sin miedo. Para cuando el color de las luces se pelea y la foto va de formas.',
-         dict(ConvertToGrayscale=True, Contrast2012=25, Highlights2012=-50, Shadows2012=-5, Whites2012=15,
-              Blacks2012=-30, Clarity2012=10, LuminanceSmoothing=10,
-              GrainAmount=30, GrainSize=30, GrainFrequency=50, PostCropVignetteAmount=-15)),
+         dict(ConvertToGrayscale=True, Contrast2012=20, Highlights2012=-35, Shadows2012=10, Whites2012=15,
+              Blacks2012=-15, Clarity2012=10, LuminanceSmoothing=10,
+              GrainAmount=30, GrainSize=30, GrainFrequency=50, PostCropVignetteAmount=-10)),
     ],
     'atardecer': [
         ('md-hora-dorada', 'MD · Hora dorada',
@@ -94,6 +104,8 @@ CON_SIGNO = ('2012', 'Adjustment', 'Vibrance', 'Saturation', 'Texture', 'Dehaze'
 def valor(k, v):
     if isinstance(v, bool):
         return 'True' if v else 'False'
+    if isinstance(v, float):
+        return '%+.2f' % v if v else '0.00'
     if isinstance(v, int) and v > 0 and not k.startswith('SplitToning') and any(c in k for c in CON_SIGNO):
         return '+%d' % v
     return str(v)

@@ -4,7 +4,7 @@
     xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
    crs:PresetType="Normal"
    crs:Cluster=""
-   crs:UUID="442DC446306059A9937AD6885E9DC8C0"
+   crs:UUID="848560E3D73E5C05B91CDD94FE4112BE"
    crs:SupportsAmount2="True"
    crs:SupportsAmount="True"
    crs:SupportsColor="True"
@@ -27,38 +27,32 @@
    crs:SharpenEdgeMasking="60"
    crs:LuminanceSmoothing="25"
    crs:ColorNoiseReduction="25"
-   crs:Contrast2012="+8"
-   crs:Highlights2012="-35"
+   crs:Contrast2012="+10"
+   crs:Highlights2012="-50"
    crs:Shadows2012="+15"
-   crs:Whites2012="+10"
+   crs:Whites2012="-10"
    crs:Blacks2012="-10"
-   crs:Clarity2012="+5"
-   crs:Vibrance="+5"
+   crs:Dehaze="+5"
+   crs:Vibrance="+15"
    crs:Saturation="-10"
-   crs:SaturationAdjustmentOrange="-25"
-   crs:LuminanceAdjustmentOrange="+5"
-   crs:SaturationAdjustmentYellow="-15"
    crs:SaturationAdjustmentGreen="-40"
-   crs:SaturationAdjustmentBlue="+10"
+   crs:SaturationAdjustmentMagenta="+5"
+   crs:SaturationAdjustmentPurple="+5"
    crs:LuminanceAdjustmentBlue="-10"
-   crs:ColorGradeShadowHue="215"
-   crs:ColorGradeShadowSat="14"
-   crs:ColorGradeHighlightHue="45"
+   crs:SaturationAdjustmentOrange="-10"
+   crs:ColorGradeShadowHue="200"
+   crs:ColorGradeShadowSat="10"
+   crs:ColorGradeHighlightHue="330"
    crs:ColorGradeHighlightSat="5"
-   crs:PostCropVignetteAmount="-5"
-   crs:PostCropVignetteStyle="1"
-   crs:PostCropVignetteMidpoint="50"
-   crs:PostCropVignetteFeather="50"
-   crs:PostCropVignetteRoundness="0"
-   crs:PostCropVignetteHighlightContrast="0"
-   crs:SplitToningShadowHue="215"
-   crs:SplitToningShadowSaturation="14"
-   crs:SplitToningHighlightHue="45"
+   crs:DefringePurpleAmount="3"
+   crs:SplitToningShadowHue="200"
+   crs:SplitToningShadowSaturation="10"
+   crs:SplitToningHighlightHue="330"
    crs:SplitToningHighlightSaturation="5"
    crs:HasSettings="True">
    <crs:Name>
     <rdf:Alt>
-     <rdf:li xml:lang="x-default">MD · Noche limpia</rdf:li>
+     <rdf:li xml:lang="x-default">MD · Neones</rdf:li>
     </rdf:Alt>
    </crs:Name>
    <crs:ShortName>
@@ -78,7 +72,7 @@
    </crs:Group>
    <crs:Description>
     <rdf:Alt>
-     <rdf:li xml:lang="x-default">Más urbana y fría: menos naranja de sodio, sombras azuladas y luces blancas.</rdf:li>
+     <rdf:li xml:lang="x-default">Letreros y luces de color: las saturaciones bajo control, los verdes fuera y las sombras con un punto frío.</rdf:li>
     </rdf:Alt>
    </crs:Description>
   </rdf:Description>
