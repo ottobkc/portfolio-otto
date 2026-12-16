@@ -23,7 +23,7 @@ BASE = {
 AJUSTES = {
     'nocturna': [
         # Uno por situación. Los de exposición sí tocan la exposición: para eso son.
-        ('md-noche-oscura', 'MD · Noche oscura (subexpuesta)',
+        ('md-noche-oscura', 'MD · Noche oscura',
          'Para las que salieron oscuras: sube la exposición, abre sombras y limpia el ruido que aparece al aclarar.',
          # calibrado con lo que hace el Automático de Camera Raw en una foto de noche de Otto
          # (exp. +0,93, altas −78, sombras +64, negros −21, intensidad +15), algo más contenido y con el color de MD
@@ -41,7 +41,7 @@ AJUSTES = {
               ColorGradeShadowHue=220, ColorGradeShadowSat=8, ColorGradeHighlightHue=40, ColorGradeHighlightSat=10,
               LuminanceSmoothing=20, ColorNoiseReduction=30, SharpenEdgeMasking=60,
               GrainAmount=15, GrainSize=25, GrainFrequency=50, PostCropVignetteAmount=-8)),
-        ('md-noche-quemada', 'MD · Noche con luces quemadas (sobreexpuesta)',
+        ('md-noche-quemada', 'MD · Luces quemadas',
          'Para las que salieron claras o con escaparates y farolas reventadas: baja la exposición y recupera las luces.',
          dict(Exposure2012=-0.5, Contrast2012=10, Highlights2012=-70, Shadows2012=10, Whites2012=-20, Blacks2012=-10,
               Vibrance=5, SaturationAdjustmentGreen=-25, LuminanceSmoothing=20, SharpenEdgeMasking=60)),
@@ -53,7 +53,7 @@ AJUSTES = {
               LuminanceAdjustmentBlue=-10, SaturationAdjustmentOrange=-10,
               ColorGradeShadowHue=200, ColorGradeShadowSat=10, ColorGradeHighlightHue=330, ColorGradeHighlightSat=5,
               DefringePurpleAmount=3, LuminanceSmoothing=25, SharpenEdgeMasking=60)),
-        ('md-noche-calida', 'MD · Noche cálida (farolas)',
+        ('md-noche-calida', 'MD · Noche cálida',
          'Calles con farolas de sodio y bares: dorados que no chillan, sombras algo azules y verdes apagados.',
          dict(Contrast2012=5, Highlights2012=-35, Shadows2012=20, Whites2012=10, Blacks2012=-8,
               Vibrance=10, Saturation=-5,
