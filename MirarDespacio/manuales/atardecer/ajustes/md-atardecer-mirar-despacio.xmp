@@ -4,7 +4,7 @@
     xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
    crs:PresetType="Normal"
    crs:Cluster=""
-   crs:UUID="7EEDB101D7175CF0B5FA2DBC294AE054"
+   crs:UUID="3EFD17F2BE5F5E5D86A7F092737C5A8D"
    crs:SupportsAmount2="True"
    crs:SupportsAmount="True"
    crs:SupportsColor="True"
@@ -24,32 +24,37 @@
    crs:Sharpness="40"
    crs:SharpenRadius="+1.0"
    crs:SharpenDetail="25"
-   crs:SharpenEdgeMasking="60"
-   crs:LuminanceSmoothing="25"
-   crs:ColorNoiseReduction="30"
+   crs:SharpenEdgeMasking="50"
+   crs:LuminanceSmoothing="0"
+   crs:ColorNoiseReduction="25"
    crs:AutoTone="True"
-   crs:SaturationAdjustmentGreen="-30"
-   crs:HueAdjustmentGreen="+15"
-   crs:SaturationAdjustmentYellow="-10"
-   crs:SaturationAdjustmentOrange="-5"
-   crs:ColorGradeShadowHue="220"
-   crs:ColorGradeShadowSat="8"
+   crs:Clarity2012="+5"
+   crs:Texture="+5"
+   crs:Dehaze="-3"
+   crs:SaturationAdjustmentOrange="-10"
+   crs:SaturationAdjustmentRed="-5"
+   crs:LuminanceAdjustmentOrange="+5"
    crs:ColorGradeHighlightHue="40"
-   crs:ColorGradeHighlightSat="10"
-   crs:PostCropVignetteAmount="-5"
+   crs:ColorGradeHighlightSat="14"
+   crs:ColorGradeShadowHue="215"
+   crs:ColorGradeShadowSat="6"
+   crs:GrainAmount="10"
+   crs:GrainSize="25"
+   crs:GrainFrequency="50"
+   crs:PostCropVignetteAmount="-8"
    crs:PostCropVignetteStyle="1"
    crs:PostCropVignetteMidpoint="50"
    crs:PostCropVignetteFeather="50"
    crs:PostCropVignetteRoundness="0"
    crs:PostCropVignetteHighlightContrast="0"
-   crs:SplitToningShadowHue="220"
-   crs:SplitToningShadowSaturation="8"
+   crs:SplitToningShadowHue="215"
+   crs:SplitToningShadowSaturation="6"
    crs:SplitToningHighlightHue="40"
-   crs:SplitToningHighlightSaturation="10"
+   crs:SplitToningHighlightSaturation="14"
    crs:HasSettings="True">
    <crs:Name>
     <rdf:Alt>
-     <rdf:li xml:lang="x-default">MD · Noche automática</rdf:li>
+     <rdf:li xml:lang="x-default">Atardecer Mirar Despacio</rdf:li>
     </rdf:Alt>
    </crs:Name>
    <crs:ShortName>
@@ -69,7 +74,7 @@
    </crs:Group>
    <crs:Description>
     <rdf:Alt>
-     <rdf:li xml:lang="x-default">Deja que el Automático de Adobe ajuste la luz de cada foto y le pone encima el color de la noche de Mirar Despacio.</rdf:li>
+     <rdf:li xml:lang="x-default">El de empezar: el Automático ajusta la luz de cada foto y encima va la tarde de Mirar Despacio: luces doradas, sombras frías y un poco de grano.</rdf:li>
     </rdf:Alt>
    </crs:Description>
   </rdf:Description>
