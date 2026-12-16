@@ -33,7 +33,7 @@ AJUSTES = {
               LuminanceSmoothing=35, ColorNoiseReduction=30, SharpenEdgeMasking=70)),
         # AutoTone: el Automático de Camera Raw calcula la luz de cada foto (exposición, contraste, altas, sombras,
         # blancos, negros, intensidad y saturación). Por eso este no lleva esos controles: solo el color de MD.
-        ('md-noche-mirar-despacio', 'Noche Mirar Despacio',
+        ('md-noche-mirar-despacio', 'MD · Noche Mirar Despacio',
          'El de empezar: el Automático de Adobe ajusta la luz de cada foto y encima va la noche de Mirar Despacio, con algo de grano.',
          dict(AutoTone=True, Clarity2012=6, Texture=5,
               SaturationAdjustmentGreen=-30, HueAdjustmentGreen=15, SaturationAdjustmentYellow=-10,
@@ -67,7 +67,7 @@ AJUSTES = {
               GrainAmount=30, GrainSize=30, GrainFrequency=50, PostCropVignetteAmount=-10)),
     ],
     'atardecer': [
-        ('md-atardecer-mirar-despacio', 'Atardecer Mirar Despacio',
+        ('md-atardecer-mirar-despacio', 'MD · Atardecer Mirar Despacio',
          'El de empezar: el Automático ajusta la luz de cada foto y encima va la tarde de Mirar Despacio: luces doradas, sombras frías y un poco de grano.',
          dict(AutoTone=True, Clarity2012=5, Texture=5, Dehaze=-3,
               SaturationAdjustmentOrange=-10, SaturationAdjustmentRed=-5, LuminanceAdjustmentOrange=5,
@@ -93,7 +93,7 @@ AJUSTES = {
               LuminanceSmoothing=15)),
     ],
     'composicion': [
-        ('md-composicion-mirar-despacio', 'Composición Mirar Despacio',
+        ('md-composicion-mirar-despacio', 'MD · Composición Mirar Despacio',
          'El de empezar: el Automático ajusta la luz y encima colores calmados, líneas marcadas y bordes algo más oscuros.',
          dict(AutoTone=True, Clarity2012=10, Texture=5,
               SaturationAdjustmentRed=-10, SaturationAdjustmentYellow=-10, SaturationAdjustmentGreen=-15,
@@ -109,7 +109,7 @@ AJUSTES = {
               Blacks2012=-20, Clarity2012=12, PostCropVignetteAmount=-12)),
     ],
     'iniciacion': [
-        ('md-calle-mirar-despacio', 'Calle Mirar Despacio',
+        ('md-calle-mirar-despacio', 'MD · Calle Mirar Despacio',
          'El de empezar: el Automático ajusta la luz de cada foto y encima un poco de nitidez, color natural y algo de grano.',
          dict(AutoTone=True, Clarity2012=6, Texture=5, SaturationAdjustmentGreen=-10,
               GrainAmount=8, GrainSize=25, GrainFrequency=50, PostCropVignetteAmount=-5)),

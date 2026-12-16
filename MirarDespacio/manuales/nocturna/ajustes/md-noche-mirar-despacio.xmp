@@ -54,7 +54,7 @@
    crs:HasSettings="True">
    <crs:Name>
     <rdf:Alt>
-     <rdf:li xml:lang="x-default">Noche Mirar Despacio</rdf:li>
+     <rdf:li xml:lang="x-default">MD · Noche Mirar Despacio</rdf:li>
     </rdf:Alt>
    </crs:Name>
    <crs:ShortName>

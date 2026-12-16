@@ -46,7 +46,7 @@
    crs:HasSettings="True">
    <crs:Name>
     <rdf:Alt>
-     <rdf:li xml:lang="x-default">Composición Mirar Despacio</rdf:li>
+     <rdf:li xml:lang="x-default">MD · Composición Mirar Despacio</rdf:li>
     </rdf:Alt>
    </crs:Name>
    <crs:ShortName>
