@@ -8,6 +8,7 @@ A propósito NO tocan exposición ni balance de blancos: eso depende de cada fot
 El UUID sale del nombre del archivo, así que regenerarlos no crea duplicados en Lightroom.
 """
 import os
+import re
 import uuid
 
 RAIZ = os.path.join(os.path.dirname(__file__), '..', 'MirarDespacio', 'manuales')
@@ -98,54 +99,58 @@ def valor(k, v):
     return str(v)
 
 
+PLANTILLA = os.path.join(os.path.dirname(__file__), 'plantilla-camera-raw.xmp')
+# Atributos que vienen de la plantilla (preset exportado por el Camera Raw de Otto, versión 19.0.1)
+# y que no copiamos: los de cada foto (balance, exposición) y los de identificación del preset.
+FUERA = {'UUID', 'WhiteBalance', 'Exposure2012', 'HasSettings'}
+
+
+def plantilla():
+    txt = open(PLANTILLA, encoding='utf-8').read()
+    cab = txt[txt.index('crs:PresetType'):txt.index('crs:HasSettings')]
+    pares = re.findall(r'crs:(\w+)="([^"]*)"', cab)
+    cola = txt[txt.index('<crs:ToneCurvePV2012>'):txt.index('<crs:Look>')]
+    return [(k, v) for k, v in pares if k not in FUERA], cola
+
+
 def xmp(nombre, desc, ajustes, archivo):
+    pares, cola = plantilla()
     s = dict(BASE)
     s.update(ajustes)
-    if 'PostCropVignetteAmount' in s:
+    if 'PostCropVignetteAmount' in s and s['PostCropVignetteAmount']:
         s.update(PostCropVignetteStyle=1, PostCropVignetteMidpoint=50, PostCropVignetteFeather=50,
                  PostCropVignetteRoundness=0, PostCropVignetteHighlightContrast=0)
     if 'ColorGradeShadowHue' in s or 'ColorGradeHighlightHue' in s:
-        s.setdefault('ColorGradeBlending', 50)
-        s.setdefault('ColorGradeMidtoneHue', 0)
-        s.setdefault('ColorGradeMidtoneSat', 0)
-    attrs = ''.join('\n   crs:%s="%s"' % (k, valor(k, v)) for k, v in s.items())
+        s.setdefault('ColorGradeShadowHue', 0); s.setdefault('ColorGradeShadowSat', 0)
+        s.setdefault('ColorGradeHighlightHue', 0); s.setdefault('ColorGradeHighlightSat', 0)
+        # los mismos valores en el «virado parcial» antiguo, como hace Camera Raw
+        s.update(SplitToningShadowHue=s['ColorGradeShadowHue'], SplitToningShadowSaturation=s['ColorGradeShadowSat'],
+                 SplitToningHighlightHue=s['ColorGradeHighlightHue'], SplitToningHighlightSaturation=s['ColorGradeHighlightSat'])
     uid = uuid.uuid5(uuid.NAMESPACE_URL, 'https://mirardespacio.es/ajustes/' + archivo).hex.upper()
+    lineas, vistos = [], set()
+    for k, v in pares:
+        if k == 'Cluster':
+            lineas.append(('Cluster', '')); lineas.append(('UUID', uid)); vistos.add('UUID'); continue
+        lineas.append((k, valor(k, s[k]) if k in s else v)); vistos.add(k)
+    for k, v in s.items():
+        if k not in vistos:
+            lineas.append((k, valor(k, v)))
+    attrs = ''.join('\n   crs:%s="%s"' % kv for kv in lineas)
 
     def alt(etiqueta, texto):
-        return ('   <crs:%s>\n    <rdf:Alt>\n     <rdf:li xml:lang="x-default">%s</rdf:li>\n    </rdf:Alt>\n   </crs:%s>\n'
-                % (etiqueta, texto, etiqueta))
+        li = '<rdf:li xml:lang="x-default">%s</rdf:li>' % texto if texto else '<rdf:li xml:lang="x-default"/>'
+        return '   <crs:%s>\n    <rdf:Alt>\n     %s\n    </rdf:Alt>\n   </crs:%s>\n' % (etiqueta, li, etiqueta)
 
     return ('<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 7.0-c000 1.000000, 0000/00/00-00:00:00        ">\n'
             ' <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n'
             '  <rdf:Description rdf:about=""\n'
-            '    xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"\n'
-            '   crs:PresetType="Normal"\n'
-            '   crs:Cluster=""\n'
-            '   crs:UUID="%s"\n'
-            '   crs:SupportsAmount="True"\n'
-            '   crs:SupportsAmount2="True"\n'
-            '   crs:SupportsColor="True"\n'
-            '   crs:SupportsMonochrome="True"\n'
-            '   crs:SupportsHighDynamicRange="True"\n'
-            '   crs:SupportsNormalDynamicRange="True"\n'
-            '   crs:SupportsSceneReferred="True"\n'
-            '   crs:SupportsOutputReferred="True"\n'
-            '   crs:RequiresRGBTables="False"\n'
-            '   crs:ShowInPresets="True"\n'
-            '   crs:ShowInQuickActions="False"\n'
-            '   crs:CameraModelRestriction=""\n'
-            '   crs:Copyright="Mirar Despacio · Otto Kols"\n'
-            '   crs:ContactInfo="mirardespacio.es"\n'
-            '   crs:Version="18.1"\n'
-            '   crs:CompatibleVersion="285212672"\n'
-            '   crs:ProcessVersion="15.4"%s\n'
+            '    xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"%s\n'
             '   crs:HasSettings="True">\n'
-            '%s%s%s%s'
+            '%s%s%s%s%s   %s'
             '  </rdf:Description>\n'
             ' </rdf:RDF>\n'
-            '</x:xmpmeta>\n') % (uid, attrs,
-                                 alt('Name', nombre), alt('ShortName', ''), alt('SortName', ''),
-                                 alt('Group', GRUPO) + alt('Description', desc))
+            '</x:xmpmeta>\n') % (attrs, alt('Name', nombre), alt('ShortName', ''), alt('SortName', ''),
+                                 alt('Group', GRUPO), alt('Description', desc), cola.strip() + '\n')
 
 
 if __name__ == '__main__':
