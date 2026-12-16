@@ -163,6 +163,8 @@
     .ed-ajuste p { grid-column: 1; margin: 0; font-size: 15px; color: var(--gris); }
     .ed-ajuste a { grid-column: 2; grid-row: 1 / span 2; text-decoration: none; font: 600 14px/1 var(--sans); background: var(--tinta); color: var(--papel); padding: 12px 16px; border-radius: 999px; white-space: nowrap; }
     @media (max-width: 560px) { .ed-ajuste { grid-template-columns: 1fr; } .ed-ajuste a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; } }
+    .ed-zip { margin: 4px 0 0; font-size: 15px; color: var(--gris); }
+    .ed-zip a { font-weight: 600; color: var(--tinta); }
     details.ed-instalar { background: var(--papel-2); border-radius: 14px; padding: 14px 18px; margin: 16px 0; }
     details.ed-instalar summary { cursor: pointer; font-weight: 600; }
     details.ed-instalar p:last-child { margin-bottom: 0; }
@@ -536,11 +538,12 @@
         <p>Un blanco y negro con grises, sin dramatismo. Bueno para retratos y escenas tranquilas.</p>
         <a href="/manuales/iniciacion/ajustes/md-bn-suave.xmp" download>Descargar</a>
       </div>
+      <p class="ed-zip"><a href="/manuales/iniciacion/ajustes/mirar-despacio-iniciacion.zip" download>Descargar todos en un .zip</a> · para el ordenador (Camera Raw y Lightroom Classic)</p>
       <details class="ed-instalar">
         <summary>Cómo instalarlos</summary>
         <p><strong>Lightroom en el móvil (vale la versión gratis):</strong> descarga el archivo, abre cualquier foto en Lightroom, entra en <em>Ajustes preestablecidos</em>, ve a los tuyos, toca los tres puntos y elige <em>Importar</em>. Busca el archivo en Descargas (o en Archivos, en el iPhone).</p>
-        <p><strong>Lightroom Classic:</strong> en el panel <em>Ajustes preestablecidos</em>, toca el <em>+</em> y elige <em>Importar ajustes preestablecidos</em>.</p>
-        <p><strong>Camera Raw (Photoshop):</strong> pestaña <em>Ajustes preestablecidos</em>, menú de los tres puntos, <em>Importar perfiles y ajustes preestablecidos</em>.</p>
+        <p><strong>Lightroom Classic:</strong> en el panel <em>Ajustes preestablecidos</em>, toca el <em>+</em>, elige <em>Importar ajustes preestablecidos</em> y selecciona el .zip.</p>
+        <p><strong>Camera Raw (Photoshop):</strong> descarga el .zip con todos (no lo descomprimas). En la pestaña <em>Ajustes preestablecidos</em>, menú de los tres puntos, <em>Importar perfiles y ajustes preestablecidos</em>, y elige el .zip. Los .xmp sueltos Camera Raw no los deja elegir.</p>
         <p>Te aparecen en el grupo <em>Mirar Despacio</em>. Si los instalas en el ordenador con tu cuenta de Adobe, pasan solos al móvil.</p>
       </details>
       <h3>Errores típicos al editar</h3>
