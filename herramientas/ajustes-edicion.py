@@ -18,17 +18,19 @@ GRUPO = 'Mirar Despacio'
 BASE = {
     'Sharpness': 40, 'SharpenRadius': '+1.0', 'SharpenDetail': 25, 'SharpenEdgeMasking': 50,
     'LuminanceSmoothing': 0, 'ColorNoiseReduction': 25,
+    # la plantilla trae los blancos de la foto de prueba (+85): a cero salvo que el ajuste diga otra cosa
+    'Whites2012': 0,
 }
 
 AJUSTES = {
     'nocturna': [
         ('md-noche-calida', 'MD · Noche cálida',
          'La noche como la recuerdas: farolas doradas, sombras profundas y verdes de fluorescente apagados.',
-         dict(Contrast2012=10, Highlights2012=-60, Shadows2012=10, Whites2012=5, Blacks2012=-20,
+         dict(Contrast2012=5, Highlights2012=-35, Shadows2012=20, Whites2012=10, Blacks2012=-8,
               Clarity2012=5, Vibrance=10, Saturation=-5,
               SaturationAdjustmentOrange=-10, SaturationAdjustmentGreen=-30, HueAdjustmentGreen=15,
               ColorGradeShadowHue=220, ColorGradeShadowSat=6, ColorGradeHighlightHue=40, ColorGradeHighlightSat=12,
-              LuminanceSmoothing=25, SharpenEdgeMasking=60, PostCropVignetteAmount=-10)),
+              LuminanceSmoothing=25, SharpenEdgeMasking=60, PostCropVignetteAmount=-5)),
         ('md-noche-limpia', 'MD · Noche limpia',
          'Más urbana y fría: menos naranja de sodio, sombras azuladas y luces blancas.',
          dict(Contrast2012=12, Highlights2012=-60, Shadows2012=5, Whites2012=5, Blacks2012=-25,

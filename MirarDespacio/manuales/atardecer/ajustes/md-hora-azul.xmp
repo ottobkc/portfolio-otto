@@ -24,7 +24,7 @@
    crs:Contrast2012="+10"
    crs:Highlights2012="-40"
    crs:Shadows2012="+10"
-   crs:Whites2012="+85"
+   crs:Whites2012="0"
    crs:Blacks2012="-15"
    crs:Texture="0"
    crs:Clarity2012="0"
