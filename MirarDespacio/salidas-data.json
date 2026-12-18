@@ -5,11 +5,11 @@
   },
   "proximas": [
     {
-      "fecha": "13 de diciembre",
-      "zona": "Ópera y Plaza Mayor",
+      "fecha": "17 de enero",
+      "zona": "La Latina y el Rastro",
       "hora": "10:00",
       "activa": true,
-      "fechaISO": "2026-12-13T10:00:00+01:00"
+      "fechaISO": "2027-01-17T10:00:00+01:00"
     }
   ],
   "salidas": [
