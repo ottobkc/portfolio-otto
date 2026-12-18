@@ -2,7 +2,7 @@
   "_ayuda": {
     "general": "Precios, talleres, fechas y enlaces de pago de Stripe. Lo lee la web (página de talleres, Mirar Despacio+ y regalos) y también la función que recibe los pagos de Stripe.",
     "stripe": "En Stripe → Enlaces de pago, crea un enlace por cada cosa que se vende y copia aquí su URL completa (https://buy.stripe.com/...). En modo de prueba empiezan por https://buy.stripe.com/test_... : cuando pases a real, cambia cada enlace por el real. Marca en cada enlace 'Recoger el nombre del cliente' para que el nombre llegue al CRM. Vacío = el botón abre un email.",
-    "ediciones": "Una edición = un taller con fecha. Crea en Stripe un enlace de pago por edición (precio único) y, en sus opciones, 'Limitar el número de pagos' = plazas. Pon aquí su URL en 'pago' y 'activa': true. Cuando se llena, la web lo cierra sola. Cuando pase, pon 'activa': false. 'hora' de la edición manda sobre la del taller (el atardecer cambia de hora según la época del año). 'minimo' (en el taller) es el número mínimo de plazas para hacerlo: se decide 72 horas antes.",
+    "ediciones": "Una edición = un taller con fecha. Crea en Stripe un enlace de pago por edición (precio único) y, en sus opciones, 'Limitar el número de pagos' = plazas. Pon aquí su URL en 'pago' y 'activa': true. Cuando se llena, la web lo cierra sola. Cuando pase, pon 'activa': false. 'hora' de la edición manda sobre la del taller (el atardecer cambia de hora según la época del año). 'minimo' (en el taller) es el número mínimo de plazas para hacerlo: se decide 72 horas antes. Si se aplaza una edición, cambia la fecha y pon la antigua en 'fechaAnteriorISO': Google la marca como aplazada. No cambies el 'id' (lo usan las inscripciones).",
     "regalos": "Los bonos regalo son enlaces de pago de Stripe sin límite (precio único). Quien lo recibe elige luego la edición en mirardespacio.es/regalo/.",
     "plus": "Mirar Despacio+: los dos niveles son enlaces de pago de Stripe con precio RECURRENTE mensual. 'url' es la URL de cada enlace. 'portal' es el enlace al portal de clientes de Stripe (Configuración → Facturación → Portal de clientes → Activar enlace): ahí cada socio cambia la tarjeta, ve sus recibos o se da de baja.",
     "precios": "'precio' es lo que se cobra ahora (el del enlace de pago). Si hay 'precioNormal', la web lo enseña tachado al lado, con el texto de 'ofertas'. Para quitar una oferta: pon el precio normal en 'precio', borra 'precioNormal' y cambia el enlace de pago por uno con el precio nuevo."
@@ -181,10 +181,11 @@
     {
       "id": "atardecer-2026-12-19",
       "taller": "atardecer",
-      "fecha": "Sábado 19 de diciembre",
+      "fecha": "Domingo 10 de enero",
       "hora": "16:30",
-      "fechaISO": "2026-12-19T16:30:00+01:00",
-      "fechaFinISO": "2026-12-19T19:30:00+01:00",
+      "fechaISO": "2027-01-10T16:30:00+01:00",
+      "fechaFinISO": "2027-01-10T19:30:00+01:00",
+      "fechaAnteriorISO": "2026-12-19T16:30:00+01:00",
       "zona": "Centro",
       "pago": "https://buy.stripe.com/28E4gt7Dn5I4blyf3PdjO09",
       "activa": true

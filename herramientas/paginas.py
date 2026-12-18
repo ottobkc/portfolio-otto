@@ -541,6 +541,10 @@ def construir(g):
             "url": DOM + "/talleres/#" + t['id'],
         }
         if ed.get('fechaFinISO'): ev["endDate"] = ed['fechaFinISO']
+        if ed.get('fechaAnteriorISO'):
+            # edición aplazada (p. ej. por mal tiempo): Google lo muestra como cambio de fecha, no como evento nuevo
+            ev["eventStatus"] = "https://schema.org/EventRescheduled"
+            ev["previousStartDate"] = ed['fechaAnteriorISO']
         eventos_taller.append(ev)
     # ------------------------------------------------------------ UNA PÁGINA POR TALLER
     # Para anuncios, tarjetas y Google: cada taller con su promesa, para quién es, qué aprendes y sus fechas.
