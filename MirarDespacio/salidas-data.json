@@ -5,11 +5,11 @@
   },
   "proximas": [
     {
-      "fecha": "17 de enero",
-      "zona": "La Latina y el Rastro",
+      "fecha": "24 de enero",
+      "zona": "",
       "hora": "10:00",
       "activa": true,
-      "fechaISO": "2027-01-17T10:00:00+01:00"
+      "fechaISO": "2027-01-24T10:00:00+01:00"
     }
   ],
   "salidas": [
