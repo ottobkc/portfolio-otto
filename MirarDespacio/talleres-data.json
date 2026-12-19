@@ -164,6 +164,16 @@
       "fechaISO": "2026-12-12T19:00:00+01:00",
       "fechaFinISO": "2026-12-12T22:30:00+01:00",
       "zona": "Centro",
+      "activa": true
+    },
+    {
+      "id": "nocturna-2027-01-29",
+      "taller": "nocturna",
+      "fecha": "Viernes 29 de enero",
+      "hora": "19:00",
+      "fechaISO": "2027-01-29T19:00:00+01:00",
+      "fechaFinISO": "2027-01-29T22:30:00+01:00",
+      "zona": "Centro",
       "pago": "https://buy.stripe.com/9B6aER4rb8Ug1KY2h3djO0a",
       "activa": true
     },
