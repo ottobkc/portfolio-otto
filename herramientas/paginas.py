@@ -301,6 +301,7 @@ def construir(g):
         <p class="antetitulo">Salidas anteriores</p>
         <h2>Lo que hemos <em>mirado ya.</em></h2>
         <div class="rejilla-2" style="margin-top:32px;">
+          <a class="tarjeta" href="/salidas/opera-plaza-mayor/"><span class="num">06</span><h3>Ópera y Plaza Mayor</h3><p>Diciembre de 2026. Navidad, retratos a desconocidos y Santos Yubero.</p><span class="mas">Ver la salida →</span></a>
           <a class="tarjeta" href="/salidas/gran-via/"><span class="num">05</span><h3>Gran Vía</h3><p>Noviembre de 2026. Una sola calle, Català-Roca y fotos de época.</p><span class="mas">Ver la salida →</span></a>
           <a class="tarjeta" href="/salidas/huertas/"><span class="num">04</span><h3>Huertas</h3><p>Octubre de 2026. Winogrand, Weegee, Vivian Maier y cámaras de llavero.</p><span class="mas">Ver la salida →</span></a>
           <a class="tarjeta" href="/salidas/tribunal-chueca/"><span class="num">03</span><h3>Tribunal y Chueca</h3><p>Septiembre de 2026. Joel Meyerowitz de referencia y una historia construida entre todos.</p><span class="mas">Ver la salida →</span></a>
@@ -708,7 +709,7 @@ def construir(g):
         <details class="faq"><summary>¿Y si al final no puedo ir?</summary><p>Si avisas con al menos 7 días, te devuelvo el importe o te paso la plaza a otra fecha. Con menos, puedes pasarla a otra fecha o regalársela a alguien. Todo el detalle, en las <a href="/condiciones/">condiciones de venta</a>.</p></details>
         <details class="faq"><summary>¿Y si no se apunta suficiente gente?</summary><p>Hace falta un mínimo de {t.get('minimo', 4)} personas. Si 72 horas antes no se llega, eliges: pasar tu plaza a otra fecha o la devolución íntegra.</p></details>
         <details class="faq"><summary>¿En qué se diferencia de las salidas?</summary><p>Las <a href="/salidas/">salidas</a> son paseos en grupo con retos, con aportación libre. Los talleres tienen un tema concreto, explicación y práctica guiada, y te llevas material.</p></details>
-        <p class="antetitulo" style="margin-top:36px;">Otros talleres</p>
+{'        <p style="margin-top:28px;">¿Quieres ver cómo es? <a href="/talleres/nocturna/12-diciembre-2026/">Así fue la nocturna del 12 de diciembre</a>.</p>' + chr(10) if t['id'] == 'nocturna' else ''}        <p class="antetitulo" style="margin-top:36px;">Otros talleres</p>
         <ul class="lista">{otros}</ul>
       </div>
     </section>"""
@@ -1250,7 +1251,7 @@ FAQ_SALIDAS = [
     ("¿Y si mis fotos son malas? Me da corte enseñarlas", "En el visionado nadie juzga. Cada uno enseña las que quiere, o ninguna, y hablamos de lo que vemos, no de si está bien o mal. Muchas veces la foto que más gusta es la que su autor iba a borrar."),
     ("¿Necesito saber de fotografía o una cámara buena?", "No. Vienen personas con réflex, con compactas, con analógicas y con el móvil. Las tarjetas de misión se adaptan a cada nivel."),
     ("¿Cuánto dura?", "Unas tres horas, normalmente de 10:00 a 13:00: paseo y después visionado de fotos en una terraza. Al final solemos tomar algo; las consumiciones las paga cada uno."),
-    ("¿Dónde son las salidas?", "Cada salida es en un barrio distinto de Madrid: hasta ahora <a href=\"/salidas/barrio-de-las-letras/\">Barrio de las Letras</a>, <a href=\"/salidas/malasana/\">Malasaña</a>, <a href=\"/salidas/tribunal-chueca/\">Tribunal y Chueca</a>, <a href=\"/salidas/huertas/\">Huertas</a> y la <a href=\"/salidas/gran-via/\">Gran Vía</a>. El punto de encuentro lo confirmo por email a quien se apunta."),
+    ("¿Dónde son las salidas?", "Cada salida es en un barrio distinto de Madrid: hasta ahora <a href=\"/salidas/barrio-de-las-letras/\">Barrio de las Letras</a>, <a href=\"/salidas/malasana/\">Malasaña</a>, <a href=\"/salidas/tribunal-chueca/\">Tribunal y Chueca</a>, <a href=\"/salidas/huertas/\">Huertas</a>, la <a href=\"/salidas/gran-via/\">Gran Vía</a> y <a href=\"/salidas/opera-plaza-mayor/\">Ópera y la Plaza Mayor</a>. El punto de encuentro lo confirmo por email a quien se apunta."),
     ("¿Cuántas personas vienen?", "Somos grupos pequeños, de hasta unas diez personas, para que el ritmo sea tranquilo y dé tiempo a ver las fotos de todos."),
     ("¿Es un grupo de fotografía? ¿Cómo me uno?", "Sí: Mirar Despacio es un grupo de fotografía callejera en Madrid abierto a cualquiera. Para unirte basta con apuntarte a una salida; si dejas tu teléfono te añado a la comunidad de WhatsApp, donde aviso de las próximas fechas y compartimos fotos. Y si quieres aprender algo concreto, están los <a href=\"/talleres/\">talleres de fotografía callejera</a>."),
 ]
