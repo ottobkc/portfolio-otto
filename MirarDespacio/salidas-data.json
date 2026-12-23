@@ -14,6 +14,13 @@
   ],
   "salidas": [
     {
+      "titulo": "Ópera y Plaza Mayor",
+      "fecha": "Diciembre 2026",
+      "tag": "salida-6",
+      "fechaISO": "2026-12-13T10:00:00+01:00",
+      "fotos": []
+    },
+    {
       "titulo": "Gran Vía",
       "fecha": "Noviembre 2026",
       "tag": "salida-5",
