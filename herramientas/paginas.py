@@ -554,9 +554,10 @@ def construir(g):
             'h1': 'Fotografía de calle <em>de noche.</em>',
             'promesa': 'Vuelve a casa con fotos nocturnas que te gusten, y sabiendo cómo las hiciste.',
             'para': ['Ya haces fotos, pero de noche te salen movidas, oscuras o con ruido.', 'Te gustan los escaparates, los neones y las siluetas, y no sabes cómo sacarles partido.', 'Quieres practicar con alguien al lado que te resuelva las dudas en el momento.'],
+            'dia': ['Empezamos sentados en un café, unos 45 minutos de teoría con la consumición incluida, y dejamos cada cámara preparada.', 'Después, calle: el resto del taller es práctica.', 'Terminamos viendo las fotos juntos. Si nos quedamos a tomar algo, eso ya va por cuenta de cada uno.'],
             'foto_alt': 'Una farmacia de guardia y una pareja paseando de noche por el centro de Madrid',
             'title': 'Taller de fotografía nocturna en Madrid · Curso corto · Mirar Despacio',
-            'desc': 'Taller de fotografía callejera nocturna en Madrid, {precio} €: luz artificial, ISO y velocidad sin miedo, siluetas y reflejos. Grupos de {plazas} y algo para tomar al final.',
+            'desc': 'Taller de fotografía callejera nocturna en Madrid, {precio} €: luz artificial, ISO y velocidad sin miedo, siluetas y reflejos. Grupos de {plazas} y una consumición incluida.',
         },
         'nocturna-analogica': {
             'h1': 'La noche, <em>en carrete.</em>',

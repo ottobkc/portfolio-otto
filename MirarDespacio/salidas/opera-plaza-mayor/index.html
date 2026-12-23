@@ -118,8 +118,8 @@
         <p class="antetitulo"><a href="/salidas/">Salidas</a> · Salida 6 · 13 de diciembre de 2026</p>
         <h1>Fotografía callejera <em>en plena Navidad.</em></h1>
         <p class="entradilla">Domingo de diciembre, frío y el centro de Madrid a reventar. La sexta salida fue de lo que más respeto da en la calle: fotografiar a la gente. Desde el Palacio Real hasta la Plaza de la Villa, pasando por el mercadillo de la Plaza Mayor.</p>
-        <div class="carrusel" data-visor data-fotos-salida="salida-6" data-fotos-muro="Ópera y Plaza Mayor" style="margin-top:40px;" hidden></div>
-        <p class="aviso" data-fotos-pie style="margin-top:10px;" hidden>Fotos hechas por el grupo durante la salida. En <a href="/muro/">el muro</a> puedes leer mis comentarios a algunas.</p>
+        <div class="carrusel" data-visor data-fotos-muro="Ópera y Plaza Mayor" style="margin-top:40px;" hidden></div>
+        <p class="aviso" data-fotos-pie style="margin-top:10px;" hidden>Fotos hechas por el grupo durante la salida. En <a href="/muro/">el muro</a> puedes leer lo que vi en cada una.</p>
       </div>
     </section>
 
@@ -210,32 +210,21 @@
   <script src="/assets/md.js?v=a15ad800"></script>
   <script src="/js/proxima.js" defer></script>
   <script>
-    // Fotos de la salida: las de Cloudinary con la etiqueta salida-6. Mientras no haya ninguna, las de esta salida que están en el muro público.
+    // Fotos de la salida: las que están en el muro público. Si una se quita del muro, desaparece también de aquí.
+    // (Las fotos del grupo con la etiqueta salida-6 van en la galería general de /salidas/.)
     (function () {
-      var c = document.querySelector('[data-fotos-salida]'); if (!c) return;
-      var B = 'https://res.cloudinary.com/dybxateci/image/', pie = document.querySelector('[data-fotos-pie]');
-      function pintar(l) {
+      var c = document.querySelector('[data-fotos-muro]'); if (!c) return;
+      fetch('https://ottokols.es/.netlify/functions/fotos?muro=1').then(function (r) { return r.json(); }).then(function (d) {
+        var l = (Array.isArray(d) ? d : []).filter(function (f) { return f.tipo === 'salida' && f.donde === c.getAttribute('data-fotos-muro'); });
         if (!l.length) return;
         l.forEach(function (f) {
           var b = document.createElement('button'); b.setAttribute('data-foto', f.grande);
-          var i = document.createElement('img'); i.src = f.mini; i.loading = 'lazy'; i.alt = f.alt;
+          var i = document.createElement('img'); i.src = f.grande.replace('w_1800', 'h_640'); i.loading = 'lazy';
+          i.alt = 'Foto de ' + f.nombre + ' en la salida de Mirar Despacio por Ópera y la Plaza Mayor, Madrid';
           b.appendChild(i); c.appendChild(b);
         });
-        c.hidden = false; pie.hidden = false;
-      }
-      fetch(B + 'list/' + c.getAttribute('data-fotos-salida') + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-        var l = d.resources || []; if (!l.length) throw 0;
-        return l.map(function (f) {
-          var id = 'v' + f.version + '/' + f.public_id + '.' + (f.format || 'jpg');
-          return { grande: B + 'upload/f_auto,q_auto,w_1800/' + id, mini: B + 'upload/f_auto,q_auto,h_640/' + id, alt: 'Fotografía de calle hecha en la salida de Mirar Despacio por Ópera y la Plaza Mayor, Madrid' };
-        });
-      }).catch(function () {
-        return fetch('https://ottokols.es/.netlify/functions/fotos?muro=1').then(function (r) { return r.json(); }).then(function (d) {
-          return (Array.isArray(d) ? d : []).filter(function (f) { return f.tipo === 'salida' && f.donde === c.getAttribute('data-fotos-muro'); }).map(function (f) {
-            return { grande: f.grande, mini: f.grande.replace('w_1800', 'h_640'), alt: 'Foto de ' + f.nombre + ' en la salida de Mirar Despacio por Ópera y la Plaza Mayor, Madrid' };
-          });
-        });
-      }).then(pintar).catch(function () {});
+        c.hidden = false; document.querySelector('[data-fotos-pie]').hidden = false;
+      }).catch(function () {});
     })();
   </script>
   <script defer src="/assets/navidad.js?v=84fe567c"></script>
