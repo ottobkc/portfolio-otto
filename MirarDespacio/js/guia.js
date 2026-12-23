@@ -1,7 +1,8 @@
 // Guía gratis «10 ejercicios» a cambio del correo.
 // - Ventana que aparece a los 30 s o al bajar el 60 % de la página (lo que llegue antes), una vez por visita.
 // - No sale en las páginas donde la gente se está apuntando o comprando (talleres, salidas, regalo, tienda,
-//   tutorías): ahí estorbaba (dic. 2026: 57 vistas, 1 pedida).
+//   tutorías): ahí estorbaba (dic. 2026: 57 vistas, 1 pedida). Tampoco en los juegos: en el test salía a mitad
+//   y tapaba el menú de arriba (dic. 2026).
 // - En el móvil sale como una franja abajo (no tapa la página: Google penaliza las ventanas a pantalla completa).
 //   El botón de la franja lleva a /guia/ en vez de abrir ahí el formulario: con el teclado del iPhone la franja
 //   se movía al tocar «Mándamela» y el toque caía en la casilla de avisos (dic. 2026).
@@ -10,7 +11,7 @@
 // - Cualquier elemento [data-guia-form] de la página (p. ej. /guia/) usa el mismo envío.
 (function () {
   var CLAVE = 'md_guia', DIAS = 30, API = '/api/f/guia';
-  var NO = /^\/(socios|cuaderno|acceso|retos|guia|juego|talleres|salidas|regalo|tienda|tutorias|mirar-despacio-plus)(\/|$)/;
+  var NO = /^\/(socios|cuaderno|acceso|retos|guia|juego|juegos|talleres|salidas|regalo|tienda|tutorias|mirar-despacio-plus)(\/|$)/;
   var leer = function () { try { return JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { return null; } };
   var guardar = function (v) { try { localStorage.setItem(CLAVE, JSON.stringify(v)); } catch (e) {} };
   var track = function (n) { try { window.umami && window.umami.track(n); } catch (e) {} };
