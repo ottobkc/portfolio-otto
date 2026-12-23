@@ -234,6 +234,20 @@ async function correoBonoComprador({ email, nombre, codigo, titulo, caduca }) {
   return enviar({ para: email, asunto: 'Tu regalo de Mirar Despacio está listo', html, texto: aTexto(html) });
 }
 
+// Quien recibe un regalo y no puede en las fechas que hay: su código sigue sin gastar
+async function correoOtraFecha({ email, nombre, codigo, titulo, caduca }) {
+  const html = tarjeta({
+    titulo: 'Tu regalo de Mirar Despacio',
+    nombre,
+    intro: ['Apuntado: te escribo en cuanto haya una fecha nueva para tu taller.'],
+    filas: [['🎁', esc(titulo)], ['🔑', 'Código <span style="font-family:monospace; letter-spacing:1px;">' + esc(codigo) + '</span>'], ...(caduca ? [['⏳', 'Válido hasta el ' + esc(caduca)]] : [])],
+    calendario: null,
+    boton: { antes: 'Tu código sigue sin usar. Cuando te encaje una fecha, la eliges aquí:', url: `${WEB}/regalo/?c=${encodeURIComponent(codigo)}`, texto: 'Ver mi regalo' },
+    cuerpo: ['Si hay días que te vienen mejor, contesta a este correo y lo tengo en cuenta.'],
+  });
+  return enviar({ para: email, asunto: 'Te aviso cuando haya otra fecha para tu taller', html, texto: aTexto(html) });
+}
+
 async function correoBienvenidaPlus({ email, nombre, hasta, regalo, nivel, portal }) {
   const html = tarjeta({
     titulo: 'Bienvenida a Mirar Despacio+',
@@ -292,6 +306,6 @@ module.exports = {
   cabeceras, limpio, emailValido, eur, datos, taller, edicion, eventoId, pasada, producto, cerrarSiCompleto,
   nuevoCodigo, normalizarCodigo, personaPorEmail, eventoTaller, ocupadas, ingreso,
   fichaToken, urlFicha, OPCIONES_FICHA,
-  correoPlazaTaller, correoBonoComprador, correoBienvenidaPlus, intentar, avisoOtto, invitarIdentity,
+  correoPlazaTaller, correoBonoComprador, correoOtraFecha, correoBienvenidaPlus, intentar, avisoOtto, invitarIdentity,
   darPlus, fechaCorta, VALIDEZ_BONO_DIAS, fuenteDatos, modoPrueba,
 };

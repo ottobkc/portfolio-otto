@@ -156,12 +156,22 @@
         var eds = edicionesDe(d, b.tallerId).filter(function (e) { return !pl[e.id] || pl[e.id].libres > 0; });
         var sel = $('#rEdicion');
         $('#rEdicionCampo').hidden = false;
-        if (!eds.length) {
-          f.hidden = true;
-          $('#canje').insertAdjacentHTML('beforeend', '<p class="aviso">Todavía no hay fechas con plazas libres para este taller. Guarda el código: en cuanto las haya, podrás canjearlo aquí mismo. <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Avísame · regalo ' + b.codigo) + '">Avísame cuando haya fecha</a></p>');
-          return;
-        }
-        sel.innerHTML = eds.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.fecha) + (e.zona ? ' · ' + esc(e.zona) : '') + '</option>'; }).join('');
+        var boton = $('button[type=submit]', f), textoBoton = boton.textContent;
+        sel.innerHTML = (eds.length ? '<option value="">Elige una opción</option>' : '')
+          + eds.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.fecha) + (e.zona ? ' · ' + esc(e.zona) : '') + '</option>'; }).join('')
+          + '<option value="otra-fecha">' + (eds.length ? 'Me interesa otra fecha' : 'Próximas fechas por confirmar') + '</option>';
+        var nota = document.createElement('p');
+        nota.className = 'nota-fecha';
+        nota.style.cssText = 'margin:8px 0 0;font-size:.95rem;';
+        nota.setAttribute('role', 'status');
+        sel.parentNode.appendChild(nota);
+        var alElegir = function () {
+          var otra = sel.value === 'otra-fecha';
+          nota.textContent = otra ? 'Las siguientes fechas están por confirmar. Déjame tus datos y te escribo en cuanto haya una. Tu código sigue valiendo.' : '';
+          boton.textContent = otra ? 'Avísame de otra fecha' : textoBoton;
+        };
+        sel.addEventListener('change', alElegir);
+        alElegir();
         sel.required = true;
       }
       f.addEventListener('submit', function (ev) {
@@ -175,10 +185,12 @@
           .then(function (x) {
             if (!x.ok) throw x.j;
             f.hidden = true;
-            track('regalo-canjeado');
+            track(x.j.tipo === 'otra-fecha' ? 'regalo-otra-fecha' : 'regalo-canjeado');
             msg.hidden = false;
             msg.style.display = 'block';
-            msg.innerHTML = x.j.tipo === 'taller'
+            msg.innerHTML = x.j.tipo === 'otra-fecha'
+              ? '<strong>Apuntado.</strong> Te escribo en cuanto haya una fecha nueva. Guarda tu código, que sigue sin usar.'
+              : x.j.tipo === 'taller'
               ? '<strong>¡Hecho!</strong> Tienes plaza en el taller del ' + esc(x.j.fecha) + '. Te acabo de mandar un email con los detalles.'
               : '<strong>¡Hecho!</strong> Ya estás en Mirar Despacio+ hasta el ' + esc(x.j.hasta) + '. Te llegará un email para crear tu contraseña.';
           })

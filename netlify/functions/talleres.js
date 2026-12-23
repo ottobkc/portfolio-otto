@@ -135,6 +135,19 @@ exports.handler = async (event, context) => {
     const info = infoBono(bono);
     if (!info.valido) return json(h, 409, { error: info.usado ? 'usado' : 'caducado' });
 
+    // No le va bien ninguna fecha: se apunta para avisarle y el código sigue valiendo
+    if (bono.tipo === 'taller' && b.edicion === 'otra-fecha') {
+      if (!(await permitir(fs, event, 'otra-fecha', 10))) return json(h, 429, { error: 'demasiadas' });
+      await bonoRef.update({ otraFecha: { nombre: datosP.nombre, apellidos: datosP.apellidos, email: datosP.email, telefono: datosP.telefono, en: FieldValue.serverTimestamp() } });
+      const fallo = await T.intentar(T.correoOtraFecha({ email: datosP.email, nombre: datosP.nombre, codigo, titulo: bono.titulo, caduca: info.caduca }));
+      await T.avisoOtto(`Regalo, quiere otra fecha: ${datosP.nombre} ${datosP.apellidos} · ${bono.titulo}`, [
+        ['Persona', `${datosP.nombre} ${datosP.apellidos} <${datosP.email}>`], ['Teléfono', datosP.telefono || '—'],
+        ['Bono', codigo + ' (sin canjear)'], ['Vale hasta', info.caduca || '—'],
+        ...(fallo ? [['⚠️ Correo', 'No le ha salido la confirmación: ' + fallo]] : []),
+      ], datosP.email).catch(() => {});
+      return json(h, 200, { ok: true, tipo: 'otra-fecha' });
+    }
+
     const persona = await T.personaPorEmail(fs, datosP);
 
     if (bono.tipo === 'taller') {
