@@ -554,7 +554,7 @@ def construir(g):
             'h1': 'Fotografía de calle <em>de noche.</em>',
             'promesa': 'Vuelve a casa con fotos nocturnas que te gusten, y sabiendo cómo las hiciste.',
             'para': ['Ya haces fotos, pero de noche te salen movidas, oscuras o con ruido.', 'Te gustan los escaparates, los neones y las siluetas, y no sabes cómo sacarles partido.', 'Quieres practicar con alguien al lado que te resuelva las dudas en el momento.'],
-            'dia': ['Empezamos sentados en un café, unos 45 minutos de teoría con la consumición incluida, y dejamos cada cámara preparada.', 'Después, calle: el resto del taller es práctica.', 'Terminamos viendo las fotos juntos. Si nos quedamos a tomar algo, eso ya va por cuenta de cada uno.'],
+            'dia': ['Empezamos sentados en un café, entre 30 y 45 minutos de teoría con la consumición incluida, y dejamos cada cámara preparada.', 'Después, calle: el resto del taller es práctica.', 'Terminamos viendo las fotos juntos. Si nos quedamos a tomar algo, eso ya va por cuenta de cada uno.'],
             'foto_alt': 'Una farmacia de guardia y una pareja paseando de noche por el centro de Madrid',
             'title': 'Taller de fotografía nocturna en Madrid · Curso corto · Mirar Despacio',
             'desc': 'Taller de fotografía callejera nocturna en Madrid, {precio} €: luz artificial, ISO y velocidad sin miedo, siluetas y reflejos. Grupos de {plazas} y una consumición incluida.',
@@ -1119,7 +1119,7 @@ def construir(g):
         <p class="antetitulo">Un test de 2 minutos</p>
         <h1>¿Qué fotógrafo de calle <em>eres?</em></h1>
         <p class="entradilla">Diez preguntas sobre cómo miras la calle. Al final te digo a qué gran fotógrafo se parece tu forma de mirar, entre más de 40 autores, y te dejo un reto para tu próxima salida.</p>
-        <div id="test-fotografo" class="test-caja" aria-live="polite"><noscript>Este test necesita JavaScript.</noscript></div>
+        <div id="test-fotografo" class="test-caja" style="scroll-margin-top:84px;" aria-live="polite"><noscript>Este test necesita JavaScript.</noscript></div>
       </div>
     </section>
     <section class="seccion papel">
