@@ -118,8 +118,8 @@
         <p class="antetitulo"><a href="/salidas/">Salidas</a> · Salida 5 · 15 de noviembre de 2026</p>
         <h1>Fotografía callejera <em>en una sola calle.</em></h1>
         <p class="entradilla">La quinta salida fue distinta: nada de recorrer un barrio. Toda la mañana en la Gran Vía, desde el Metrópolis hasta Plaza de España, mirando una calle que creemos conocer de memoria.</p>
-        <div class="carrusel" data-visor data-fotos-salida="salida-5" style="margin-top:40px;" hidden></div>
-        <p class="aviso" data-fotos-pie style="margin-top:10px;" hidden>Fotos hechas por el grupo durante la salida.</p>
+        <div class="carrusel" data-visor data-fotos-muro="Monocalle Gran Vía" style="margin-top:40px;" hidden></div>
+        <p class="aviso" data-fotos-pie style="margin-top:10px;" hidden>Fotos hechas por el grupo durante la salida. En <a href="/muro/">el muro</a> puedes leer lo que vi en cada una.</p>
       </div>
     </section>
 
@@ -208,17 +208,17 @@
   <script src="/assets/md.js?v=a15ad800"></script>
   <script src="/js/proxima.js" defer></script>
   <script>
-    // Fotos de la salida: todas las de Cloudinary con la etiqueta salida-5
+    // Fotos de la salida: las que están en el muro público. Si una se quita del muro, desaparece también de aquí.
+    // (Las fotos del grupo con la etiqueta salida-5 van en la galería general de /salidas/.)
     (function () {
-      var c = document.querySelector('[data-fotos-salida]'); if (!c) return;
-      var B = 'https://res.cloudinary.com/dybxateci/image/';
-      fetch(B + 'list/' + c.getAttribute('data-fotos-salida') + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-        var l = d.resources || []; if (!l.length) return;
+      var c = document.querySelector('[data-fotos-muro]'); if (!c) return;
+      fetch('https://ottokols.es/.netlify/functions/fotos?muro=1').then(function (r) { return r.json(); }).then(function (d) {
+        var l = (Array.isArray(d) ? d : []).filter(function (f) { return f.tipo === 'salida' && f.donde === c.getAttribute('data-fotos-muro'); });
+        if (!l.length) return;
         l.forEach(function (f) {
-          var id = 'v' + f.version + '/' + f.public_id + '.' + (f.format || 'jpg');
-          var b = document.createElement('button'); b.setAttribute('data-foto', B + 'upload/f_auto,q_auto,w_1800/' + id);
-          var i = document.createElement('img'); i.src = B + 'upload/f_auto,q_auto,h_640/' + id; i.loading = 'lazy';
-          i.alt = 'Fotografía de calle hecha en la salida de Mirar Despacio por la Gran Vía, Madrid';
+          var b = document.createElement('button'); b.setAttribute('data-foto', f.grande);
+          var i = document.createElement('img'); i.src = f.grande.replace('w_1800', 'h_640'); i.loading = 'lazy';
+          i.alt = 'Foto de ' + f.nombre + ' en la salida de Mirar Despacio por la Gran Vía, Madrid';
           b.appendChild(i); c.appendChild(b);
         });
         c.hidden = false; document.querySelector('[data-fotos-pie]').hidden = false;
