@@ -209,6 +209,14 @@ async function correoPlazaTaller({ d, ed, nombre, email, regalo, invitado, ficha
   return enviar({ para: email, asunto: `Tienes plaza · Taller ${t.titulo || ''}, ${fechaLarga(ed.fechaISO, ed.fecha).toLowerCase()}`, html, texto: aTexto(html) });
 }
 
+// Manda un correo sin cortar el proceso si falla. Devuelve '' si ha salido o el motivo si no.
+async function intentar(envio) {
+  try { return (await envio) ? '' : 'el correo no está configurado'; } catch (e) {
+    console.error('correo:', e.message);
+    return limpio(e.message, 200) || 'error al enviar';
+  }
+}
+
 async function correoBonoComprador({ email, nombre, codigo, titulo, caduca }) {
   const url = `${WEB}/regalo/?c=${encodeURIComponent(codigo)}`;
   const html = tarjeta({
@@ -217,7 +225,7 @@ async function correoBonoComprador({ email, nombre, codigo, titulo, caduca }) {
     intro: ['¡Gracias! Tu regalo ya está listo. Estos son los datos:'],
     filas: [['🎁', esc(titulo)], ['🔑', 'Código <span style="font-family:monospace; letter-spacing:1px;">' + esc(codigo) + '</span>'], ['⏳', 'Válido hasta el ' + esc(caduca)]],
     calendario: null,
-    boton: { antes: 'Aquí tienes la tarjeta regalo para imprimir o reenviar. Puedes escribir el nombre y una dedicatoria:', url, texto: '🎁 Ver la tarjeta regalo' },
+    boton: { antes: 'Abre la tarjeta y escribe para quién es y una dedicatoria. Se queda guardada, así que después puedes imprimirla o reenviar el enlace:', url, texto: '🎁 Ver la tarjeta regalo' },
     cuerpo: [
       'Quien lo reciba solo tiene que entrar en el enlace de la tarjeta (o en mirardespacio.es/regalo/ con el código) y elegir fecha.',
       'Si tienes cualquier duda, contesta a este correo.',
@@ -284,6 +292,6 @@ module.exports = {
   cabeceras, limpio, emailValido, eur, datos, taller, edicion, eventoId, pasada, producto, cerrarSiCompleto,
   nuevoCodigo, normalizarCodigo, personaPorEmail, eventoTaller, ocupadas, ingreso,
   fichaToken, urlFicha, OPCIONES_FICHA,
-  correoPlazaTaller, correoBonoComprador, correoBienvenidaPlus, avisoOtto, invitarIdentity,
+  correoPlazaTaller, correoBonoComprador, correoBienvenidaPlus, intentar, avisoOtto, invitarIdentity,
   darPlus, fechaCorta, VALIDEZ_BONO_DIAS, fuenteDatos, modoPrueba,
 };

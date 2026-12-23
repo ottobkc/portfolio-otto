@@ -89,6 +89,44 @@
     });
   }
 
+  // ---------- Dedicatoria: se guarda con el código, para que se vea al reenviar el enlace ----------
+  function dedicatoria(b) {
+    var campos = { para: $('.campo-regalo.para'), texto: $('.campo-regalo.dedicatoria'), de: $('.campo-regalo.de') };
+    var claves = Object.keys(campos), caja = $('#dedicatoriaCaja'), guardar = $('#guardarDedicatoria');
+    var cambiar = $('#cambiarDedicatoria'), aviso = $('#dedicatoriaMsg'), escrita = b.dedicatoria || {};
+    var leer = function () { return claves.map(function (k) { return campos[k].value.trim(); }); };
+    var alto = function () { var t = campos.texto; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+    var bloquear = function (si) {
+      claves.forEach(function (k) { campos[k].readOnly = si; });
+      guardar.hidden = si; cambiar.hidden = !si;
+    };
+    claves.forEach(function (k) { campos[k].value = escrita[k] || ''; });
+    alto();
+    var guardado = leer().join('|');
+    if (!b.valido) { claves.forEach(function (k) { campos[k].readOnly = true; }); return; }
+    caja.hidden = false;
+    bloquear(leer().some(Boolean));
+    campos.texto.addEventListener('input', alto);
+    cambiar.addEventListener('click', function () { bloquear(false); aviso.textContent = ''; campos.para.focus(); });
+    var enCurso = Promise.resolve();
+    function enviar(cerrar) {
+      enCurso = enCurso.then(function () {
+        var v = leer(), firma = v.join('|');
+        var listo = function () {
+          aviso.textContent = 'Guardada. Ya puedes imprimir la tarjeta o reenviar este enlace.';
+          if (cerrar && v.some(Boolean)) bloquear(true);
+        };
+        if (firma === guardado) { if (cerrar) listo(); return; }
+        return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accion: 'dedicatoria', codigo: b.codigo, para: v[0], texto: v[1], de: v[2] }) })
+          .then(function (r) { if (!r.ok) throw r; guardado = firma; listo(); })
+          .catch(function () { aviso.textContent = 'No se ha podido guardar. Prueba otra vez o guarda la tarjeta en PDF.'; });
+      });
+    }
+    claves.forEach(function (k) { campos[k].addEventListener('change', function () { enviar(false); }); });
+    guardar.addEventListener('click', function () { enviar(true); });
+  }
+
   // ---------- Página de regalo: tarjeta y canje ----------
   function regalo(d, pl) {
     var codigo = new URLSearchParams(location.search).get('c');
@@ -108,6 +146,7 @@
       $('#rTitulo').textContent = b.titulo || 'Un regalo';
       $('#rCodigo').textContent = b.codigo;
       $('#rCaduca').textContent = b.caduca ? 'Válido hasta el ' + b.caduca : '';
+      dedicatoria(b);
       if (b.usado) { $('#canje').innerHTML = '<p class="aviso"><strong>Este regalo ya se ha canjeado.</strong> Si crees que es un error, escríbeme a ' + EMAIL + '.</p>'; return; }
       if (b.caducado) { $('#canje').innerHTML = '<p class="aviso"><strong>Este regalo ha caducado.</strong> Escríbeme a ' + EMAIL + ' y lo vemos.</p>'; return; }
 

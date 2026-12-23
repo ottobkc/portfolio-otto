@@ -105,7 +105,8 @@ async function compra(fs, context, s) {
     }
     await T.ingreso(fs, idPago, { ...base, categoria: 'mirar-despacio-plus', concepto: 'Mirar Despacio+' + (nivel === 'con-salidas' ? ' con salidas' : '') + ' · alta' });
     const inv = await T.invitarIdentity(context, email);
-    await T.correoBienvenidaPlus({ email, nombre, hasta: T.fechaCorta(hasta), nivel, portal: d.plus && d.plus.portal }).catch(() => {});
+    const fallo = await T.intentar(T.correoBienvenidaPlus({ email, nombre, hasta: T.fechaCorta(hasta), nivel, portal: d.plus && d.plus.portal }));
+    if (fallo) avisos.push(['⚠️ Correo', 'No ha salido el de bienvenida: ' + fallo]);
     avisos.push(['Acceso', inv === 'invitado' ? 'Invitación enviada' : inv === 'ya-existe' ? 'Ya tenía cuenta' : 'Revisar invitación (' + inv + ')']);
     await T.avisoOtto(`Mirar Despacio+: ${nombre || email} · ${T.eur(importe)} · NUEVO`,
       [['Nivel', nivel === 'con-salidas' ? 'Con salidas' : 'Sin salidas'], ['Email', email], ['Pagado hasta', T.fechaCorta(hasta)], ['Importe', T.eur(importe)], ...avisos], email).catch(() => {});
@@ -133,7 +134,8 @@ async function compra(fs, context, s) {
       origen: 'stripe', pagado: true, plazasCompradas: qty, importe, pagoId: s.id, createdAt: FieldValue.serverTimestamp(),
       fichaToken: token,
     });
-    await T.correoPlazaTaller({ d, ed, nombre, email, ficha: T.urlFicha(suRef.id, token) }).catch(() => {});
+    const fallo = await T.intentar(T.correoPlazaTaller({ d, ed, nombre, email, ficha: T.urlFicha(suRef.id, token) }));
+    if (fallo) avisos.push(['⚠️ Correo', 'No ha salido el de confirmación de plaza: ' + fallo]);
     const concepto = `Taller ${prod.taller ? prod.taller.titulo : ed.taller} (${ed.fecha})${qty > 1 ? ' ×' + qty : ''}`;
     avisos.push(['Plazas', `${antes + qty} de ${plazas}` + (antes + qty > plazas ? ' ⚠️ SE HA PASADO DE PLAZAS' : '')]);
     if (qty > 1) avisos.push(['Ojo', `Ha comprado ${qty} plazas: pídele los datos de los acompañantes`]);
@@ -162,8 +164,11 @@ async function compra(fs, context, s) {
         compradorEmail: email, compradorNombre: nombre, pagoId: s.id, usado: false,
         caduca: caduca.toISOString(), creado: FieldValue.serverTimestamp(),
       });
-      await T.correoBonoComprador({ email, nombre, codigo, titulo, caduca: T.fechaCorta(caduca) }).catch(() => {});
+      const fallo = await T.intentar(T.correoBonoComprador({ email, nombre, codigo, titulo, caduca: T.fechaCorta(caduca) }));
+      // Queda apuntado en el bono: si el correo está caído, el aviso a Otto tampoco sale y se ve en el CRM
+      await fs.collection('bonos').doc(codigo).set({ correoFallo: fallo }, { merge: true }).catch(() => {});
       avisos.push(['Bono', codigo]);
+      if (fallo) avisos.push(['⚠️ Correo', 'No ha salido la tarjeta regalo, reenvíala desde el CRM → Regalos: ' + fallo]);
     }
     const concepto = `Regalo: ${titulo}${qty > 1 ? ' ×' + qty : ''}`;
     await T.ingreso(fs, idPago, { ...base, categoria: prod.tipo === 'bono-taller' ? 'regalo-taller' : 'regalo-plus', concepto });

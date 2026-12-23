@@ -1820,6 +1820,8 @@ window.renderBonos = function() {
     div.innerHTML = `<div class="person-main">
       <div class="person-name">${escapeHtml(b.titulo || '')} ${estado}</div>
       <div class="person-meta">${escapeHtml(b.codigo)} · regalo de ${escapeHtml(b.compradorNombre || b.compradorEmail || '')}${b.usado ? ' · canjeado por ' + escapeHtml(b.canjeadoPor || '') : ''}${b.caduca ? ' · vale hasta ' + new Date(b.caduca).toLocaleDateString('es-ES') : ''}</div>
+      ${b.correoFallo ? `<div class="person-meta" style="color:#b5654f;">⚠️ El correo con la tarjeta no salió (${escapeHtml(b.correoFallo)}). Reenvía el enlace a ${escapeHtml(b.compradorEmail || '')}</div>` : ''}
+      ${b.dedicatoria && (b.dedicatoria.para || b.dedicatoria.texto || b.dedicatoria.de) ? `<div class="person-meta">Para ${escapeHtml(b.dedicatoria.para || '—')} · «${escapeHtml(b.dedicatoria.texto || '')}» · de ${escapeHtml(b.dedicatoria.de || '—')}</div>` : ''}
       <div class="person-meta"><a href="https://mirardespacio.es/regalo/?c=${encodeURIComponent(b.codigo)}" target="_blank" rel="noopener" style="color:inherit">ver tarjeta</a></div>
     </div>`;
     el.appendChild(div);
