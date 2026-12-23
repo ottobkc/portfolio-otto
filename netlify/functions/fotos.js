@@ -1,5 +1,7 @@
 // Cuaderno de fotos (ottokols.es/cuaderno/) y muro público (mirardespacio.es/muro/).
 //
+//  GET  ?reto=1            -> público: el reto abierto (lo hace cualquiera en mirardespacio.es/reto/)
+//  POST {accion:'reto-abierto', refId, url, nombre, email, texto, publicable} -> foto de ese reto SIN cuenta
 //  GET  ?muro=1            -> público: fotos ya comentadas por Otto que su autor deja publicar
 //  GET  (con sesión)       -> {yo, reto, salidas, mias, racha, limites}
 //  POST (con sesión) {accion:'subir', tipo:'salida'|'reto'|'taller', refId, url, ancho, alto, texto, nombreMuro, publicable}
@@ -22,6 +24,8 @@
 // Las fotos de cada persona se reconocen por su email, entre por donde entre.
 const { db, FieldValue, conLimite } = require('../lib/firestore');
 const { usuarioDe } = require('../lib/cuentas');
+const crypto = require('crypto');
+const { permitir } = require('../lib/limite');
 const { enviar, esc, remitente } = require('../lib/correo');
 const { SALIDA_DIAS, RETOS_GUARDADOS } = require('../lib/fotos-config');
 const { MANUALES, urlManual } = require('../lib/manuales');
@@ -38,6 +42,7 @@ function ejercicioTaller(refId) {
   return titulo ? { id: m[1], n: Number(m[3]), titulo, enTaller } : null;
 }
 
+const RETO_ABIERTO_MAX = 80; // fotos sin cuenta por reto, para que nadie lo llene de basura
 const MAX_BYTES = 6 * 1024 * 1024;
 const POR_SALIDA = 5;
 const PENDIENTES_MAX = 15;
@@ -202,6 +207,40 @@ async function comprobarImagen(url) {
   }
 }
 
+// Foto de un reto de alguien sin cuenta. Una por persona y reto; el comentario le llega por correo.
+async function subirRetoAbierto(fs, event, h, b) {
+  if (b.web) return res(h, 200, { ok: true }); // casilla trampa para robots
+  if (!(await permitir(fs, event, 'reto-abierto', 6))) return res(h, 429, { error: 'demasiadas' });
+  const nombre = limpio(b.nombre, 40), email = limpio(b.email, 120).toLowerCase();
+  if (!nombre || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(email)) return res(h, 400, { error: 'datos' });
+  const r = await fs.collection('retos').doc(String(b.refId || '-')).get();
+  if (!r.exists || !retoAbierto(r.data())) return res(h, 400, { error: 'reto-cerrado' });
+  const yaHay = (await fs.collection('fotos').where('refId', '==', r.id).get()).docs.map((d) => d.data());
+  if (yaHay.some((f) => f.email === email)) return res(h, 400, { error: 'ya-tengo' });
+  if (yaHay.filter((f) => f.origen === 'abierto').length >= RETO_ABIERTO_MAX) return res(h, 400, { error: 'lleno' });
+  const url = String(b.url || '');
+  const fallo = await comprobarImagen(url);
+  if (fallo) return res(h, 400, { error: fallo });
+  const quien = crypto.createHash('sha256').update(email).digest('hex').slice(0, 20);
+  const texto = limpio(b.texto, 600), titulo = r.data().titulo || 'Reto';
+  await fs.collection('fotos').doc(`${r.id}_a_${quien}`).set({
+    userId: 'a_' + quien, email, nombreCuenta: nombre, origen: 'abierto', personaId: null, tipo: 'reto', refId: r.id, refNombre: titulo,
+    refFecha: r.data().cierre || r.data().inicio || hoy(), url, ancho: Number(b.ancho) || null, alto: Number(b.alto) || null, texto,
+    nombreMuro: nombre, publicable: !!b.publicable, compartir: false, invitado: true,
+    estado: 'pendiente', comentario: '', enMuro: false, destacada: false, creada: FieldValue.serverTimestamp(),
+  });
+  const para = process.env.AVISO_A || remitente();
+  if (para) {
+    await conLimite(enviar({
+      para, asunto: `📷 Foto del reto · ${nombre} (sin cuenta)`,
+      html: `<p><strong>${esc(nombre)}</strong> (${esc(email)}) ha mandado una foto al reto <em>${esc(titulo)}</em> desde la página abierta.</p>${texto ? `<p>“${esc(texto)}”</p>` : ''}
+        <p><img src="${mini(url, 800)}" width="400" style="max-width:100%;height:auto;"></p><p>Coméntala desde el CRM, pestaña Fotos.</p>`,
+      texto: `${nombre} ha mandado una foto al reto ${titulo}. Coméntala desde el CRM, pestaña Fotos.`,
+    }).catch((e) => console.error('aviso reto abierto', e.message)), 4000);
+  }
+  return res(h, 200, { ok: true });
+}
+
 exports.handler = async (event, context) => {
   const h = cab(event.headers.origin);
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: h, body: '' };
@@ -224,8 +263,15 @@ exports.handler = async (event, context) => {
       });
     }
 
+    // ---------- Reto abierto a todos (sin cuenta) ----------
+    if (event.httpMethod === 'GET' && qs.reto) {
+      const r = (await retos(fs)).find((x) => retoAbierto(x) && (!x.inicio || x.inicio <= hoy()));
+      return res(h, 200, { reto: r ? { id: r.id, titulo: r.titulo, enunciado: r.enunciado || '', pista: r.pista || '', cierre: r.cierre || '' } : null });
+    }
+
     let cuerpo = {};
     if (event.httpMethod === 'POST') cuerpo = JSON.parse(event.body || '{}');
+    if (cuerpo.accion === 'reto-abierto') return await subirRetoAbierto(fs, event, h, cuerpo);
     const yo = (await usuarioDe(event, context)) || (await porClave(fs, qs.c || cuerpo.clave));
     const invitadoA = (id) => (yo && yo.retos || []).includes(String(id || ''));
     if (!yo || !yo.email || !(yo.fotos || (yo.manuales || []).length || (yo.retos || []).length)) return res(h, 401, { error: 'sesion' });

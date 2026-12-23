@@ -1,0 +1,41 @@
+/* Visionado, reto abierto y Mirar Despacio+ (páginas públicas) */
+.md-visionado { background: #17191c; color: #fbfbfa; }
+.md-visionado h2 { color: #fbfbfa; }
+.md-visionado p { color: #dcdcd8; }
+.md-mano { font-family: "Caveat", "Bradley Hand", cursive; font-weight: 600; font-size: 1.75rem; line-height: 1.1; margin: 0 0 6px; color: #ff9a55; }
+.md-visionado p.md-mano { color: #ff9a55; }
+.md-mano.rosa { color: #c42a63; }
+.md-dos { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.md-dos > img { width: 100%; height: auto; }
+.md-dos h2 { margin-bottom: .5em; }
+.md-foto > img { max-height: 620px; object-fit: contain; object-position: left center; }
+.md-foto blockquote { margin: 0; font-size: 1.2rem; line-height: 1.55; white-space: pre-line; }
+.md-foto .aviso { margin: 10px 0 20px; }
+.md-visionado p.md-proximo { color: #fbfbfa; font-weight: 600; margin-top: 18px; }
+.md-mes { margin: 0 0 26px; display: grid; gap: 20px; }
+.md-mes dt { font-weight: 600; }
+.md-mes dd { margin: 2px 0 0; color: #3d4147; }
+.md-elige { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 440px; margin: 0 0 26px; }
+.md-elige button { min-height: 54px; border: 2px solid #17191c; border-radius: 6px; background: transparent; color: #17191c; font: inherit; font-weight: 600; cursor: pointer; }
+.md-elige button[aria-pressed="true"] { background: #17191c; color: #fbfbfa; }
+.md-form { max-width: 460px; margin-top: 26px; }
+.md-archivo { display: grid !important; place-items: center; min-height: 130px; border: 2px dashed #8b9098; border-radius: 8px; cursor: pointer; font-size: 1.05rem !important; overflow: hidden; text-align: center; }
+.md-archivo img { width: 100%; max-height: 420px; object-fit: contain; background: #f1f1ef; }
+.md-archivo span { padding: 14px; }
+.md-archivo:has(+ input:focus-visible) { outline: 3px solid #e8821a; outline-offset: 2px; }
+input[type=file]:focus-visible { outline: none; }
+.md-grande { font-size: 1.25rem; }
+.md-mal { color: #b3204f !important; }
+@media (max-width: 760px) { .md-dos { grid-template-columns: 1fr; } }
+.formulario input.oculto-visual { width: 1px; padding: 0; border: 0; }
+.md-boton { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 52px; padding: 0 24px; border: 0; border-radius: 6px; background: #17191c; color: #fbfbfa; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.md-boton:hover { background: #33373d; }
+.md-boton:disabled { opacity: .6; cursor: default; }
+.md-boton:focus-visible, .md-elige button:focus-visible { outline: 3px solid #e8821a; outline-offset: 3px; }
+.md-visionado .md-boton { background: #ff9a55; color: #17191c; }
+.md-visionado .md-boton:hover { background: #ffb27d; }
+[data-panel] .precio { font-size: 3rem; font-weight: 700; margin-bottom: 14px; }
+[data-panel] .precio small { font-weight: 400; margin-left: 6px; }
+[data-panel] .md-boton { margin-top: 6px; }
+/* En las páginas con formulario, la etiqueta de la luz taparía el botón en el móvil */
+@media (max-width: 760px) { body:has(.md-form) .md-visor { display: none; } }

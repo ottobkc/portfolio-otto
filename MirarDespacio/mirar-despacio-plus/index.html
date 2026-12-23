@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mirar Despacio+ · Comunidad de fotografía callejera</title>
-  <meta name="description" content="La comunidad de fotografía callejera de Mirar Despacio: un reto cada mes, feedback de tus fotos, salidas por Madrid antes que nadie y grupo privado.">
+  <meta name="description" content="Comunidad de fotografía callejera: te comento tus fotos una a una y una vez al mes las vemos juntos en directo. Desde Madrid o desde donde vivas.">
   <link rel="canonical" href="https://mirardespacio.es/mirar-despacio-plus/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mirar Despacio">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://mirardespacio.es/mirar-despacio-plus/">
   <meta property="og:title" content="Mirar Despacio+ · Comunidad de fotografía callejera">
-  <meta property="og:description" content="La comunidad de fotografía callejera de Mirar Despacio: un reto cada mes, feedback de tus fotos, salidas por Madrid antes que nadie y grupo privado.">
+  <meta property="og:description" content="Comunidad de fotografía callejera: te comento tus fotos una a una y una vez al mes las vemos juntos en directo. Desde Madrid o desde donde vivas.">
   <meta property="og:image" content="https://res.cloudinary.com/dybxateci/image/upload/f_auto,q_auto,w_1100/v1781522503/calle1_rgx5tu.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#fbfbfa">
@@ -48,6 +48,7 @@
 }
   </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="8f2ba4b0-e3aa-4d28-b1ec-282e448736f8" data-domains="mirardespacio.es,ottokols.es,www.ottokols.es" data-exclude-hash="true"></script>
+  <link rel="stylesheet" href="/assets/visionado.css?v=f455c958">
   <link rel="stylesheet" href="/assets/tema.css?v=1949d29d">
 </head>
 <body>
@@ -71,42 +72,83 @@
 
     <section class="portada">
       <div class="envoltura estrecho">
-        <p class="antetitulo">Comunidad</p>
-        <h1>Mirar Despacio<em>+</em></h1>
-        <p class="entradilla">Para quien quiere seguir mirando entre salida y salida. Una comunidad pequeña, con retos cada mes y alguien que mira tus fotos de verdad.</p>
+        <p class="antetitulo">Mirar Despacio+</p>
+        <h1>¿Quién mira tus fotos <em>despacio?</em></h1>
+        <p class="entradilla">En Instagram duran un segundo. Aquí te las comento yo una a una, y una vez al mes las vemos entre todos.</p>
         <div class="botones">
-          <a class="boton color" href="#niveles">Ver precios</a>
-          <a class="boton claro" href="/acceso/">Ya soy miembro · Entrar</a>
+          <a class="md-boton" href="#niveles">Quiero entrar</a>
+          <a class="boton claro" href="/acceso/">Ya soy de dentro</a>
+        </div>
+        <p class="aviso" style="margin-top:14px;">Desde 20 € al mes. Te vas cuando quieras.</p>
+      </div>
+    </section>
+
+    <section class="seccion md-visionado">
+      <div class="envoltura md-dos">
+        <img src="https://res.cloudinary.com/dybxateci/image/upload/c_limit,w_1100,q_auto,f_auto/v1790700522/salida-3_1_ubvsvl.jpg" alt="El grupo de una salida por Madrid, en corro en una plaza" width="1100" height="825" loading="lazy">
+        <div>
+          <p class="md-mano">una hora al mes, en directo</p>
+          <h2>El visionado</h2>
+          <p>Nos conectamos y ponemos en pantalla las fotos de la última salida. Yo ya las he comentado, así que ese día hablan los demás: qué han visto, qué habrían hecho, por qué una se queda y otra no.</p>
+          <p>Estabais en la misma calle, a la misma hora, y nadie hizo la misma foto. De eso se aprende un montón.</p>
+          <p>Si no pudiste venir a la salida, entras igual.</p>
+          <p id="mdProximo" class="md-proximo" hidden></p>
         </div>
       </div>
     </section>
 
-    <section class="seccion" id="niveles">
-      <div class="envoltura">
-        <div class="rejilla-2">
-          <div class="tarjeta"><h3>Mirar Despacio+</h3><p class="precio"><span data-plus-precio="sinSalidas"><s class="antes">25 €</s> 20 €</span><small> /mes</small></p>
-            <ul class="lista" style="margin-top:14px;"><li>Retos y guías cada mes</li><li>Feedback de tus fotos</li><li>Grupo privado</li><li>Herramientas, guías y agenda</li></ul>
-            <a class="boton" data-plus-url="sinSalidas" data-umami-event="plus-interes" href="mailto:info@mirardespacio.es?subject=Me%20interesa%20Mirar%20Despacio%2B">Me interesa</a></div>
-          <div class="tarjeta"><h3>Mirar Despacio+ <em>con salidas</em></h3><p class="precio"><span data-plus-precio="conSalidas"><s class="antes">45 €</s> 35 €</span><small> /mes</small></p>
-            <ul class="lista" style="margin-top:14px;"><li>Todo lo anterior</li><li><strong>Plaza asegurada en todas las salidas</strong>, sin aportación</li><li>Te enteras de las fechas antes que nadie</li></ul>
-            <a class="boton color" data-plus-url="conSalidas" data-umami-event="plus-interes" href="mailto:info@mirardespacio.es?subject=Me%20interesa%20Mirar%20Despacio%2B%20con%20salidas">Me interesa</a></div>
+    <section class="seccion" id="mdComentario" hidden>
+      <div class="envoltura md-dos md-foto">
+        <img alt="" id="mdcFoto" loading="lazy">
+        <div>
+          <h2>Así son los comentarios</h2>
+          <blockquote id="mdcTexto"></blockquote>
+          <p class="aviso" id="mdcAutor"></p>
+          <p>Hay más en <a href="/muro/">el muro</a>.</p>
         </div>
-        <p class="oferta" style="margin-top:22px;">Precio de lanzamiento hasta el 31 de diciembre. Si te unes ahora, lo mantienes mientras sigas.</p>
+      </div>
+    </section>
+
+    <section class="seccion papel">
+      <div class="envoltura estrecho">
+        <h2>Un mes cualquiera</h2>
+        <dl class="md-mes">
+          <div><dt>Salimos</dt><dd>Un domingo, por un barrio de Madrid, en grupo pequeño.</dd></div>
+          <div><dt>Subes tus fotos</dt><dd>Te las comento por escrito, las buenas y las que no.</dd></div>
+          <div><dt>¿No pudiste venir?</dt><dd>Haces el reto en tu calle, vivas donde vivas, y me mandas la foto.</dd></div>
+          <div><dt>Nos vemos en el visionado</dt><dd>Una hora hablando de lo que habéis hecho.</dd></div>
+        </dl>
+        <p>Entre medias está el grupo de WhatsApp, y las guías y mapas de luz para cuando sales por tu cuenta.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="niveles">
+      <div class="envoltura estrecho">
+        <h2>¿Vienes a las salidas?</h2>
+        <div class="md-elige" role="group" aria-label="Elige según si vienes a las salidas">
+          <button type="button" data-nivel="con" aria-pressed="true">Sí, casi siempre</button>
+          <button type="button" data-nivel="sin" aria-pressed="false">No, o a veces</button>
+        </div>
+        <div data-panel="con">
+          <p class="precio"><span data-plus-precio="conSalidas">35 €</span><small> al mes</small></p>
+          <p>Tienes sitio en todas las salidas sin pagar aportación, y sabes las fechas antes que nadie. Más los comentarios, el visionado, el grupo y todo lo demás.</p>
+          <a class="md-boton" data-plus-url="conSalidas" data-umami-event="plus-interes" href="mailto:info@mirardespacio.es?subject=Me%20interesa%20Mirar%20Despacio%2B%20con%20salidas">Me interesa</a>
+        </div>
+        <div data-panel="sin">
+          <p class="precio"><span data-plus-precio="sinSalidas">20 €</span><small> al mes</small></p>
+          <p>Los comentarios de tus fotos, el visionado, el reto, el grupo, las guías y las herramientas. Se puede hacer entero desde fuera de Madrid.</p>
+          <a class="md-boton" data-plus-url="sinSalidas" data-umami-event="plus-interes" href="mailto:info@mirardespacio.es?subject=Me%20interesa%20Mirar%20Despacio%2B">Me interesa</a>
+        </div>
         <p style="margin-top:22px;">Sin permanencia: te das de baja cuando quieras<a data-plus-portal hidden href="#">, tú mismo desde tu área de pagos</a>. ¿Es para otra persona? <a href="/regalo/">Regala Mirar Despacio+</a>.</p>
         <p class="acepta-condiciones">Al suscribirte aceptas las <a href="/condiciones/">condiciones de venta</a>. Se cobra cada mes hasta que te des de baja.</p>
       </div>
     </section>
 
     <section class="seccion papel">
-      <div class="envoltura">
-        <div class="rejilla-3">
-          <div class="tarjeta"><span class="num">01</span><h3>Un reto cada mes</h3><p>Un tema nuevo cada mes que puedes hacer vivas donde vivas. Cuando cierra, ves las fotos de los demás con mis comentarios, y vas ganando medallas por constancia.</p></div>
-          <div class="tarjeta"><span class="num">02</span><h3>Salidas incluidas</h3><p>Te enteras de cada salida antes de que se anuncie en público y reservas tu plaza el primero, sin pagar nada en ellas.</p></div>
-          <div class="tarjeta"><span class="num">03</span><h3>Feedback de tus fotos</h3><p>Subes tus fotos del reto y de las salidas y te comento cada una, sin halagos de compromiso. Las mejores van al <a href="/muro/">muro</a>.</p></div>
-          <div class="tarjeta"><span class="num">04</span><h3>Grupo privado</h3><p>Una comunidad de WhatsApp para compartir fotos y quedar. También si no vives en Madrid.</p></div>
-          <div class="tarjeta"><span class="num">05</span><h3>Herramientas</h3><p>Calculadora de profundidad de campo, simulador visual, generador de retos, banco de ejercicios y mapas de luz de Madrid.</p></div>
-          <div class="tarjeta"><span class="num">06</span><h3>Guías para imprimir</h3><p>Una página por tema para llevar encima: calle, noche, retrato urbano, luz difícil, composición y más.</p></div>
-        </div>
+      <div class="envoltura estrecho">
+        <h2>¿No lo ves claro?</h2>
+        <p>Si conoces a alguien de dentro, pídele que te invite: cada mes puede traer a una persona al visionado.</p>
+        <p>Y si has hecho un <a href="/talleres/">taller</a>, tienes un mes incluido. El visionado también es tuyo.</p>
       </div>
     </section>
     <section class="seccion" data-resenas-seccion hidden>
@@ -161,5 +203,6 @@
   <script defer src="/assets/sello.js?v=9748e2d4"></script>
   <script src="/assets/talleres.js?v=7888d9cd"></script>
   <script src="/js/resenas.js" defer></script>
+  <script src="/js/visionado.js" defer></script>
 </body>
 </html>

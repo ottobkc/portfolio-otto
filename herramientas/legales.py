@@ -51,6 +51,8 @@ def construir_legales(g, escribir, pagina):
           <tr><td>Pides una tutoría o me escribes</td><td>Lo que pongas en el formulario o en el email</td><td>Contestarte y, si seguimos adelante, organizar la tutoría</td><td>Tu solicitud</td></tr>
           <tr><td>Eres de Mirar Despacio+</td><td>Tu cuenta (nombre y email), tus fotos, comentarios y retos hechos</td><td>Darte acceso, comentar tus fotos y mandarte lo relacionado con el servicio: el reto del mes, fechas de salidas y cambios en tu suscripción</td><td>El contrato</td></tr>
           <tr><td>Subes fotos</td><td>Las fotos y el nombre con el que las firmas</td><td>Comentarlas y, solo si tú lo marcas, mostrarlas en el muro público o en la galería de los retos</td><td>Tu consentimiento</td></tr>
+          <tr><td>Mandas una foto al reto sin cuenta</td><td>La foto, tu nombre y tu correo</td><td>Comentártela por correo, enseñarla en el visionado si la dejas publicar y, si lo marcas, ponerla en el muro</td><td>Tu consentimiento</td></tr>
+          <tr><td>Te apuntas a un visionado</td><td>Nombre, correo y quién te invita</td><td>Guardarte sitio y mandarte el enlace de la videollamada</td><td>Tu consentimiento</td></tr>
           <tr><td>Marcas una pegatina en el mapa</td><td>La ubicación, la foto y el nombre si lo pones</td><td>Mostrar la pegatina en el mapa. La foto solo aparece si la apruebo</td><td>Tu consentimiento</td></tr>
           <tr><td>Juegas y apareces en el ranking</td><td>El nombre o usuario que elijas y tu puntuación</td><td>Mostrar el ranking</td><td>Tu consentimiento</td></tr>
           <tr><td>Pides la guía gratis</td><td>Email</td><td>Mandarte la guía y no volver a ofrecértela</td><td>Tu solicitud. Si además marcas los avisos, tu consentimiento</td></tr>
@@ -68,6 +70,7 @@ def construir_legales(g, escribir, pagina):
           <li><strong>Inscripciones y contacto:</strong> mientras participes en Mirar Despacio. Si pasa un año sin que vengas a nada ni me escribas, los borro.</li>
           <li><strong>Mirar Despacio+:</strong> mientras tengas cuenta.</li>
           <li><strong>Fotos:</strong> las de las salidas se borran del servidor a los 90 días, salvo las que estén en el muro. Las de los retos, cuando hay tres retos más nuevos.</li>
+          <li><strong>Visionados:</strong> la lista de quien se apunta se borra un mes después de cada uno.</li>
           <li><strong>Compras y facturas:</strong> seis años, porque así lo exige la ley.</li>
           <li><strong>Novedades:</strong> hasta que te des de baja.</li>
           <li><strong>Guía gratis:</strong> si la pides, guardo tu correo para mandártela y saber que ya la tienes. Solo te escribo más si marcas que quieres avisos de salidas y talleres, y puedes darte de baja en cualquier momento.</li>

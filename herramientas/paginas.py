@@ -931,49 +931,159 @@ def construir(g):
         extra_pie=f'\n  <script type="module" src="{g["v"]("tienda.js")}"></script>'))
 
     # ------------------------------------------------------------ MIRAR DESPACIO+
+    # Los estilos de estas tres páginas (md-*) están en assets/visionado.css
+    VIS_CSS = f'\n  <link rel="stylesheet" href="{g["v"]("visionado.css")}">'
     cuerpo = f'''
     <section class="portada">
       <div class="envoltura estrecho">
-        <p class="antetitulo">Comunidad</p>
-        <h1>Mirar Despacio<em>+</em></h1>
-        <p class="entradilla">Para quien quiere seguir mirando entre salida y salida. Una comunidad pequeña, con retos cada mes y alguien que mira tus fotos de verdad.</p>
+        <p class="antetitulo">Mirar Despacio+</p>
+        <h1>¿Quién mira tus fotos <em>despacio?</em></h1>
+        <p class="entradilla">En Instagram duran un segundo. Aquí te las comento yo una a una, y una vez al mes las vemos entre todos.</p>
         <div class="botones">
-          <a class="boton color" href="#niveles">Ver precios</a>
-          <a class="boton claro" href="{ACCESO}">Ya soy miembro · Entrar</a>
+          <a class="md-boton" href="#niveles">Quiero entrar</a>
+          <a class="boton claro" href="{ACCESO}">Ya soy de dentro</a>
+        </div>
+        <p class="aviso" style="margin-top:14px;">Desde {td['plus']['sinSalidas']['precio']} € al mes. Te vas cuando quieras.</p>
+      </div>
+    </section>
+
+    <section class="seccion md-visionado">
+      <div class="envoltura md-dos">
+        <img src="https://res.cloudinary.com/dybxateci/image/upload/c_limit,w_1100,q_auto,f_auto/v1790700522/salida-3_1_ubvsvl.jpg" alt="El grupo de una salida por Madrid, en corro en una plaza" width="1100" height="825" loading="lazy">
+        <div>
+          <p class="md-mano">una hora al mes, en directo</p>
+          <h2>El visionado</h2>
+          <p>Nos conectamos y ponemos en pantalla las fotos de la última salida. Yo ya las he comentado, así que ese día hablan los demás: qué han visto, qué habrían hecho, por qué una se queda y otra no.</p>
+          <p>Estabais en la misma calle, a la misma hora, y nadie hizo la misma foto. De eso se aprende un montón.</p>
+          <p>Si no pudiste venir a la salida, entras igual.</p>
+          <p id="mdProximo" class="md-proximo" hidden></p>
         </div>
       </div>
     </section>
 
-    <section class="seccion" id="niveles">
-      <div class="envoltura">
-        <div class="rejilla-2">
-          <div class="tarjeta"><h3>Mirar Despacio+</h3><p class="precio"><span data-plus-precio="sinSalidas">{precio_html(td['plus']['sinSalidas'])}</span><small> /mes</small></p>
-            <ul class="lista" style="margin-top:14px;"><li>Retos y guías cada mes</li><li>Feedback de tus fotos</li><li>Grupo privado</li><li>Herramientas, guías y agenda</li></ul>
-            <a class="boton" data-plus-url="sinSalidas" data-umami-event="plus-interes" href="mailto:{EMAIL}?subject=Me%20interesa%20Mirar%20Despacio%2B">Me interesa</a></div>
-          <div class="tarjeta"><h3>Mirar Despacio+ <em>con salidas</em></h3><p class="precio"><span data-plus-precio="conSalidas">{precio_html(td['plus']['conSalidas'])}</span><small> /mes</small></p>
-            <ul class="lista" style="margin-top:14px;"><li>Todo lo anterior</li><li><strong>Plaza asegurada en todas las salidas</strong>, sin aportación</li><li>Te enteras de las fechas antes que nadie</li></ul>
-            <a class="boton color" data-plus-url="conSalidas" data-umami-event="plus-interes" href="mailto:{EMAIL}?subject=Me%20interesa%20Mirar%20Despacio%2B%20con%20salidas">Me interesa</a></div>
+    <section class="seccion" id="mdComentario" hidden>
+      <div class="envoltura md-dos md-foto">
+        <img alt="" id="mdcFoto" loading="lazy">
+        <div>
+          <h2>Así son los comentarios</h2>
+          <blockquote id="mdcTexto"></blockquote>
+          <p class="aviso" id="mdcAutor"></p>
+          <p>Hay más en <a href="/muro/">el muro</a>.</p>
         </div>
-        {f'<p class="oferta" style="margin-top:22px;">{html.escape(td["ofertas"]["plus"])}</p>' if td.get('ofertas', {}).get('plus') and td['plus']['sinSalidas'].get('precioNormal') else ''}
+      </div>
+    </section>
+
+    <section class="seccion papel">
+      <div class="envoltura estrecho">
+        <h2>Un mes cualquiera</h2>
+        <dl class="md-mes">
+          <div><dt>Salimos</dt><dd>Un domingo, por un barrio de Madrid, en grupo pequeño.</dd></div>
+          <div><dt>Subes tus fotos</dt><dd>Te las comento por escrito, las buenas y las que no.</dd></div>
+          <div><dt>¿No pudiste venir?</dt><dd>Haces el reto en tu calle, vivas donde vivas, y me mandas la foto.</dd></div>
+          <div><dt>Nos vemos en el visionado</dt><dd>Una hora hablando de lo que habéis hecho.</dd></div>
+        </dl>
+        <p>Entre medias está el grupo de WhatsApp, y las guías y mapas de luz para cuando sales por tu cuenta.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="niveles">
+      <div class="envoltura estrecho">
+        <h2>¿Vienes a las salidas?</h2>
+        <div class="md-elige" role="group" aria-label="Elige según si vienes a las salidas">
+          <button type="button" data-nivel="con" aria-pressed="true">Sí, casi siempre</button>
+          <button type="button" data-nivel="sin" aria-pressed="false">No, o a veces</button>
+        </div>
+        <div data-panel="con">
+          <p class="precio"><span data-plus-precio="conSalidas">{precio_html(td['plus']['conSalidas'])}</span><small> al mes</small></p>
+          <p>Tienes sitio en todas las salidas sin pagar aportación, y sabes las fechas antes que nadie. Más los comentarios, el visionado, el grupo y todo lo demás.</p>
+          <a class="md-boton" data-plus-url="conSalidas" data-umami-event="plus-interes" href="mailto:{EMAIL}?subject=Me%20interesa%20Mirar%20Despacio%2B%20con%20salidas">Me interesa</a>
+        </div>
+        <div data-panel="sin">
+          <p class="precio"><span data-plus-precio="sinSalidas">{precio_html(td['plus']['sinSalidas'])}</span><small> al mes</small></p>
+          <p>Los comentarios de tus fotos, el visionado, el reto, el grupo, las guías y las herramientas. Se puede hacer entero desde fuera de Madrid.</p>
+          <a class="md-boton" data-plus-url="sinSalidas" data-umami-event="plus-interes" href="mailto:{EMAIL}?subject=Me%20interesa%20Mirar%20Despacio%2B">Me interesa</a>
+        </div>
         <p style="margin-top:22px;">Sin permanencia: te das de baja cuando quieras<a data-plus-portal hidden href="#">, tú mismo desde tu área de pagos</a>. ¿Es para otra persona? <a href="/regalo/">Regala Mirar Despacio+</a>.</p>
         <p class="acepta-condiciones">Al suscribirte aceptas las <a href="/condiciones/">condiciones de venta</a>. Se cobra cada mes hasta que te des de baja.</p>
       </div>
     </section>
 
     <section class="seccion papel">
-      <div class="envoltura">
-        <div class="rejilla-3">
-          <div class="tarjeta"><span class="num">01</span><h3>Un reto cada mes</h3><p>Un tema nuevo cada mes que puedes hacer vivas donde vivas. Cuando cierra, ves las fotos de los demás con mis comentarios, y vas ganando medallas por constancia.</p></div>
-          <div class="tarjeta"><span class="num">02</span><h3>Salidas incluidas</h3><p>Te enteras de cada salida antes de que se anuncie en público y reservas tu plaza el primero, sin pagar nada en ellas.</p></div>
-          <div class="tarjeta"><span class="num">03</span><h3>Feedback de tus fotos</h3><p>Subes tus fotos del reto y de las salidas y te comento cada una, sin halagos de compromiso. Las mejores van al <a href="/muro/">muro</a>.</p></div>
-          <div class="tarjeta"><span class="num">04</span><h3>Grupo privado</h3><p>Una comunidad de WhatsApp para compartir fotos y quedar. También si no vives en Madrid.</p></div>
-          <div class="tarjeta"><span class="num">05</span><h3>Herramientas</h3><p>Calculadora de profundidad de campo, simulador visual, generador de retos, banco de ejercicios y mapas de luz de Madrid.</p></div>
-          <div class="tarjeta"><span class="num">06</span><h3>Guías para imprimir</h3><p>Una página por tema para llevar encima: calle, noche, retrato urbano, luz difícil, composición y más.</p></div>
-        </div>
+      <div class="envoltura estrecho">
+        <h2>¿No lo ves claro?</h2>
+        <p>Si conoces a alguien de dentro, pídele que te invite: cada mes puede traer a una persona al visionado.</p>
+        <p>Y si has hecho un <a href="/talleres/">taller</a>, tienes un mes incluido. El visionado también es tuyo.</p>
       </div>
     </section>'''
     escribir('/mirar-despacio-plus/', pagina('/mirar-despacio-plus/', 'Mirar Despacio+ · Comunidad de fotografía callejera',
-        'La comunidad de fotografía callejera de Mirar Despacio: un reto cada mes, feedback de tus fotos, salidas por Madrid antes que nadie y grupo privado.', cuerpo + resenas_seccion(), extra_pie=TALLERES_JS + RESENAS_JS))
+        'Comunidad de fotografía callejera: te comento tus fotos una a una y una vez al mes las vemos juntos en directo. Desde Madrid o desde donde vivas.',
+        cuerpo + resenas_seccion(), extra_head=VIS_CSS, extra_pie=TALLERES_JS + RESENAS_JS + '\n  <script src="/js/visionado.js" defer></script>'))
+
+    # ------------------------------------------------------------ RETO ABIERTO (sin cuenta)
+    cuerpo = f'''
+    <section class="portada">
+      <div class="envoltura estrecho" id="reto">
+        <p class="antetitulo" id="retoFecha">El reto</p>
+        <h1 id="retoTitulo">Un momento…</h1>
+        <p class="entradilla" id="retoTexto"></p>
+        <p id="retoPista" hidden></p>
+      </div>
+    </section>
+    <section class="seccion" id="retoManda" hidden>
+      <div class="envoltura estrecho">
+        <h2>Manda la tuya</h2>
+        <form class="formulario md-form" id="retoForm">
+          <div><label class="md-archivo" for="retoArchivo"><img id="retoVista" alt="" hidden><span id="retoElegir">Elegir foto</span></label>
+            <input class="oculto-visual" type="file" id="retoArchivo" accept="image/*"></div>
+          <div><label for="retoNombre">Tu nombre</label><input type="text" id="retoNombre" name="nombre" autocomplete="name" maxlength="40" required></div>
+          <div><label for="retoEmail">Tu correo</label><input type="email" id="retoEmail" name="email" autocomplete="email" maxlength="120" required><span class="nota-campo">Ahí te llega mi comentario.</span></div>
+          <div><label for="retoNota">¿Quieres contarme algo de la foto?</label><textarea id="retoNota" name="texto" rows="2" maxlength="600"></textarea></div>
+          <input class="oculto-visual" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check"><input type="checkbox" name="publicable"> <span>Puede salir en <a href="/muro/">el muro</a> con mi nombre</span></label>
+          <label class="check"><input type="checkbox" name="datos" required> <span>Guarda mi foto y mi correo para comentármela (<a href="/privacidad/">privacidad</a>)</span></label>
+          <button class="md-boton" type="submit">Enviar</button>
+          <p class="aviso" id="retoMsg" role="status">Una foto por persona. No hace falta tener cuenta.</p>
+        </form>
+        <div id="retoHecho" hidden><p class="md-grande"><strong>La tengo, gracias.</strong> En unos días te escribo con lo que he visto en ella.</p></div>
+      </div>
+    </section>
+    <section class="seccion md-visionado">
+      <div class="envoltura estrecho">
+        <h2>Y luego las vemos juntos</h2>
+        <p id="retoVisionado">Una vez al mes nos conectamos una hora y hablamos entre todos de las fotos de la última salida y de las del reto.</p>
+        <p style="margin-top:20px;"><a class="md-boton" href="/visionado/" id="retoIr">Ver cuándo es</a></p>
+      </div>
+    </section>'''
+    escribir('/reto/', pagina('/reto/', 'El reto del mes · Fotografía callejera · Mirar Despacio',
+        'Un reto de fotografía de calle para hacer donde vivas, con la cámara o con el móvil. Mandas una foto, sin crear cuenta, y te digo lo que veo en ella.',
+        cuerpo, extra_head=VIS_CSS, extra_pie='\n  <script src="/js/reto-abierto.js" defer></script>'))
+
+    # ------------------------------------------------------------ VISIONADO (invitados)
+    cuerpo = '''
+    <section class="portada">
+      <div class="envoltura estrecho">
+        <p class="md-mano rosa" id="visDe" hidden></p>
+        <h1>Vente a ver fotos <em>con nosotros.</em></h1>
+        <p class="entradilla" id="visCuando">Una vez al mes nos conectamos una hora y comentamos las fotos que hemos hecho por Madrid.</p>
+        <p>Es una videollamada. Opinas si te apetece, y si no, miras. No hace falta preparar nada ni saber mucho de fotografía.</p>
+        <form class="formulario md-form" id="visForm" hidden>
+          <div><label for="visNombre">Tu nombre</label><input type="text" id="visNombre" name="nombre" autocomplete="name" maxlength="60" required></div>
+          <div><label for="visEmail">Tu correo</label><input type="email" id="visEmail" name="email" autocomplete="email" maxlength="120" required><span class="nota-campo">Ahí te mando el enlace para entrar.</span></div>
+          <input class="oculto-visual" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check"><input type="checkbox" name="datos" required> <span>Guarda mi correo para mandarme el enlace. Se borra al mes (<a href="/privacidad/">privacidad</a>)</span></label>
+          <button class="md-boton" type="submit">Me apunto</button>
+          <p class="aviso" id="visMsg" role="status">Es gratis y no te apuntas a nada más.</p>
+        </form>
+        <div id="visHecho" hidden><p class="md-grande"><strong>Hecho, tienes sitio.</strong> Te he mandado un correo con los detalles. Si no lo ves, mira en la carpeta de spam.</p></div>
+        <div id="visCerrado" hidden>
+          <p id="visMotivo"></p>
+          <div class="botones"><a class="md-boton" href="/mirar-despacio-plus/">Qué es Mirar Despacio+</a><a class="boton claro" href="/salidas/">Ver las salidas</a></div>
+        </div>
+      </div>
+    </section>'''
+    escribir('/visionado/', pagina('/visionado/', 'El visionado · Vemos fotos juntos · Mirar Despacio',
+        'Una hora al mes por videollamada para ver y comentar juntos las fotos de las salidas de Mirar Despacio.',
+        cuerpo, extra_head=VIS_CSS, extra_pie='\n  <script src="/js/visionado.js" defer></script>'))
 
     # ------------------------------------------------------------ PRIVACIDAD, CONDICIONES Y AVISO LEGAL
     from legales import construir_legales

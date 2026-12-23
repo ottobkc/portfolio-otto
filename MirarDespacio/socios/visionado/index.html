@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>El visionado · Mirar Despacio+</title>
+  <meta name="theme-color" content="#111315">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/app-180.png">
+  <meta name="apple-mobile-web-app-title" content="Mirar Despacio">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="/assets/md.css?v=c44a3a99">
+  <link rel="stylesheet" href="/assets/visionado.css?v=f455c958">
+  <link rel="stylesheet" href="/assets/socios.css?v=fe151484">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="8f2ba4b0-e3aa-4d28-b1ec-282e448736f8" data-domains="mirardespacio.es,ottokols.es,www.ottokols.es" data-exclude-hash="true"></script>
+  <link rel="stylesheet" href="/assets/tema.css?v=1949d29d">
+</head>
+<body class="zona">
+  <header class="z-cab"><a href="/socios/">← Tu zona</a></header>
+  <main class="z-main ancho">
+    <h1>Las fotos del visionado</h1>
+    <p class="z-sub" id="pvSub">Un momento…</p>
+
+    <section class="z-caja" id="ajustes" hidden>
+      <h2 id="ajTit">Poner fecha</h2>
+      <form id="ajForm" class="formulario">
+        <div class="z-dos"><div><label for="ajDia">Día</label><input type="date" id="ajDia" required></div><div><label for="ajHora">Hora (Madrid)</label><input type="time" id="ajHora" value="19:30" required></div></div>
+        <div><label for="ajEnlace">Enlace de la videollamada</label><input type="url" id="ajEnlace" placeholder="https://meet.google.com/…"><span class="nota-campo">Puedes ponerlo más tarde: al guardarlo le llega a todos los apuntados.</span></div>
+        <div class="z-dos"><div><label for="ajSalida">Fotos de la salida</label><select id="ajSalida"></select></div><div><label for="ajReto">Y del reto</label><select id="ajReto"></select></div></div>
+        <label class="check"><input type="checkbox" id="ajAbierto"> <span>Puede apuntarse cualquiera en mirardespacio.es/visionado/ (si no, solo socios y sus invitados)</span></label>
+        <p class="z-acc"><button class="z-boton" type="submit">Guardar</button> <button type="button" class="z-texto" id="ajAnular" hidden>Anular el visionado</button></p>
+        <p class="aviso" id="ajMsg" role="status"></p>
+      </form>
+      <details id="ajGente" hidden><summary></summary><ul></ul></details>
+    </section>
+
+    <p class="z-acc" id="pvAcc" hidden><button type="button" class="z-boton" id="pvEmpezar">Empezar</button>
+      <label class="check" id="pvTodas" hidden><input type="checkbox"> <span></span></label></p>
+    <div class="z-fotos" id="fotos"></div>
+  </main>
+
+  <div class="z-sala" id="sala" hidden role="dialog" aria-modal="true" aria-label="Visionado">
+    <div class="z-sala-foto"><img id="saFoto" alt=""></div>
+    <div class="z-sala-lado">
+      <div><h2 id="saNombre"></h2><p id="saDonde"></p><p class="md-mano">¿Qué veis?</p>
+        <p id="saTexto" hidden></p><p id="saComentario" hidden></p></div>
+      <div><button type="button" id="saVer">Ver lo que escribió Otto</button>
+        <div class="z-sala-nav"><button type="button" id="saAnt">Anterior</button><button type="button" id="saSig">Siguiente</button></div>
+        <p><span id="saN"></span> <button type="button" class="z-texto" id="saCerrar">Cerrar</button></p></div>
+    </div>
+  </div>
+  <script src="/js/sesion.js"></script>
+  <script src="/js/acceso.js" data-init="no"></script>
+  <script src="/js/visionado-sala.js"></script>
+</body>
+</html>

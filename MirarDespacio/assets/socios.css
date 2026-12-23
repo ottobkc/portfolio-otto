@@ -1,0 +1,79 @@
+/* Zona de socios: portada y visionado */
+.zona { background: #fbfbfa; }
+.z-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 720px; margin: 0 auto; padding: 12px 20px; }
+.z-cab img { height: 40px; width: auto; }
+.z-cab nav { display: flex; align-items: center; gap: 18px; }
+.z-cab a, .z-cab button { font: inherit; font-size: .95rem; color: #17191c; background: none; border: 0; padding: 10px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.z-cab a:has(img) { padding: 0; }
+.z-main { max-width: 720px; margin: 0 auto; padding: 18px 20px 72px; }
+.z-main.ancho { max-width: 1120px; }
+.zona h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0; }
+.zona h2 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 12px; }
+.z-sub { color: #3d4147; margin: 6px 0 22px; }
+.z-vis { background: #17191c; color: #fbfbfa; border-radius: 10px; overflow: hidden; }
+.z-vis > img { width: 100%; height: clamp(210px, 44vw, 340px); object-fit: cover; }
+.z-vis-txt { padding: 22px 22px 24px; }
+.z-vis h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); color: #fbfbfa; margin: 6px 0 10px; }
+.z-vis p { color: #dcdcd8; margin: 0; }
+.z-vis p.md-mano { color: #ff9a55; margin: 0; }
+.z-acc, .z-vis p.z-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 18px 0 0; }
+.z-vis a:not(.z-boton) { color: #fbfbfa; }
+.z-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 6px; background: #17191c; color: #fbfbfa; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.z-boton.naranja { background: #ff9a55; color: #17191c; }
+.z-boton:hover { filter: brightness(1.08); }
+.z-boton:disabled { opacity: .6; cursor: default; }
+.z-boton:focus-visible, .z-texto:focus-visible, .z-sala button:focus-visible { outline: 3px solid #e8821a; outline-offset: 2px; }
+.z-texto { background: none; border: 0; padding: 8px 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.z-nota { font-size: .92rem; }
+.z-vis p.z-nota { margin-top: 14px; color: #c4c7cb; }
+.z-bloque { margin-top: 40px; }
+.z-bloque p { margin: 0 0 12px; }
+.z-ultima { display: grid; grid-template-columns: clamp(112px, 30%, 200px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.z-ultima img { width: 100%; height: auto; max-height: 280px; object-fit: cover; border-radius: 4px; }
+.z-reto { display: block; background: #fff; border: 1px solid #dcdcd8; border-radius: 10px; padding: 18px 20px; text-decoration: none; }
+.z-reto:hover { border-color: #17191c; }
+.z-reto span, .z-reto strong { display: block; }
+.z-reto strong { font-family: Georgia, serif; font-size: 1.4rem; line-height: 1.2; margin: 4px 0 6px; }
+.z-invita { margin: 44px -20px 0; padding: 28px 20px; background: #ffe9d6; }
+.z-invita p { margin: 0 0 14px; }
+.z-invita p:last-child { margin: 0; }
+.z-lista { display: grid; }
+.z-lista a { display: grid; padding: 13px 0; border-bottom: 1px solid #dcdcd8; text-decoration: none; }
+.z-lista a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.z-lista strong { font-weight: 600; }
+.z-lista span { font-size: .95rem; color: #565b62; }
+.z-caja { background: #fff; border: 1px solid #dcdcd8; border-radius: 10px; padding: 22px; margin: 24px 0 0; }
+.z-caja .formulario input[type=date], .z-caja .formulario input[type=time], .z-caja .formulario input[type=url] { width: 100%; padding: 12px 14px; border: 1px solid #8b9098; border-radius: 4px; background: #fbfbfa; font: inherit; font-size: 1rem; color: #17191c; }
+.z-caja .formulario input[type=text], .z-caja .formulario input[type=tel], .z-caja .formulario select { border-color: #8b9098; }
+.z-caja details { margin-top: 18px; }
+.z-caja summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.z-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.z-dos > * { min-width: 0; }
+@media (max-width: 520px) { .z-dos { grid-template-columns: 1fr; } }
+@media (min-width: 760px) { .z-invita { margin-left: 0; margin-right: 0; border-radius: 10px; padding: 28px; } }
+.z-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 26px; }
+.z-fotos button { display: block; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.z-fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #f1f1ef; }
+.z-fotos span { display: block; padding-top: 6px; font-size: .95rem; }
+.z-sala { position: fixed; inset: 0; z-index: 300; background: #111315; color: #fbfbfa; display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 420px); }
+.z-sala[hidden] { display: none; }
+.z-sala-foto { min-width: 0; min-height: 0; padding: 24px; display: flex; align-items: center; justify-content: center; }
+.z-sala-foto img { max-width: 100%; max-height: calc(100dvh - 48px); object-fit: contain; }
+.z-sala-lado { padding: 28px 28px 24px 4px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; overflow-y: auto; font-size: 1.1rem; }
+.z-sala h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.05; margin: 0; color: #fbfbfa; }
+.z-sala p { margin: 8px 0 0; color: #dcdcd8; }
+.z-sala p.md-mano { margin: 26px 0 14px; font-size: 2.1rem; color: #ff9a55; }
+#saComentario { white-space: pre-line; color: #fbfbfa; }
+#saTexto { font-style: italic; }
+.z-sala-lado > div:last-child button:not(.z-texto) { width: 100%; min-height: 54px; border: 0; border-radius: 6px; background: #2a2d31; color: #fbfbfa; font: inherit; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+.z-sala #saVer { border: 1px solid #8b9098 !important; background: transparent !important; }
+.z-sala #saSig { background: #ff9a55 !important; color: #17191c !important; }
+.z-sala-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.z-sala-lado > div:last-child p { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; }
+@media (max-width: 820px) {
+  .z-sala { grid-template-columns: 1fr; grid-template-rows: auto 1fr; overflow-y: auto; }
+  .z-sala-foto { padding: 12px 12px 0; }
+  .z-sala-foto img { max-height: 58dvh; }
+  .z-sala-lado { padding: 16px 20px 20px; overflow: visible; }
+  .z-sala p.md-mano { margin: 14px 0 6px; }
+}

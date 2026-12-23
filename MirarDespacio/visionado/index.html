@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El visionado · Vemos fotos juntos · Mirar Despacio</title>
+  <meta name="description" content="Una hora al mes por videollamada para ver y comentar juntos las fotos de las salidas de Mirar Despacio.">
+  <link rel="canonical" href="https://mirardespacio.es/visionado/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mirar Despacio">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://mirardespacio.es/visionado/">
+  <meta property="og:title" content="El visionado · Vemos fotos juntos · Mirar Despacio">
+  <meta property="og:description" content="Una hora al mes por videollamada para ver y comentar juntos las fotos de las salidas de Mirar Despacio.">
+  <meta property="og:image" content="https://res.cloudinary.com/dybxateci/image/upload/f_auto,q_auto,w_1100/v1781522503/calle1_rgx5tu.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fbfbfa">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/app-180.png">
+  <link rel="stylesheet" href="/assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="/assets/md.css?v=c44a3a99">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://mirardespacio.es/#org",
+   "name": "Mirar Despacio",
+   "url": "https://mirardespacio.es/",
+   "logo": "https://res.cloudinary.com/dybxateci/image/upload/v1785276700/logoMD_gizjap.png",
+   "email": "info@mirardespacio.es",
+   "founder": {
+    "@type": "Person",
+    "name": "Otto Kols",
+    "url": "https://ottokols.es/"
+   },
+   "sameAs": [
+    "https://instagram.com/ob.kc",
+    "https://open.spotify.com/show/6G7RStaXJqr4S39eUei6BB",
+    "https://ottokols.es/",
+    "https://maps.google.com/?cid=11229175125959661196"
+   ],
+   "areaServed": "Madrid"
+  }
+ ]
+}
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="8f2ba4b0-e3aa-4d28-b1ec-282e448736f8" data-domains="mirardespacio.es,ottokols.es,www.ottokols.es" data-exclude-hash="true"></script>
+  <link rel="stylesheet" href="/assets/visionado.css?v=f455c958">
+  <link rel="stylesheet" href="/assets/tema.css?v=1949d29d">
+</head>
+<body>
+  <a class="oculto-visual" href="#contenido">Saltar al contenido</a>
+  <header class="nav">
+    <div class="envoltura">
+      <a class="marca" href="/"><img class="marca-logo" src="/assets/logo-md-cabecera.webp" alt="" width="120" height="40"><span>Mirar Despacio</span></a>
+      <button class="nav-boton" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+      <ul>
+        <li><a href="/salidas/">Salidas</a></li>
+        <li><a href="/talleres/">Aprender</a></li>
+        <li><a href="/muro/">Muro</a></li>
+        <li><a href="/juegos/">Juegos</a></li>
+        <li><a href="/podcast/">Podcast</a></li>
+        <li><a href="/tienda/">Tienda</a></li>
+        <li><a href="/mirar-despacio-plus/" class="nav-plus">Mirar Despacio+</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="contenido">
+
+    <section class="portada">
+      <div class="envoltura estrecho">
+        <p class="md-mano rosa" id="visDe" hidden></p>
+        <h1>Vente a ver fotos <em>con nosotros.</em></h1>
+        <p class="entradilla" id="visCuando">Una vez al mes nos conectamos una hora y comentamos las fotos que hemos hecho por Madrid.</p>
+        <p>Es una videollamada. Opinas si te apetece, y si no, miras. No hace falta preparar nada ni saber mucho de fotografía.</p>
+        <form class="formulario md-form" id="visForm" hidden>
+          <div><label for="visNombre">Tu nombre</label><input type="text" id="visNombre" name="nombre" autocomplete="name" maxlength="60" required></div>
+          <div><label for="visEmail">Tu correo</label><input type="email" id="visEmail" name="email" autocomplete="email" maxlength="120" required><span class="nota-campo">Ahí te mando el enlace para entrar.</span></div>
+          <input class="oculto-visual" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check"><input type="checkbox" name="datos" required> <span>Guarda mi correo para mandarme el enlace. Se borra al mes (<a href="/privacidad/">privacidad</a>)</span></label>
+          <button class="md-boton" type="submit">Me apunto</button>
+          <p class="aviso" id="visMsg" role="status">Es gratis y no te apuntas a nada más.</p>
+        </form>
+        <div id="visHecho" hidden><p class="md-grande"><strong>Hecho, tienes sitio.</strong> Te he mandado un correo con los detalles. Si no lo ves, mira en la carpeta de spam.</p></div>
+        <div id="visCerrado" hidden>
+          <p id="visMotivo"></p>
+          <div class="botones"><a class="md-boton" href="/mirar-despacio-plus/">Qué es Mirar Despacio+</a><a class="boton claro" href="/salidas/">Ver las salidas</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div class="envoltura">
+      <div>
+        <p class="lema">Ver no es mirar.</p>
+        <p>Mirar Despacio es un proyecto de Otto Kols, <a href="https://ottokols.es/" style="text-decoration:underline">fotógrafo de retrato en Madrid</a>.</p>
+      </div>
+      <div>
+        <h4>El proyecto</h4>
+        <ul>
+          <li><a href="/salidas/">Salidas</a></li>
+          <li><a href="/fotografia-callejera-madrid/">Fotografía callejera en Madrid</a></li>
+          <li><a href="/talleres/">Talleres</a></li>
+          <li><a href="/muro/">Muro</a></li>
+          <li><a href="/juegos/">Juegos</a></li>
+          <li><a href="/podcast/">Podcast</a></li>
+          <li><a href="/tienda/">Tienda</a></li>
+          <li><a href="/mirar-despacio-plus/">Mirar Despacio+</a></li>
+          <li><a href="/sobre-mi/">Quién soy</a></li>
+          <li><a href="/tutorias/">Tutorías</a></li>
+          <li><a href="/agenda/">Agenda</a></li>
+          <li><a href="/regalo/">Regalos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a></li>
+          <li><a href="https://instagram.com/ob.kc" rel="me">Instagram · @ob.kc</a></li>
+          <li><a href="https://open.spotify.com/show/6G7RStaXJqr4S39eUei6BB">Spotify</a></li>
+          <li><a href="/acceso/">Acceso miembros</a></li>
+          <li><a href="/privacidad/">Privacidad</a></li>
+          <li><a href="/condiciones/">Condiciones de venta</a></li>
+          <li><a href="/aviso-legal/">Aviso legal</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Mirar Despacio · Otto Kols · Madrid</p>
+    </div>
+  </footer>
+  <script src="/assets/md.js?v=a15ad800"></script>
+  <script defer src="/js/guia.js"></script>
+  <script defer src="/assets/navidad.js?v=84fe567c"></script>
+  <script defer src="/assets/sello.js?v=9748e2d4"></script>
+  <script src="/js/visionado.js" defer></script>
+</body>
+</html>

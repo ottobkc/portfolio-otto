@@ -81,6 +81,7 @@ function correoRespuesta(f, texto) {
 
 function correoComentario(f) {
   const enMuro = f.enMuro && f.publicable;
+  const sinCuenta = f.origen === 'abierto'; // mandó la foto del reto sin cuenta: no tiene dónde entrar a contestar
   const html = tarjeta({
     titulo: 'Te he comentado una foto · Mirar Despacio',
     nombre: (f.nombreCuenta || f.nombreMuro || '').split(' ')[0],
@@ -89,8 +90,12 @@ function correoComentario(f) {
       : `He visto la foto que subiste${f.refNombre ? ` de <em>${esc(f.refNombre)}</em>` : ''} y te he dejado un comentario.`],
     filas: [['💬', esc(f.comentario).replace(/\n/g, '<br>')]],
     calendario: null,
-    boton: { url: enlaceFoto(f), texto: 'Ver y responder', antes: '' },
-    cuerpo: [
+    boton: sinCuenta ? { url: 'https://mirardespacio.es/visionado/', texto: 'Verlas todas juntos', antes: 'Una vez al mes nos conectamos y las comentamos entre todos.' }
+      : { url: enlaceFoto(f), texto: 'Ver y responder', antes: '' },
+    cuerpo: sinCuenta ? [
+      'Si quieres contestarme o preguntarme algo, responde a este correo.',
+      ...(enMuro ? [`Además la he colgado en el <a href="${MURO}" style="color:#e8347a;">muro de Mirar Despacio</a>. Si prefieres que no esté, dímelo y la quito.`] : []),
+    ] : [
       'Si quieres contestarme o preguntarme algo, pulsa el botón y escríbelo en el hilo de la foto: solo lo vemos tú y yo.',
       enMuro
         ? `Además la he colgado en el <a href="${MURO}" style="color:#e8347a;">muro de Mirar Despacio</a>${f.destacada ? ', como foto destacada' : ''}. Si prefieres que no esté, puedes quitarla desde ${f.tipo === 'taller' ? 'el manual del taller' : 'tu cuaderno'}.`
