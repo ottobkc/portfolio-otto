@@ -49,6 +49,18 @@
   </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="8f2ba4b0-e3aa-4d28-b1ec-282e448736f8" data-domains="mirardespacio.es,ottokols.es,www.ottokols.es" data-exclude-hash="true"></script>
   <link rel="stylesheet" href="/assets/tema.css?v=1949d29d">
+  <style>
+    /* Pantalla de teletexto de la página de error: 40 columnas, sin depender de JavaScript */
+    @font-face{font-family:VT;src:url(/assets/fuentes/vt323.woff2) format("woff2");font-display:block}
+    .tt{background:#000;padding:28px 0 36px}
+    .tt-caja{--k:1;width:min(100%,430px);margin:0 auto;container-type:inline-size;overflow:hidden}
+    .tt-p{font-family:VT,monospace;font-size:calc(100cqw / 16 / var(--k));line-height:1.05;width:16em;transform:scaleX(var(--k));transform-origin:0 0;white-space:pre;color:#fff;letter-spacing:0;-webkit-text-size-adjust:none;text-size-adjust:none}
+    .tt-p>*{display:block;margin:0;font:inherit;color:inherit;letter-spacing:0;height:1.05em;max-width:none}
+    .tt-p .doble{height:2.1em}.tt-p .doble>span{display:block;transform:scaleY(2);transform-origin:0 0}
+    .tt-p a{text-decoration:none;color:#0ff;height:1.5em;line-height:1.5}.tt-p a i{font-style:normal;color:#7a8cff}.tt-p a b{font-weight:400;color:#ff0}
+    .tt-p a:hover,.tt-p a:focus-visible,.tt-p a:hover *,.tt-p a:focus-visible *{background:#00f;color:#fff;outline:0}
+    @media(min-width:760px){.tt-caja{--k:1.6;width:min(100%,820px)}}
+  </style>
 </head>
 <body>
   <a class="oculto-visual" href="#contenido">Saltar al contenido</a>
@@ -68,17 +80,21 @@
     </div>
   </header>
   <main id="contenido">
-
-    <section class="portada">
-      <div class="envoltura estrecho">
-        <span class="nota">vaya</span>
-        <h1>Esta página <em>no existe.</em></h1>
-        <p class="entradilla">A veces lo interesante está fuera del encuadre. Prueba por aquí:</p>
-        <div class="botones"><a class="boton" href="/">Inicio</a><a class="boton claro" href="/salidas/">Salidas</a><a class="boton claro" href="/podcast/">Podcast</a></div>
-        <p style="margin-top:28px;"><span class="nota" style="font-size:1.35rem;">o, ya que estás,</span> <a href="/juego/">echa una partida al juego del fotógrafo</a>.</p>
-      </div>
+    <section class="tt" aria-label="Página no encontrada">
+      <div class="tt-caja"><div class="tt-p"><p id="tt-cab"><span style="color:#fff">P404</span> <span style="color:#ff0">Mirar Despacio</span></p><p class="doble" style="background:#c00" aria-hidden="true"><span> NO ENCONTRADA</span></p><p> </p><h1 class="doble" style="color:#ff0;height:4.2em"><span> Esta página ha salido
+ a hacer fotos.</span></h1><p> </p><p> No ha dicho a qué hora vuelve.</p><p style="color:#0f0"> Mientras tanto, prueba por aquí:</p><p> </p><a href="/"> Inicio <i aria-hidden="true">............................</i> <b>ir</b></a><a href="/salidas/"> La próxima salida <i aria-hidden="true">.................</i> <b>ir</b></a><a href="/talleres/"> Talleres <i aria-hidden="true">..........................</i> <b>ir</b></a><a href="/podcast/"> El podcast <i aria-hidden="true">........................</i> <b>ir</b></a><a href="/juego/"> El juego del fotógrafo <i aria-hidden="true">.........</i> <b>jugar</b></a><a href="/teletexto/"> El teletexto <i aria-hidden="true">.....................</i> <b>100</b></a></div></div>
     </section>
   </main>
+  <script>
+    (function () {
+      var c = document.getElementById('tt-cab'), base = c.innerHTML;
+      function hora() {
+        var a = new Date(), f = a.toLocaleDateString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', day: '2-digit', month: 'short' }).replace(/[.,]/g, '');
+        c.innerHTML = base + ' <span style="color:#0ff">' + f.slice(0, 10) + '</span> ' + a.toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour12: false });
+      }
+      hora(); setInterval(hora, 1000);
+    })();
+  </script>
   <footer class="pie">
     <div class="envoltura">
       <div>
