@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teletexto · Mirar Despacio</title>
-<meta name="description" content="Marca tres números y espera. La página ya llegará.">
+<meta name="description" content="Marca tres números y espera. La página ya cargará.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -117,7 +117,7 @@ function rotulo(k) {
 /* ================= PÁGINAS ================= */
 const futura = x => x.fechaISO && Date.parse(x.fechaISO) + 4 * 36e5 > Date.now();
 const PAG = {
-  100: () => [{ html: rotulo(escala) }, '', ' {w}No hay prisa. La página ya llegará.', '',
+  100: () => [{ html: rotulo(escala) }, '', ' {w}No hay prisa, la página ya cargará.', '',
     linea('La próxima salida', 200), linea('Talleres', 210), linea('El reto de hoy', 300), linea('La luz de hoy en Madrid', 400),
     linea('La foto que no hice', 500), linea('El podcast', 600), linea('Por qué un teletexto', 700), '',
     ' {g}Marca tres números y espera.', ' {m}Hay páginas que no salen en esta lista.'],
