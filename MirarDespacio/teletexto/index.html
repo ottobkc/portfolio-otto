@@ -189,7 +189,7 @@ let rueda = 100;
 function pedir(n) {   // La gracia: hay que esperar entre 2 y 4 segundos a que la página "pase"
   n = +n; tecleo = ''; clearInterval(reloj); buscando = n;
   const pasos = 22 + Math.random() * 22 | 0; let k = pasos;
-  const paso = () => { rueda = 100 + ((n - 100 - k * 7) % 800 + 800) % 800; cabecera(); if (k-- <= 0) { clearInterval(reloj); buscando = 0; if (location.hash !== '#' + n) history.replaceState(null, '', '#' + n); mostrar(n); try { window.umami && umami.track('teletexto', { pagina: n }); } catch (e) {} } };
+  const paso = () => { rueda = 100 + ((n - 100 - k * 7) % 800 + 800) % 800; cabecera(); if (k-- <= 0) { clearInterval(reloj); buscando = 0; try { if (location.hash !== '#' + n) history.replaceState(null, '', '#' + n); } catch (e) {} mostrar(n); try { window.umami && umami.track('teletexto', { pagina: n }); } catch (e) {} } };
   paso(); reloj = setInterval(paso, 90);
 }
 function tecla(d) {
