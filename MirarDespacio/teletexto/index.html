@@ -25,6 +25,7 @@ body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;jus
 .r{color:#ff3b3b}.g{color:#0f0}.y{color:#ff0}.b{color:#7a8cff}.m{color:#f5f}.c{color:#0ff}.w{color:#fff}
 .Fb{background:#00f}.Fr{background:#c00}.Fg{background:#0f0;color:#000}.Fy{background:#ff0;color:#000}.Fc{background:#0ff;color:#000}.Fm{background:#a0a}
 .oc{visibility:hidden}.rev .oc{visibility:visible}
+#foto{position:relative;width:11.2em;height:11.4em;margin-left:2.4em}#foto svg{width:11.2em;height:11.4em}#foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rev #m211{visibility:hidden}
 #mando{flex:none;width:100%;max-width:560px;display:grid;grid-template-columns:repeat(12,1fr);gap:5px;padding:7px 8px 8px}
 button{font:24px/1 VT,monospace;height:44px;padding:0;border:0;border-radius:3px;background:#2b2b2b;color:#fff;cursor:pointer;grid-column:span 2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:active{background:#fff;color:#000}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
@@ -138,6 +139,13 @@ const PAG = {
         : [' {w}Ahora mismo no hay fechas.']), '',
       ...parrafo('Grupos pequeños. Un poco de teoría y mucha calle.'), '', salir('Ver los talleres', '/talleres/')];
   },
+  211: () => {   // Escondida: una foto de Beatriz en bloques; REV. la «revela». Cada visita, un carrete distinto.
+    const e = datos.ediciones.find(x => x.taller === 'nocturna-analogica' && x.activa && futura(x)), i = foto211 ||= 1 + (Math.random() * 4 | 0);
+    return [titulo('NOCTURNA EN ANALÓGICO', 'Fm'), '',
+      { html: `<div id="foto"><svg id="m211" viewBox="0 0 56 36" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="Foto en bloques"></svg><img class="oc" id="f211" src="/assets/talleres/nocturna-analogica-bea-${i}.jpg" alt="Foto en carrete de Beatriz Tamarit"></div>` },
+      '', e ? ` {y}${esc(parte(e.fechaISO, { day: '2-digit', month: 'short' }))} {w}· ${esc(e.hora || new Date(e.fechaISO).toLocaleTimeString('es-ES', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }))} · ${esc(e.zona || 'Madrid')}` : ' {y}Taller de noche, en carrete',
+      ' {w}Con Beatriz Tamarit y Otto', '', ' {c}Pulsa REV. para revelar el carrete.', '', salir('Apuntarme al taller', '/talleres/nocturna-analogica/')];
+  },
   300: () => { const [a, b] = delDia(RETOS); return [titulo('EL RETO DE HOY', 'Fg'), '', ...parrafo(a, 'y'), '', '',
     ...parrafo('Cuando lo hayas hecho, pulsa la tecla REV.', 'c'), '', ...parrafo(b).map(x => x.replace('{w}', '{w}{oc}') + '{/oc}'), '', '', ...parrafo('Mañana habrá otro. No se acumulan.', 'g')]; },
   400: () => {
@@ -163,7 +171,7 @@ const PAG = {
 const noExiste = n => ['', '', { doble: true, t: ` {y}La ${n} no se emite.` }, '', ' {w}Tampoco pasa nada.', '', ' {c}Índice .................... {y}[100]'];
 
 /* ================= PANTALLA ================= */
-let escala = 1, actual = 100, tecleo = '', buscando = 0, reloj, tSub, filas = [];
+let foto211 = 0, escala = 1, actual = 100, tecleo = '', buscando = 0, reloj, tSub, filas = [];
 const FILAS = 21;
 const pinta = t => { let ab = 0, s = t.replace(/\{(\/?)(\w+)\}|\[(\d{3})\]/g, (_, c, k, n) => n ? `<a href="#${n}">${n}</a>` : c ? '</span>' : k === 'oc' ? '<span class="oc">' : (ab++ ? '</i>' : '') + `<i class="${k}" style="font-style:normal">`); return s.replace(/(<span class="oc">)(.*?)(<\/span>)/, '$1$2$3') + (ab ? '</i>' : ''); };
 function fila(f) {
@@ -183,11 +191,42 @@ function mostrar(n) {
   tele.innerHTML = '<div class="f" id="cab"></div>' + filas.map(fila).join('');
   cabecera();
   $('#voz').textContent = 'Página ' + n + '. ' + filas.map(f => f.html ? 'Mirar Despacio' : plano(typeof f === 'string' ? f.replace(/\{oc\}.*?\{\/oc\}/, '') : f.t).trim()).filter(Boolean).join('. ').replace(/\.{3,}/g, ':');
+  if (n === 211) mosaico();
   if (n === 888) { let i = Math.random() * CALLE.length | 0; const s = () => { const t = CALLE[i++ % CALLE.length]; $('#sub').innerHTML = `<span>${' '.repeat((40 - t.length) / 2)}${esc(t)}</span>`; }; s(); tSub = setInterval(s, 4200); }
+}
+// Convierte la foto en gráficos de teletexto: celdas de 2x3 bloques y un solo color por celda
+function mosaico() {
+  const img = $('#f211'), svg = $('#m211'); if (!img || !svg) return;
+  const hazlo = () => {
+    const W = 56, H = 36, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const cx = cv.getContext('2d'), m = img.naturalWidth * .04;   // sin el marco blanco del escaneo
+    cx.drawImage(img, m, m, img.naturalWidth - 2 * m, img.naturalHeight - 2 * m, 0, 0, W, H);
+    img.style.transform = `scaleX(${1 / escala})`;   // la foto revelada, sin estirar
+    let px; try { px = cx.getImageData(0, 0, W, H).data; } catch (e) { return; }
+    const L = new Float32Array(W * H), on = new Uint8Array(W * H);
+    for (let i = 0; i < W * H; i++) L[i] = (.299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]) / 255;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, o = L[i]; on[i] = o > .42; const e = o - (on[i] ? .85 : 0);
+      if (x + 1 < W) L[i + 1] += e * 7 / 16;
+      if (y + 1 < H) { if (x) L[i + W - 1] += e * 3 / 16; L[i + W] += e * 5 / 16; if (x + 1 < W) L[i + W + 1] += e / 16; }
+    }
+    const pal = [['#ff3b3b', 1, 0, 0], ['#0f0', 0, 1, 0], ['#ff0', 1, 1, 0], ['#55f', .33, .33, 1], ['#f5f', 1, .33, 1], ['#0ff', 0, 1, 1], ['#fff', 1, 1, 1]];
+    let s = '';
+    for (let cy = 0; cy < H; cy += 3) for (let cx2 = 0; cx2 < W; cx2 += 2) {
+      let r = 0, g = 0, b = 0, n = 0; const p = [];
+      for (let y = cy; y < cy + 3; y++) for (let x = cx2; x < cx2 + 2; x++) { const i = y * W + x; if (on[i]) { r += px[i * 4]; g += px[i * 4 + 1]; b += px[i * 4 + 2]; n++; p.push([x, y]); } }
+      if (!n) continue;
+      const m = Math.max(r, g, b, 1); r /= m; g /= m; b /= m;
+      let mejor = pal[6], d0 = 9; for (const c of pal) { const d = (c[1] - r) ** 2 + (c[2] - g) ** 2 + (c[3] - b) ** 2; if (d < d0) { d0 = d; mejor = c; } }
+      p.forEach(([x, y]) => s += `<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${mejor[0]}"/>`);
+    }
+    svg.innerHTML = s;
+  };
+  if (img.complete && img.naturalWidth) hazlo(); else img.addEventListener('load', hazlo, { once: true });
 }
 let rueda = 100;
 function pedir(n) {   // La gracia: hay que esperar unos 2 segundos a que la página "pase"
-  n = +n; tecleo = ''; clearInterval(reloj); buscando = n;
+  n = +n; tecleo = ''; clearInterval(reloj); buscando = n; foto211 = 0;
   const pasos = 19 + Math.random() * 4 | 0; let k = pasos;
   const paso = () => { rueda = 100 + ((n - 100 - k * 7) % 800 + 800) % 800; cabecera(); if (k-- <= 0) { clearInterval(reloj); buscando = 0; try { if (location.hash !== '#' + n) history.replaceState(null, '', '#' + n); } catch (e) {} mostrar(n); try { window.umami && umami.track('teletexto', { pagina: n }); } catch (e) {} } };
   paso(); reloj = setInterval(paso, 90);
@@ -226,7 +265,7 @@ document.fonts.load('20px VT').then(medir);
 // Fechas y precios, los mismos que lee el resto de la web
 Promise.all(['/salidas-data.json', '/talleres-data.json'].map(u => fetch(u).then(r => r.ok ? r.json() : Promise.reject()))).then(([s, t]) => {
   datos = { proximas: s.proximas || [], talleres: t.talleres || [], ediciones: t.ediciones || [] };
-  if (!buscando && (actual === 200 || actual === 210)) mostrar(actual);
+  if (!buscando && [200, 210, 211].includes(actual)) mostrar(actual);
 }).catch(() => {});
 }
 </script>
