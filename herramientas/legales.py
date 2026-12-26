@@ -159,7 +159,10 @@ def construir_legales(g, escribir, pagina):
         <ul>
           <li>Al pagar te llega una tarjeta regalo con un código. Vale un año desde la compra.</li>
           <li>Quien la recibe la canjea en <a href="/regalo/">mirardespacio.es/regalo</a> y elige fecha, según las plazas que haya.</li>
-          <li>El código no se puede cambiar por dinero.</li>
+          <li><strong>Si el código no se ha canjeado,</strong> devuelvo el importe a quien lo compró durante los 14 días siguientes a la compra.</li>
+          <li><strong>Una vez canjeado</strong> no hay devolución: si quien lo recibe no puede ir y avisa antes del taller, buscamos otra fecha o puede pasar la plaza a otra persona.</li>
+          <li><strong>Si el taller no sale por mi parte o no se llega al mínimo de personas,</strong> propongo otra fecha. Si no le encaja, devuelvo el importe a quien lo compró.</li>
+          <li>Fuera de estos casos, el código no se puede cambiar por dinero.</li>
         </ul>
 
         <h2>Zine y productos impresos</h2>
@@ -197,7 +200,7 @@ def construir_legales(g, escribir, pagina):
         <h2 id="quien-vende">Quién vende</h2>
         {ficha}
 
-        <p class="aviso">Última actualización: {ACT}.</p>
+        <p class="aviso">Última actualización: diciembre de 2026.</p>
         <p class="aviso">Ver también: <a href="/privacidad/">privacidad</a> y <a href="/aviso-legal/">aviso legal</a>.</p>
       </div>
     </section>'''

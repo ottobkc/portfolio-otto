@@ -200,6 +200,10 @@ async function correoPlazaTaller({ d, ed, nombre, email, regalo, invitado, ficha
       'Incluye: ' + esc((t.incluye || []).join(', ').toLowerCase()) + '.',
       ...(invitado ? [
         'Si por lo que sea ese día no puedes, avísame cuanto antes para dejarle el sitio a otra persona.',
+      ] : regalo ? [
+        // Quien viene con un regalo no ha pagado: las devoluciones se tratan con quien lo compró (ver /condiciones/)
+        'Si por lo que sea ese día no puedes, avísame cuanto antes y buscamos otra fecha. También puedes pasarle la plaza a otra persona.',
+        'El taller necesita un mínimo de ' + (Number(t.minimo) || 4) + ' personas. Si 72 horas antes no se llega, te escribo para buscar otra fecha.',
       ] : [
         'Si por lo que sea ese día no puedes, avísame cuanto antes: con 7 días o más de antelación te devuelvo el importe o te cambio la fecha; con menos, puedes pasar la plaza a otra fecha o a otra persona.',
         'El taller necesita un mínimo de ' + (Number(t.minimo) || 4) + ' personas. Si 72 horas antes no se llega, te escribo para que elijas entre otra fecha o la devolución íntegra.',
