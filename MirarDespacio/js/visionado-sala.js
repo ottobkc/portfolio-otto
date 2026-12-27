@@ -87,11 +87,11 @@
       if (v) { var l = new Date(v.inicio).toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }); $('ajDia').value = l.slice(0, 10); $('ajHora').value = l.slice(11, 16); }
       $('ajEnlace').value = v ? v.enlace : '';
       opciones($('ajSalida'), d.salidas, v && v.salidaId, 'Elegir más tarde'); opciones($('ajReto'), d.retos, v && v.retoId, 'Sin reto');
-      $('ajAbierto').checked = !!(v && v.abierto); $('ajAnular').hidden = !v;
+      $('ajConSalida').checked = !!(v && v.conSalida); $('ajAnular').hidden = !v;
       $('ajGente').hidden = !d.apuntados.length;
       $('ajGente').querySelector('summary').textContent = d.apuntados.length === 1 ? 'Una persona apuntada' : d.apuntados.length + ' personas apuntadas';
       $('ajGente').querySelector('ul').replaceChildren.apply($('ajGente').querySelector('ul'), d.apuntados.map(function (a) {
-        return el('li', (a.nombre || a.email) + (a.nombre ? ' · ' + a.email : '') + (a.invitadoPor ? ' · viene con ' + a.invitadoPor : a.socio ? '' : ' · no es socio'));
+        return el('li', (a.nombre || a.email) + (a.nombre ? ' · ' + a.email : '') + (a.socio ? '' : ' · vino a la salida'));
       }));
     });
   }
@@ -102,9 +102,9 @@
     var avisa = actual && gente && (actual.inicio !== inicio || ($('ajEnlace').value.trim() && actual.enlace !== $('ajEnlace').value.trim()));
     if (avisa && !confirm('Se avisará por correo a ' + (gente === 1 ? 'la persona apuntada' : 'las ' + gente + ' personas apuntadas') + '. ¿Guardar?')) return;
     b.disabled = true; m.textContent = 'Guardando…';
-    pedir('', { accion: 'guardar', inicio: inicio, enlace: $('ajEnlace').value, salidaId: $('ajSalida').value, retoId: $('ajReto').value, abierto: $('ajAbierto').checked })
+    pedir('', { accion: 'guardar', inicio: inicio, enlace: $('ajEnlace').value, salidaId: $('ajSalida').value, retoId: $('ajReto').value, conSalida: $('ajConSalida').checked })
       .then(function (j) { m.textContent = 'Guardado.' + (j.avisados ? ' Correos enviados: ' + j.avisados + '.' : ''); return ajustes().then(cargar); })
-      .catch(function (e) { m.textContent = { fecha: 'Esa fecha ya ha pasado.', enlace: 'El enlace tiene que empezar por https://' }[e.message] || 'No se ha podido guardar.'; })
+      .catch(function (e) { m.textContent = { fecha: 'Esa fecha ya ha pasado.', salida: 'Esa salida ya no existe.', enlace: 'El enlace tiene que empezar por https://' }[e.message] || 'No se ha podido guardar.'; })
       .then(function () { b.disabled = false; });
   });
   $('ajAnular').addEventListener('click', function () {

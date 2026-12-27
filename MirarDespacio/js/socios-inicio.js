@@ -1,4 +1,4 @@
-/* Portada de la zona de socios (/socios/): próximo visionado, último comentario, reto e invitación. */
+/* Portada de la zona de socios (/socios/): próximo visionado, último comentario, reto y próxima salida. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var pruebas = !/mirar/.test(location.hostname);
@@ -26,11 +26,6 @@
     $('visNoVoy').hidden = !vis.voy || enMarcha;
     $('visNota').textContent = !vis.voy ? 'Si no puedes venir, hablamos de tu foto igual y luego te cuento.' :
       vis.enlace ? 'Tienes sitio. El enlace está en tu correo y ese día lo verás también aquí.' : 'Tienes sitio. Te mando el enlace por correo unos días antes.';
-    $('invita').hidden = enMarcha;
-    if (vis.mia && vis.mia.usadaPor) {
-      $('invTxt').textContent = vis.mia.usadaPor + ' ya tiene sitio, viene de tu parte.';
-      $('invBoton').hidden = true;
-    }
   }
 
   function voy(valor) {
@@ -42,28 +37,16 @@
   $('visVoy').addEventListener('click', function () { voy(true); });
   $('visNoVoy').querySelector('button').addEventListener('click', function () { voy(false); });
 
-  // Invitación: se crea antes de que haga falta, porque el móvil solo deja compartir justo al pulsar
-  var enlaceInv = '';
-  function prepararInvitacion() {
-    if (!vis.visionado || (vis.mia && vis.mia.usadaPor)) return;
-    if (vis.mia) enlaceInv = location.origin + '/visionado/?i=' + vis.mia.clave;
-  }
-  function compartir() {
-    var t = 'El ' + dia(new Date(vis.visionado.inicio)) + ' a las ' + hora(new Date(vis.visionado.inicio)) +
-      ' nos juntamos por videollamada a ver y comentar las fotos que hemos hecho por Madrid. Puedo llevar a una persona y he pensado en ti:';
-    if (navigator.share) return navigator.share({ text: t, url: enlaceInv }).catch(function (e) { if (e.name !== 'AbortError') copiar(t); });
-    copiar(t);
-  }
-  function copiar(t) {
-    var todo = t + ' ' + enlaceInv;
-    (navigator.clipboard ? navigator.clipboard.writeText(todo) : Promise.reject()).then(function () { $('invNota').textContent = 'Copiado. Pégalo donde quieras mandarlo. Vale para una persona.'; })
-      .catch(function () { $('invNota').textContent = enlaceInv; });
-  }
+  // Traerse a alguien: a la salida, que es donde nos conocemos, no al visionado
   $('invBoton').addEventListener('click', function () {
-    if (enlaceInv) return compartir();
-    var b = this; b.disabled = true;
-    pedir('visionado', { accion: 'invitar' }).then(function (j) { vis.mia = j; prepararInvitacion(); b.textContent = 'Mandar la invitación'; b.disabled = false; compartir(); })
-      .catch(function () { b.disabled = false; $('invNota').textContent = 'No se ha podido crear. Prueba otra vez.'; });
+    var t = 'Un domingo al mes salimos en grupo a hacer fotos por un barrio de Madrid, sin prisa. ¿Te vienes conmigo a la próxima?', u = location.origin + '/salidas/';
+    var copiar = function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(t + ' ' + u) : Promise.reject()).then(function () { $('invNota').textContent = 'Copiado. Pégalo donde quieras mandarlo.'; })
+        .catch(function () { $('invNota').textContent = u; });
+    };
+    if (window.umami) umami.track('salida-traer');
+    if (navigator.share) navigator.share({ text: t, url: u }).catch(function (e) { if (e.name !== 'AbortError') copiar(); });
+    else copiar();
   });
 
   function pintarFotos(d) {
@@ -125,7 +108,7 @@
     if (arrancado) return; arrancado = true;
     var n = ((u.user_metadata && u.user_metadata.full_name) || '').trim().split(' ')[0];
     $('hola').textContent = n ? 'Hola, ' + n + '.' : 'Hola.';
-    pedir('visionado').then(function (d) { vis = d; pintarVisionado(); prepararInvitacion(); }).catch(function () {});
+    pedir('visionado').then(function (d) { vis = d; pintarVisionado(); }).catch(function () {});
     // La foto de la tarjeta: una de las que se van a ver
     pedir('visionado?fotos=1').then(function (d) {
       var f = d.fotos[0];

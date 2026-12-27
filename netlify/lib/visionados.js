@@ -1,11 +1,11 @@
 // Visionados: una hora al mes por videollamada para ver juntos las fotos de la última salida
 // (y las del reto). Los programa Otto en mirardespacio.es/socios/visionado/.
 //
-// Firestore visionados/{id} = { inicio (ISO), enlace, salidaId, retoId, abierto, creado }
-//   abierto: true -> se puede apuntar cualquiera (el primero); false -> MD+ y sus invitados
-//   apuntados/{huella del email} = { email, nombre, invitadoPor, creado, enlaceEn, recordadoEn }
-//   invitaciones/{clave}         = { email, nombre (de quien invita), usadaPor, creada }  (una por socio y visionado)
-// Quien se apunta como invitado se borra 30 días después (limpiar).
+// Firestore visionados/{id} = { inicio (ISO), enlace, salidaId, salidaNombre, retoId, conSalida, creado }
+//   conSalida: true -> además de MD+, puede apuntarse quien vino a esa salida; false -> solo MD+.
+//   A propósito, nunca entra nadie de fuera: se habla de fotos de gente que no le conoce.
+//   apuntados/{huella del email} = { email, nombre, socio, creado, enlaceEn, recordadoEn }
+// La lista de apuntados se borra 30 días después (cadaDia).
 const crypto = require('crypto');
 const { enviar, esc } = require('./correo');
 const { tarjeta, aTexto, enlacesCalendario } = require('./plantillas-salida');
@@ -67,7 +67,7 @@ async function mandarATodos(tipo, v, FieldValue) {
   return ok;
 }
 
-// Tarea de cada mañana: recordatorio del mismo día y borrado de invitados antiguos
+// Tarea de cada mañana: recordatorio del mismo día y borrado de listas antiguas
 async function cadaDia(fs, FieldValue) {
   const partes = [];
   const v = await proximo(fs);
@@ -80,10 +80,8 @@ async function cadaDia(fs, FieldValue) {
   }
   const viejos = await fs.collection('visionados').where('inicio', '<', new Date(Date.now() - 30 * 864e5).toISOString()).get();
   for (const d of viejos.docs.filter((x) => !x.data().limpio)) {
-    for (const sub of ['apuntados', 'invitaciones']) {
-      const s = await d.ref.collection(sub).get();
-      await Promise.all(s.docs.map((x) => x.ref.delete()));
-    }
+    const s = await d.ref.collection('apuntados').get();
+    await Promise.all(s.docs.map((x) => x.ref.delete()));
     await d.ref.update({ limpio: true });
   }
   return partes;

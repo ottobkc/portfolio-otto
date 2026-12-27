@@ -1,16 +1,13 @@
 // Visionado mensual (mirardespacio.es/visionado/ y /socios/visionado/). Los datos, en lib/visionados.js.
 //
-//  GET  (sin sesión)          -> {visionado:{id,inicio,abierto}} el próximo, sin el enlace
-//  GET  ?i=<clave>            -> además {invitacion:{de,usada}}
-//  GET  (con sesión MD+)      -> además {voy, enlace (si va), invitacion:{clave,usadaPor}}
+//  GET  (sin sesión)          -> {visionado:{id,inicio,conSalida,salida}} el próximo, sin el enlace
+//  GET  (con sesión MD+)      -> además {voy, enlace (si va)}
 //  GET  ?fotos=1 (MD+)        -> fotos del visionado. Socios: solo las que su autor deja publicar. Otto: todas.
 //  GET  ?ajustes=1 (Otto)     -> {visionado, apuntados, salidas, retos}
 //  POST {accion:'voy', valor}      (MD+)
-//  POST {accion:'invitar'}         (MD+) -> {clave} una por socio y visionado
-//  POST {accion:'apuntarme', nombre, email, i, web}   sin cuenta: con invitación, o sin ella si está abierto
-//  POST {accion:'guardar', inicio, enlace, salidaId, retoId, abierto}   (Otto) crea o cambia el próximo
+//  POST {accion:'apuntarme', nombre, email, web}   sin cuenta: solo quien vino a esa salida, y si conSalida está activado
+//  POST {accion:'guardar', inicio, enlace, salidaId, retoId, conSalida}   (Otto) crea o cambia el próximo
 //  POST {accion:'anular'}          (Otto)
-const crypto = require('crypto');
 const { db, FieldValue, conLimite } = require('../lib/firestore');
 const { usuarioDe } = require('../lib/cuentas');
 const { permitir } = require('../lib/limite');
@@ -19,10 +16,8 @@ const V = require('../lib/visionados');
 const res = (code, obj) => ({ statusCode: code, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify(obj) });
 const limpio = (s, n) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n);
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
-const CLAVE = /^[a-f0-9]{16}$/;
 const ms = (t) => (t && t.toMillis ? t.toMillis() : t ? new Date(t).getTime() : 0);
 const mini = (url, ancho) => String(url || '').replace('/image/upload/', `/image/upload/c_limit,w_${ancho},q_auto,f_auto/`);
-const corto = (n) => limpio(n, 60).split(' ')[0];
 
 async function apuntar(v, datos) {
   const ref = v.ref.collection('apuntados').doc(V.huella(datos.email));
@@ -31,6 +26,16 @@ async function apuntar(v, datos) {
   const salio = await conLimite(V.mandar('apuntado', v, datos), 6000);
   if (salio && v.enlace) await ref.update({ enlaceEn: FieldValue.serverTimestamp() });
   return { yaEstaba: false };
+}
+
+// ¿Vino a esa salida? Si en la lista ya hay gente marcada como «asistió», solo cuentan ellos.
+async function vino(fs, salidaId, emails) {
+  const [p, su] = await Promise.all([
+    fs.collection('people').where('email', 'in', emails).get(), fs.collection('signups').where('eventId', '==', salidaId).get(),
+  ]);
+  const ids = p.docs.map((d) => d.id), lista = su.docs.map((d) => d.data());
+  const pasada = lista.some((s) => s.attended);
+  return lista.some((s) => ids.includes(s.personId) && (pasada ? s.attended : s.status !== 'espera' && s.status !== 'baja'));
 }
 
 async function fotosDe(fs, v, todas) {
@@ -62,8 +67,8 @@ exports.handler = async (event, context) => {
           v ? v.ref.collection('apuntados').get() : { docs: [] },
         ]);
         return res(200, {
-          visionado: v && { id: v.id, inicio: v.inicio, enlace: v.enlace || '', salidaId: v.salidaId || '', retoId: v.retoId || '', abierto: !!v.abierto },
-          apuntados: ap.docs.map((d) => d.data()).sort((a, b) => ms(a.creado) - ms(b.creado)).map((a) => ({ nombre: a.nombre, email: a.email, invitadoPor: a.invitadoPor || '', socio: !!a.socio })),
+          visionado: v && { id: v.id, inicio: v.inicio, enlace: v.enlace || '', salidaId: v.salidaId || '', retoId: v.retoId || '', conSalida: !!v.conSalida },
+          apuntados: ap.docs.map((d) => d.data()).sort((a, b) => ms(a.creado) - ms(b.creado)).map((a) => ({ nombre: a.nombre, email: a.email, socio: !!a.socio })),
           salidas: ev.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.date).localeCompare(a.date)).map((e) => ({ id: e.id, nombre: [e.date, e.location || e.name].filter(Boolean).join(' · ') })),
           retos: re.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.inicio || '').localeCompare(String(a.inicio || ''))).slice(0, 6).map((r) => ({ id: r.id, nombre: r.titulo })),
         });
@@ -72,20 +77,12 @@ exports.handler = async (event, context) => {
         if (!yo || !yo.plus) return res(403, { error: 'solo-plus' });
         return res(200, { inicio: v ? v.inicio : null, fotos: v ? await fotosDe(fs, v, yo.admin && qs.fotos === 'todas') : [] });
       }
-      const r = { visionado: v && { id: v.id, inicio: v.inicio, abierto: !!v.abierto } };
+      const r = { visionado: v && { id: v.id, inicio: v.inicio, conSalida: !!(v.conSalida && v.salidaId), salida: v.salidaNombre || '' } };
       if (!v) return res(200, r);
-      if (qs.i && CLAVE.test(qs.i)) {
-        const s = await v.ref.collection('invitaciones').doc(qs.i).get();
-        if (s.exists) r.invitacion = { de: corto(s.data().nombre), usada: !!s.data().usadaPor };
-      }
       if (yo && yo.plus) {
-        const [a, i] = await Promise.all([
-          v.ref.collection('apuntados').doc(V.huella(yo.email)).get(),
-          v.ref.collection('invitaciones').where('email', '==', yo.email).limit(1).get(),
-        ]);
+        const a = await v.ref.collection('apuntados').doc(V.huella(yo.email)).get();
         r.voy = a.exists;
         if (a.exists) r.enlace = v.enlace || '';
-        r.mia = i.empty ? null : { clave: i.docs[0].id, usadaPor: corto(i.docs[0].data().usadaPor) };
       }
       return res(200, r);
     }
@@ -103,7 +100,12 @@ exports.handler = async (event, context) => {
       if (isNaN(inicio) || inicio < Date.now()) return res(400, { error: 'fecha' });
       const enlace = limpio(b.enlace, 300);
       if (enlace && !/^https:\/\/\S+$/.test(enlace)) return res(400, { error: 'enlace' });
-      const datos = { inicio: inicio.toISOString(), enlace, salidaId: limpio(b.salidaId, 80), retoId: limpio(b.retoId, 80), abierto: !!b.abierto };
+      const datos = { inicio: inicio.toISOString(), enlace, salidaId: limpio(b.salidaId, 80), retoId: limpio(b.retoId, 80), conSalida: !!b.conSalida, salidaNombre: '' };
+      if (datos.salidaId) {
+        const e = await fs.collection('events').doc(datos.salidaId).get();
+        if (!e.exists) return res(400, { error: 'salida' });
+        datos.salidaNombre = e.data().location || e.data().name || '';
+      }
       let avisados = 0;
       if (v) {
         await v.ref.update(datos);
@@ -123,36 +125,15 @@ exports.handler = async (event, context) => {
       return res(200, { voy: true, enlace: v.enlace || '' });
     }
 
-    if (b.accion === 'invitar') {
-      if (!yo || !yo.plus) return res(403, { error: 'solo-plus' });
-      const q = await v.ref.collection('invitaciones').where('email', '==', yo.email).limit(1).get();
-      if (!q.empty) return res(200, { clave: q.docs[0].id, usadaPor: corto(q.docs[0].data().usadaPor) });
-      const clave = crypto.randomBytes(8).toString('hex');
-      await v.ref.collection('invitaciones').doc(clave).set({ email: yo.email, nombre: yo.nombre || '', creada: FieldValue.serverTimestamp() });
-      return res(200, { clave });
-    }
-
     if (b.accion === 'apuntarme') {
       if (b.web) return res(200, { ok: true }); // casilla trampa para robots
       if (!(await permitir(fs, event, 'visionado', 6))) return res(429, { error: 'demasiadas' });
       const nombre = limpio(b.nombre, 60), email = limpio(b.email, 120).toLowerCase();
       if (!nombre || !EMAIL.test(email)) return res(400, { error: 'datos' });
-      let inv = null;
-      if (b.i && CLAVE.test(b.i)) {
-        const ref = v.ref.collection('invitaciones').doc(b.i);
-        // Una persona por invitación: se marca antes de apuntar para que dos a la vez no entren con la misma
-        inv = await fs.runTransaction(async (t) => {
-          const s = await t.get(ref);
-          if (!s.exists) return null;
-          const d = s.data();
-          if (d.usadaPor && d.usadaEmail !== email) return { usada: true };
-          t.update(ref, { usadaPor: nombre, usadaEmail: email });
-          return { de: d.nombre || '' };
-        });
-      }
-      if ((!inv || inv.usada) && !v.abierto) return res(403, { error: inv ? 'invitacion-usada' : 'solo-invitados' });
-      const r = await apuntar(v, { email, nombre, ...(inv && inv.de ? { invitadoPor: inv.de } : {}) });
-      return res(200, { ok: true, ...r });
+      if (!v.conSalida || !v.salidaId) return res(403, { error: 'solo-plus' });
+      // Se contesta lo mismo vengan o no: así nadie puede usar esto para saber quién viene a las salidas
+      if (await vino(fs, v.salidaId, Array.from(new Set([email, limpio(b.email, 120)])))) await apuntar(v, { email, nombre });
+      return res(200, { ok: true });
     }
     return res(400, { error: 'accion' });
   } catch (e) {

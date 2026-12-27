@@ -24,10 +24,7 @@
     if (!d.visionado) return;
     var i = new Date(d.visionado.inicio), z = { timeZone: 'Europe/Madrid' };
     $('retoVisionado').textContent = 'El ' + i.toLocaleDateString('es-ES', Object.assign({ weekday: 'long', day: 'numeric', month: 'long' }, z)).replace(',', '') + ' a las ' +
-      i.toLocaleTimeString('es-ES', Object.assign({ hour: '2-digit', minute: '2-digit' }, z)) + ' nos conectamos una hora y hablamos entre todos de las fotos de la última salida y de las del reto.' +
-      (d.visionado.abierto ? ' Esta vez puede venir quien quiera.' : ' Es para la gente de Mirar Despacio+ y sus invitados.');
-    if (d.visionado.abierto) $('retoIr').textContent = 'Apuntarme';
-    else { $('retoIr').textContent = 'Qué es Mirar Despacio+'; $('retoIr').href = '/mirar-despacio-plus/'; }
+      i.toLocaleTimeString('es-ES', Object.assign({ hour: '2-digit', minute: '2-digit' }, z)) + ' nos conectamos una hora y hablamos entre todos de las fotos de la última salida y de las del reto. Es para la gente de Mirar Despacio+.';
   }).catch(function () {});
 
   function reducir(file) {

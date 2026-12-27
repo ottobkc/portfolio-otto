@@ -960,7 +960,7 @@ def construir(g):
           <h2>El visionado</h2>
           <p>Nos conectamos y ponemos en pantalla las fotos de la última salida. Yo ya las he comentado, así que ese día hablan los demás: qué han visto, qué habrían hecho, por qué una se queda y otra no.</p>
           <p>Estabais en la misma calle, a la misma hora, y nadie hizo la misma foto. De eso se aprende un montón.</p>
-          <p>Si no pudiste venir a la salida, entras igual.</p>
+          <p>Estamos solo los del grupo, sin público. Si ese mes no pudiste salir con nosotros, entras igual.</p>
           <p id="mdProximo" class="md-proximo" hidden></p>
         </div>
       </div>
@@ -1016,7 +1016,7 @@ def construir(g):
     <section class="seccion papel">
       <div class="envoltura estrecho">
         <h2>¿No lo ves claro?</h2>
-        <p>Si conoces a alguien de dentro, pídele que te invite: cada mes puede traer a una persona al visionado.</p>
+        <p>Vente primero a una <a href="/salidas/">salida</a> y nos conocemos. No hace falta ser de Mirar Despacio+.</p>
         <p>Y si has hecho un <a href="/talleres/">taller</a>, tienes un mes incluido. El visionado también es tuyo.</p>
       </div>
     </section>'''
@@ -1056,30 +1056,29 @@ def construir(g):
       <div class="envoltura estrecho">
         <h2>Y luego las vemos juntos</h2>
         <p id="retoVisionado">Una vez al mes nos conectamos una hora y hablamos entre todos de las fotos de la última salida y de las del reto.</p>
-        <p style="margin-top:20px;"><a class="md-boton" href="/visionado/" id="retoIr">Ver cuándo es</a></p>
+        <p style="margin-top:20px;"><a class="md-boton" href="/mirar-despacio-plus/">Qué es Mirar Despacio+</a></p>
       </div>
     </section>'''
     escribir('/reto/', pagina('/reto/', 'El reto del mes · Fotografía callejera · Mirar Despacio',
         'Un reto de fotografía de calle para hacer donde vivas, con la cámara o con el móvil. Mandas una foto, sin crear cuenta, y te digo lo que veo en ella.',
         cuerpo, extra_head=VIS_CSS, extra_pie='\n  <script src="/js/reto-abierto.js" defer></script>'))
 
-    # ------------------------------------------------------------ VISIONADO (invitados)
+    # ------------------------------------------------------------ VISIONADO (se apunta quien vino a la salida)
     cuerpo = '''
     <section class="portada">
       <div class="envoltura estrecho">
-        <p class="md-mano rosa" id="visDe" hidden></p>
-        <h1>Vente a ver fotos <em>con nosotros.</em></h1>
+        <h1>¿Viniste a la salida? <em>Ven a ver las fotos.</em></h1>
         <p class="entradilla" id="visCuando">Una vez al mes nos conectamos una hora y comentamos las fotos que hemos hecho por Madrid.</p>
-        <p>Es una videollamada. Opinas si te apetece, y si no, miras. No hace falta preparar nada ni saber mucho de fotografía.</p>
+        <p>Es una videollamada. Opinas si te apetece, y si no, miras. Estaremos los que fuimos ese día y la gente de Mirar Despacio+, nadie más.</p>
         <form class="formulario md-form" id="visForm" hidden>
           <div><label for="visNombre">Tu nombre</label><input type="text" id="visNombre" name="nombre" autocomplete="name" maxlength="60" required></div>
-          <div><label for="visEmail">Tu correo</label><input type="email" id="visEmail" name="email" autocomplete="email" maxlength="120" required><span class="nota-campo">Ahí te mando el enlace para entrar.</span></div>
+          <div><label for="visEmail">Tu correo</label><input type="email" id="visEmail" name="email" autocomplete="email" maxlength="120" required><span class="nota-campo">El mismo con el que te apuntaste a la salida.</span></div>
           <input class="oculto-visual" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="check"><input type="checkbox" name="datos" required> <span>Guarda mi correo para mandarme el enlace. Se borra al mes (<a href="/privacidad/">privacidad</a>)</span></label>
           <button class="md-boton" type="submit">Me apunto</button>
           <p class="aviso" id="visMsg" role="status">Es gratis y no te apuntas a nada más.</p>
         </form>
-        <div id="visHecho" hidden><p class="md-grande"><strong>Hecho, tienes sitio.</strong> Te he mandado un correo con los detalles. Si no lo ves, mira en la carpeta de spam.</p></div>
+        <div id="visHecho" hidden><p class="md-grande"><strong>Hecho.</strong> Si viniste a la salida con ese correo, te acaba de llegar uno mío con los detalles. Si no lo ves, mira en el spam o escríbeme a info@mirardespacio.es.</p></div>
         <div id="visCerrado" hidden>
           <p id="visMotivo"></p>
           <div class="botones"><a class="md-boton" href="/mirar-despacio-plus/">Qué es Mirar Despacio+</a><a class="boton claro" href="/salidas/">Ver las salidas</a></div>

@@ -90,7 +90,7 @@ function correoComentario(f) {
       : `He visto la foto que subiste${f.refNombre ? ` de <em>${esc(f.refNombre)}</em>` : ''} y te he dejado un comentario.`],
     filas: [['💬', esc(f.comentario).replace(/\n/g, '<br>')]],
     calendario: null,
-    boton: sinCuenta ? { url: 'https://mirardespacio.es/visionado/', texto: 'Verlas todas juntos', antes: 'Una vez al mes nos conectamos y las comentamos entre todos.' }
+    boton: sinCuenta ? { url: 'https://mirardespacio.es/salidas/', texto: 'Ver las próximas salidas', antes: 'Si te pilla cerca Madrid, vente un día con nosotros.' }
       : { url: enlaceFoto(f), texto: 'Ver y responder', antes: '' },
     cuerpo: sinCuenta ? [
       'Si quieres contestarme o preguntarme algo, responde a este correo.',

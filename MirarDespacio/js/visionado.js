@@ -1,4 +1,4 @@
-/* Visionado del mes: la página de invitados (/visionado/) y lo que sale de él en /mirar-despacio-plus/. */
+/* Visionado del mes: la página para apuntarse quien vino a la salida (/visionado/) y lo que sale de él en /mirar-despacio-plus/. */
 (function () {
   var API = '/api/f/visionado';
   var $ = function (id) { return document.getElementById(id); };
@@ -8,8 +8,7 @@
     return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: ZONA }).replace(',', '') + ' a las ' +
       d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: ZONA });
   }
-  var clave = (location.search.match(/[?&]i=([a-f0-9]{16})/) || [])[1] || '';
-  var datos = fetch(API + (clave ? '?i=' + clave : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+  var datos = fetch(API).then(function (r) { if (!r.ok) throw 0; return r.json(); });
 
   // --- /mirar-despacio-plus/ ---
   if ($('mdProximo')) {
@@ -43,12 +42,9 @@
   function cerrar(motivo) { $('visMotivo').textContent = motivo; $('visCerrado').hidden = false; }
   datos.then(function (d) {
     if (!d.visionado) return cerrar('Todavía no hay fecha para el próximo. En cuanto la tenga, la pongo aquí.');
-    var inv = d.invitacion;
-    $('visCuando').textContent = 'El ' + cuando(d.visionado.inicio) + '. Una hora comentando las fotos que hemos hecho por Madrid.';
-    if (inv && !inv.usada) { $('visDe').textContent = (inv.de || 'Alguien de dentro') + ' te guarda un sitio'; $('visDe').hidden = false; }
-    if ((inv && !inv.usada) || d.visionado.abierto) { $('visForm').hidden = false; return; }
-    cerrar(inv ? 'Esta invitación ya la ha usado otra persona. Pídele a quien te la mandó que me escriba y lo arreglamos.'
-      : 'Es para la gente de Mirar Despacio+ y sus invitados. Si conoces a alguien de dentro, pídele que te invite.');
+    $('visCuando').textContent = 'El ' + cuando(d.visionado.inicio) + ' vemos las fotos' + (d.visionado.salida ? ' de la salida por ' + d.visionado.salida : ' de la última salida') + '.';
+    if (d.visionado.conSalida) { $('visForm').hidden = false; return; }
+    cerrar('El visionado es para la gente de Mirar Despacio+. Así todos nos conocemos y se habla de las fotos con confianza.');
   }).catch(function () { cerrar('Ahora mismo no puedo cargar la fecha. Prueba otra vez en un rato.'); });
 
   $('visForm').addEventListener('submit', function (ev) {
@@ -56,12 +52,12 @@
     var f = this, b = f.querySelector('button'), m = $('visMsg');
     b.disabled = true; m.className = 'aviso'; m.textContent = 'Un segundo…';
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ accion: 'apuntarme', nombre: f.nombre.value, email: f.email.value, web: f.web.value, i: clave }) })
+      body: JSON.stringify({ accion: 'apuntarme', nombre: f.nombre.value, email: f.email.value, web: f.web.value }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); }); })
-      .then(function () { f.hidden = true; $('visHecho').hidden = false; if (window.umami) umami.track('visionado-apuntado', { invitado: !!clave }); })
+      .then(function () { f.hidden = true; $('visHecho').hidden = false; if (window.umami) umami.track('visionado-apuntado'); })
       .catch(function (e) {
         b.disabled = false; m.className = 'aviso md-mal';
-        m.textContent = { 'invitacion-usada': 'Esta invitación ya la ha usado otra persona.', datos: 'Revisa el nombre y el correo.', demasiadas: 'Demasiados intentos seguidos. Prueba en un rato.' }[e.message] ||
+        m.textContent = { datos: 'Revisa el nombre y el correo.', demasiadas: 'Demasiados intentos seguidos. Prueba en un rato.' }[e.message] ||
           'No he podido apuntarte. Prueba otra vez o escríbeme a info@mirardespacio.es.';
       });
   });
