@@ -102,6 +102,20 @@
     inicioX = null;
   });
 
+  // «¿Sabes de alguien que se quiera venir contigo?»: el mensaje lo manda quien se apunta, desde su WhatsApp o su
+  // correo. Así no guardamos ni escribimos a direcciones de gente que no nos ha dado permiso (LSSI, art. 21).
+  function traerAlguien(caja, salida) {
+    var t = 'Me he apuntado a una salida de fotos en grupo por Madrid' + (salida ? ', el ' + salida : '') + ', y me he acordado de ti. ¿Te vienes conmigo? Vale cualquier cámara, el móvil también. ' + location.origin + '/salidas/';
+    var d = document.createElement('div');
+    d.style.cssText = 'margin-top:26px;padding-top:22px;border-top:1px solid #dcdcd8';
+    d.innerHTML = '<p style="margin:0 0 4px"><strong>¿Sabes de alguien que se quiera venir contigo?</strong></p><p style="margin:0 0 14px">Mándale el mensaje, ya está escrito.</p><p style="display:flex;flex-wrap:wrap;gap:10px 24px;margin:0"><a class="boton" target="_blank" rel="noopener">Por WhatsApp</a><a class="boton claro">Por correo</a></p>';
+    var a = d.querySelectorAll('a');
+    a[0].href = 'https://wa.me/?text=' + encodeURIComponent(t);
+    a[1].href = 'mailto:?subject=' + encodeURIComponent('¿Te vienes a hacer fotos conmigo?') + '&body=' + encodeURIComponent(t);
+    a.forEach(function (x, i) { x.addEventListener('click', function () { if (window.umami) window.umami.track('salida-traer', { via: i ? 'correo' : 'whatsapp' }); }); });
+    caja.appendChild(d);
+  }
+
   // Formularios Formspree sin salir de la página
   document.querySelectorAll('form[data-formspree]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
@@ -140,6 +154,7 @@
             : 'Tienes plaza' + (d.salida ? ' para la salida del ' + d.salida : '') + '. Unos días antes te mando el punto de encuentro.';
         if (d.yaEstaba) txt = 'Ya te habías apuntado. ' + txt;
         hecho(txt + (d.correo ? mail : ''));
+        if (ok && d.estado !== 'espera') traerAlguien(ok, String(d.salida || '').split(' · ')[0]);
       }).catch(formspree);
       envio
         .catch(function () {

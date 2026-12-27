@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const { normalizarUrl } = require('./stripe');
 const { FieldValue } = require('./firestore');
 const { enviar, esc, remitente } = require('./correo');
-const { tarjeta, fechaLarga, enlacesCalendario, aTexto } = require('./plantillas-salida');
+const { traerAlguien, tarjeta, fechaLarga, enlacesCalendario, aTexto } = require('./plantillas-salida');
 
 const DATOS = 'https://mirardespacio.es/talleres-data.json';
 const WEB = 'https://mirardespacio.es';
@@ -198,6 +198,7 @@ async function correoPlazaTaller({ d, ed, nombre, email, regalo, invitado, ficha
     cuerpo: [
       'El punto de encuentro exacto y lo que conviene llevar te los mando en un mail unos días antes.',
       'Incluye: ' + esc((t.incluye || []).join(', ').toLowerCase()) + '.',
+      traerAlguien(`Me he apuntado al taller ${t.titulo || ''} de Mirar Despacio, en Madrid, el ${fechaLarga(ed.fechaISO, ed.fecha).toLowerCase()}, y me he acordado de ti. ¿Te vienes conmigo? https://mirardespacio.es/talleres/`, '¿Te vienes a un taller de fotografía conmigo?'),
       ...(invitado ? [
         'Si por lo que sea ese día no puedes, avísame cuanto antes para dejarle el sitio a otra persona.',
       ] : regalo ? [

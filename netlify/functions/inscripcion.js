@@ -7,7 +7,7 @@
 const { db, FieldValue } = require('../lib/firestore');
 const { permitir } = require('../lib/limite');
 const { enviar, esc, remitente, hayCorreo } = require('../lib/correo');
-const { tarjeta, recibido, fechaLarga, enlacesCalendario, aTexto } = require('../lib/plantillas-salida');
+const { traerAlguien, tarjeta, recibido, fechaLarga, enlacesCalendario, aTexto } = require('../lib/plantillas-salida');
 
 const PLAZAS = 10;
 const DATOS = 'https://mirardespacio.es/salidas-data.json';
@@ -242,6 +242,7 @@ function correoPersona(datos, salida, r) {
     cuerpo: [
       'El punto de encuentro exacto y el resto de detalles (dinámica del día, qué traer, duración aproximada) te los mando en un mail unos días antes.',
       'De momento, apunta la fecha. Nos vemos en la calle.',
+      traerAlguien(`Me he apuntado a una salida de fotos en grupo por Madrid, el ${fechaLarga(salida.iso, salida.fecha).toLowerCase()}, y me he acordado de ti. ¿Te vienes conmigo? Vale cualquier cámara, el móvil también. https://mirardespacio.es/salidas/`, '¿Te vienes a hacer fotos conmigo?'),
       'Si por lo que sea ese día no puedes, avísame para liberar la plaza.',
       ...(ya ? [ya] : []),
     ],

@@ -219,6 +219,12 @@ ${FUENTES}
 </html>`;
 }
 
+// «¿Sabes de alguien que se quiera venir?»: enlaces para que el mensaje lo mande la propia persona, nunca nosotros
+function traerAlguien(texto, asunto) {
+  const e = 'style="color:#e8347a;"';
+  return `¿Sabes de alguien que se quiera venir contigo? Mándale el mensaje, ya está escrito: <a href="https://wa.me/?text=${encodeURIComponent(texto)}" ${e}>por WhatsApp</a> o <a href="mailto:?subject=${encodeURIComponent(asunto)}&amp;body=${encodeURIComponent(texto)}" ${e}>por correo</a>.`;
+}
+
 // Versión en texto plano (para clientes de correo sin HTML)
 function aTexto(html) {
   return html
@@ -233,4 +239,4 @@ function aTexto(html) {
     .join('\n').trim();
 }
 
-module.exports = { tarjeta, recibido, fechaLarga, enlacesCalendario, aTexto };
+module.exports = { traerAlguien, tarjeta, recibido, fechaLarga, enlacesCalendario, aTexto };
