@@ -1,9 +1,11 @@
 // Talleres y regalos (lo usa mirardespacio.es):
 //  GET  ?plazas=1          -> plazas ocupadas de cada edición activa (sin datos personales)
 //  GET  ?bono=MD-XXXX-XXXX -> qué es un bono regalo y si sigue disponible
+//  POST {accion:'dedicatoria', codigo, para, texto, de} -> guarda la dedicatoria de la tarjeta regalo
 //  POST {codigo, nombre, apellidos, email, telefono, edicion, acepta_datos} -> canjea un bono
 const { db, FieldValue } = require('../lib/firestore');
 const T = require('../lib/talleres');
+const { permitir } = require('../lib/limite');
 
 const json = (h, code, obj) => ({ statusCode: code, headers: h, body: JSON.stringify(obj) });
 
@@ -13,6 +15,7 @@ function infoBono(b) {
     valido: !b.usado && !caducado, usado: !!b.usado, caducado: !!caducado,
     tipo: b.tipo, titulo: b.titulo, tallerId: b.tallerId || null, meses: b.meses || null, nivel: b.nivel || null,
     caduca: b.caduca ? T.fechaCorta(new Date(b.caduca)) : null,
+    dedicatoria: b.dedicatoria ? { para: b.dedicatoria.para || '', texto: b.dedicatoria.texto || '', de: b.dedicatoria.de || '' } : null,
   };
 }
 
@@ -101,9 +104,23 @@ exports.handler = async (event, context) => {
 
     if (event.httpMethod !== 'POST') return json(h, 405, {});
 
-    // ---------- Canjear un bono ----------
     const b = JSON.parse(event.body || '{}');
     const codigo = T.normalizarCodigo(b.codigo);
+
+    // ---------- Dedicatoria de la tarjeta (hasta que se canjea) ----------
+    if (b.accion === 'dedicatoria') {
+      if (!codigo) return json(h, 400, { error: 'faltan-datos' });
+      if (!(await permitir(fs, event, 'dedicatoria', 60))) return json(h, 429, { error: 'demasiadas' });
+      const ref = fs.collection('bonos').doc(codigo);
+      const s = await ref.get();
+      if (!s.exists) return json(h, 404, { error: 'no-existe' });
+      const inf = infoBono(s.data());
+      if (!inf.valido) return json(h, 409, { error: inf.usado ? 'usado' : 'caducado' });
+      await ref.update({ dedicatoria: { para: T.limpio(b.para, 80), texto: T.limpio(b.texto, 400), de: T.limpio(b.de, 80), en: FieldValue.serverTimestamp() } });
+      return json(h, 200, { ok: true });
+    }
+
+    // ---------- Canjear un bono ----------
     const datosP = {
       nombre: T.limpio(b.nombre, 80), apellidos: T.limpio(b.apellidos, 120),
       email: T.limpio(b.email, 160), telefono: T.limpio(b.telefono, 40), origen: 'regalo',
@@ -117,6 +134,19 @@ exports.handler = async (event, context) => {
     const bono = bSnap.data();
     const info = infoBono(bono);
     if (!info.valido) return json(h, 409, { error: info.usado ? 'usado' : 'caducado' });
+
+    // No le va bien ninguna fecha: se apunta para avisarle y el código sigue valiendo
+    if (bono.tipo === 'taller' && b.edicion === 'otra-fecha') {
+      if (!(await permitir(fs, event, 'otra-fecha', 10))) return json(h, 429, { error: 'demasiadas' });
+      await bonoRef.update({ otraFecha: { nombre: datosP.nombre, apellidos: datosP.apellidos, email: datosP.email, telefono: datosP.telefono, en: FieldValue.serverTimestamp() } });
+      const fallo = await T.intentar(T.correoOtraFecha({ email: datosP.email, nombre: datosP.nombre, codigo, titulo: bono.titulo, caduca: info.caduca }));
+      await T.avisoOtto(`Regalo, quiere otra fecha: ${datosP.nombre} ${datosP.apellidos} · ${bono.titulo}`, [
+        ['Persona', `${datosP.nombre} ${datosP.apellidos} <${datosP.email}>`], ['Teléfono', datosP.telefono || '—'],
+        ['Bono', codigo + ' (sin canjear)'], ['Vale hasta', info.caduca || '—'],
+        ...(fallo ? [['⚠️ Correo', 'No le ha salido la confirmación: ' + fallo]] : []),
+      ], datosP.email).catch(() => {});
+      return json(h, 200, { ok: true, tipo: 'otra-fecha' });
+    }
 
     const persona = await T.personaPorEmail(fs, datosP);
 
@@ -143,12 +173,13 @@ exports.handler = async (event, context) => {
         return 'ok';
       });
       if (r !== 'ok') return json(h, 409, { error: r });
-      await T.correoPlazaTaller({ d, ed, nombre: datosP.nombre, email: datosP.email, regalo: true, ficha: T.urlFicha(suRef.id, token) }).catch(() => {});
+      const fallo = await T.intentar(T.correoPlazaTaller({ d, ed, nombre: datosP.nombre, email: datosP.email, regalo: true, ficha: T.urlFicha(suRef.id, token) }));
       // El canje ocupa una plaza que Stripe no ve: si con ella se llena, se cierra el enlace de pago
       const cierre = await T.cerrarSiCompleto(fs, d, ed);
       await T.avisoOtto(`Regalo canjeado: ${datosP.nombre} ${datosP.apellidos} · Taller ${t.titulo}`, [
         ['Edición', `${ed.fecha} · ${ed.zona || ''}`], ['Persona', `${datosP.nombre} ${datosP.apellidos} <${datosP.email}>`],
         ['Teléfono', datosP.telefono || '—'], ['Bono', codigo], ['Regalado por', `${bono.compradorNombre || ''} <${bono.compradorEmail || ''}>`],
+        ...(fallo ? [['⚠️ Correo', 'No ha salido el de confirmación de plaza: ' + fallo]] : []),
         ...(cierre ? [['Enlace de pago', cierre === 'desactivado' ? 'Completo: he desactivado el enlace en Stripe' : 'Completo, pero no he podido desactivar el enlace (' + cierre + '): hazlo a mano en Stripe']] : []),
       ], datosP.email).catch(() => {});
       return json(h, 200, { ok: true, tipo: 'taller', titulo: t.titulo, fecha: ed.fecha, zona: ed.zona || '' });

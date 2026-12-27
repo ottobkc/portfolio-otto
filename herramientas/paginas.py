@@ -769,12 +769,17 @@ def construir(g):
           <div class="tarjeta-regalo">
             <img src="{cld(g['LOGO'], 'w_200')}" alt="Mirar Despacio" width="96" height="96">
             <p class="nota">un regalo para</p>
-            <input class="campo-regalo para" type="text" placeholder="Nombre" aria-label="Para">
+            <input class="campo-regalo para" type="text" placeholder="Nombre" maxlength="80" aria-label="Para">
             <p class="r-titulo" id="rTitulo">Un regalo</p>
-            <textarea class="campo-regalo dedicatoria" rows="2" placeholder="Escribe aquí una dedicatoria (opcional)" aria-label="Dedicatoria"></textarea>
-            <p class="r-de">de <input class="campo-regalo de" type="text" placeholder="tu nombre" aria-label="De"></p>
+            <textarea class="campo-regalo dedicatoria" rows="2" placeholder="Escribe aquí una dedicatoria (opcional)" maxlength="400" aria-label="Dedicatoria"></textarea>
+            <p class="r-de">de <input class="campo-regalo de" type="text" placeholder="tu nombre" maxlength="80" aria-label="De"></p>
             <p class="r-codigo">Código <strong id="rCodigo"></strong></p>
             <p class="r-pie"><span id="rCaduca"></span> · Canjéalo en mirardespacio.es/regalo</p>
+          </div>
+          <div id="dedicatoriaCaja" class="no-imprimir" style="text-align:center;margin-top:20px;" hidden>
+            <div class="botones" style="justify-content:center;"><button class="boton color" type="button" id="guardarDedicatoria">Guardar la dedicatoria</button></div>
+            <button type="button" id="cambiarDedicatoria" style="background:none;border:0;font:inherit;font-size:.9rem;color:inherit;text-decoration:underline;cursor:pointer;" hidden>¿Lo regalas tú? Cambiar la dedicatoria</button>
+            <p id="dedicatoriaMsg" role="status" style="margin:12px 0 0;"></p>
           </div>
           <div class="botones no-imprimir" style="justify-content:center;"><button class="boton claro" type="button" id="imprimir">Imprimir o guardar en PDF</button></div>
 

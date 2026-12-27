@@ -89,6 +89,44 @@
     });
   }
 
+  // ---------- Dedicatoria: se guarda con el código, para que se vea al reenviar el enlace ----------
+  function dedicatoria(b) {
+    var campos = { para: $('.campo-regalo.para'), texto: $('.campo-regalo.dedicatoria'), de: $('.campo-regalo.de') };
+    var claves = Object.keys(campos), caja = $('#dedicatoriaCaja'), guardar = $('#guardarDedicatoria');
+    var cambiar = $('#cambiarDedicatoria'), aviso = $('#dedicatoriaMsg'), escrita = b.dedicatoria || {};
+    var leer = function () { return claves.map(function (k) { return campos[k].value.trim(); }); };
+    var alto = function () { var t = campos.texto; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+    var bloquear = function (si) {
+      claves.forEach(function (k) { campos[k].readOnly = si; });
+      guardar.hidden = si; cambiar.hidden = !si;
+    };
+    claves.forEach(function (k) { campos[k].value = escrita[k] || ''; });
+    alto();
+    var guardado = leer().join('|');
+    if (!b.valido) { claves.forEach(function (k) { campos[k].readOnly = true; }); return; }
+    caja.hidden = false;
+    bloquear(leer().some(Boolean));
+    campos.texto.addEventListener('input', alto);
+    cambiar.addEventListener('click', function () { bloquear(false); aviso.textContent = ''; campos.para.focus(); });
+    var enCurso = Promise.resolve();
+    function enviar(cerrar) {
+      enCurso = enCurso.then(function () {
+        var v = leer(), firma = v.join('|');
+        var listo = function () {
+          aviso.textContent = 'Guardada. Ya puedes imprimir la tarjeta o reenviar este enlace.';
+          if (cerrar && v.some(Boolean)) bloquear(true);
+        };
+        if (firma === guardado) { if (cerrar) listo(); return; }
+        return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accion: 'dedicatoria', codigo: b.codigo, para: v[0], texto: v[1], de: v[2] }) })
+          .then(function (r) { if (!r.ok) throw r; guardado = firma; listo(); })
+          .catch(function () { aviso.textContent = 'No se ha podido guardar. Prueba otra vez o guarda la tarjeta en PDF.'; });
+      });
+    }
+    claves.forEach(function (k) { campos[k].addEventListener('change', function () { enviar(false); }); });
+    guardar.addEventListener('click', function () { enviar(true); });
+  }
+
   // ---------- Página de regalo: tarjeta y canje ----------
   function regalo(d, pl) {
     var codigo = new URLSearchParams(location.search).get('c');
@@ -108,6 +146,7 @@
       $('#rTitulo').textContent = b.titulo || 'Un regalo';
       $('#rCodigo').textContent = b.codigo;
       $('#rCaduca').textContent = b.caduca ? 'Válido hasta el ' + b.caduca : '';
+      dedicatoria(b);
       if (b.usado) { $('#canje').innerHTML = '<p class="aviso"><strong>Este regalo ya se ha canjeado.</strong> Si crees que es un error, escríbeme a ' + EMAIL + '.</p>'; return; }
       if (b.caducado) { $('#canje').innerHTML = '<p class="aviso"><strong>Este regalo ha caducado.</strong> Escríbeme a ' + EMAIL + ' y lo vemos.</p>'; return; }
 
@@ -117,12 +156,22 @@
         var eds = edicionesDe(d, b.tallerId).filter(function (e) { return !pl[e.id] || pl[e.id].libres > 0; });
         var sel = $('#rEdicion');
         $('#rEdicionCampo').hidden = false;
-        if (!eds.length) {
-          f.hidden = true;
-          $('#canje').insertAdjacentHTML('beforeend', '<p class="aviso">Todavía no hay fechas con plazas libres para este taller. Guarda el código: en cuanto las haya, podrás canjearlo aquí mismo. <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Avísame · regalo ' + b.codigo) + '">Avísame cuando haya fecha</a></p>');
-          return;
-        }
-        sel.innerHTML = eds.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.fecha) + (e.zona ? ' · ' + esc(e.zona) : '') + '</option>'; }).join('');
+        var boton = $('button[type=submit]', f), textoBoton = boton.textContent;
+        sel.innerHTML = (eds.length ? '<option value="">Elige una opción</option>' : '')
+          + eds.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.fecha) + (e.zona ? ' · ' + esc(e.zona) : '') + '</option>'; }).join('')
+          + '<option value="otra-fecha">' + (eds.length ? 'Me interesa otra fecha' : 'Próximas fechas por confirmar') + '</option>';
+        var nota = document.createElement('p');
+        nota.className = 'nota-fecha';
+        nota.style.cssText = 'margin:8px 0 0;font-size:.95rem;';
+        nota.setAttribute('role', 'status');
+        sel.parentNode.appendChild(nota);
+        var alElegir = function () {
+          var otra = sel.value === 'otra-fecha';
+          nota.textContent = otra ? 'Las siguientes fechas están por confirmar. Déjame tus datos y te escribo en cuanto haya una. Tu código sigue valiendo.' : '';
+          boton.textContent = otra ? 'Avísame de otra fecha' : textoBoton;
+        };
+        sel.addEventListener('change', alElegir);
+        alElegir();
         sel.required = true;
       }
       f.addEventListener('submit', function (ev) {
@@ -136,10 +185,12 @@
           .then(function (x) {
             if (!x.ok) throw x.j;
             f.hidden = true;
-            track('regalo-canjeado');
+            track(x.j.tipo === 'otra-fecha' ? 'regalo-otra-fecha' : 'regalo-canjeado');
             msg.hidden = false;
             msg.style.display = 'block';
-            msg.innerHTML = x.j.tipo === 'taller'
+            msg.innerHTML = x.j.tipo === 'otra-fecha'
+              ? '<strong>Apuntado.</strong> Te escribo en cuanto haya una fecha nueva. Guarda tu código, que sigue sin usar.'
+              : x.j.tipo === 'taller'
               ? '<strong>¡Hecho!</strong> Tienes plaza en el taller del ' + esc(x.j.fecha) + '. Te acabo de mandar un email con los detalles.'
               : '<strong>¡Hecho!</strong> Ya estás en Mirar Despacio+ hasta el ' + esc(x.j.hasta) + '. Te llegará un email para crear tu contraseña.';
           })

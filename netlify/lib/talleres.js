@@ -200,6 +200,10 @@ async function correoPlazaTaller({ d, ed, nombre, email, regalo, invitado, ficha
       'Incluye: ' + esc((t.incluye || []).join(', ').toLowerCase()) + '.',
       ...(invitado ? [
         'Si por lo que sea ese día no puedes, avísame cuanto antes para dejarle el sitio a otra persona.',
+      ] : regalo ? [
+        // Quien viene con un regalo no ha pagado: las devoluciones se tratan con quien lo compró (ver /condiciones/)
+        'Si por lo que sea ese día no puedes, avísame cuanto antes y buscamos otra fecha. También puedes pasarle la plaza a otra persona.',
+        'El taller necesita un mínimo de ' + (Number(t.minimo) || 4) + ' personas. Si 72 horas antes no se llega, te escribo para buscar otra fecha.',
       ] : [
         'Si por lo que sea ese día no puedes, avísame cuanto antes: con 7 días o más de antelación te devuelvo el importe o te cambio la fecha; con menos, puedes pasar la plaza a otra fecha o a otra persona.',
         'El taller necesita un mínimo de ' + (Number(t.minimo) || 4) + ' personas. Si 72 horas antes no se llega, te escribo para que elijas entre otra fecha o la devolución íntegra.',
@@ -207,6 +211,14 @@ async function correoPlazaTaller({ d, ed, nombre, email, regalo, invitado, ficha
     ],
   });
   return enviar({ para: email, asunto: `Tienes plaza · Taller ${t.titulo || ''}, ${fechaLarga(ed.fechaISO, ed.fecha).toLowerCase()}`, html, texto: aTexto(html) });
+}
+
+// Manda un correo sin cortar el proceso si falla. Devuelve '' si ha salido o el motivo si no.
+async function intentar(envio) {
+  try { return (await envio) ? '' : 'el correo no está configurado'; } catch (e) {
+    console.error('correo:', e.message);
+    return limpio(e.message, 200) || 'error al enviar';
+  }
 }
 
 async function correoBonoComprador({ email, nombre, codigo, titulo, caduca }) {
@@ -217,13 +229,27 @@ async function correoBonoComprador({ email, nombre, codigo, titulo, caduca }) {
     intro: ['¡Gracias! Tu regalo ya está listo. Estos son los datos:'],
     filas: [['🎁', esc(titulo)], ['🔑', 'Código <span style="font-family:monospace; letter-spacing:1px;">' + esc(codigo) + '</span>'], ['⏳', 'Válido hasta el ' + esc(caduca)]],
     calendario: null,
-    boton: { antes: 'Aquí tienes la tarjeta regalo para imprimir o reenviar. Puedes escribir el nombre y una dedicatoria:', url, texto: '🎁 Ver la tarjeta regalo' },
+    boton: { antes: 'Abre la tarjeta y escribe para quién es y una dedicatoria. Se queda guardada, así que después puedes imprimirla o reenviar el enlace:', url, texto: '🎁 Ver la tarjeta regalo' },
     cuerpo: [
       'Quien lo reciba solo tiene que entrar en el enlace de la tarjeta (o en mirardespacio.es/regalo/ con el código) y elegir fecha.',
       'Si tienes cualquier duda, contesta a este correo.',
     ],
   });
   return enviar({ para: email, asunto: 'Tu regalo de Mirar Despacio está listo', html, texto: aTexto(html) });
+}
+
+// Quien recibe un regalo y no puede en las fechas que hay: su código sigue sin gastar
+async function correoOtraFecha({ email, nombre, codigo, titulo, caduca }) {
+  const html = tarjeta({
+    titulo: 'Tu regalo de Mirar Despacio',
+    nombre,
+    intro: ['Apuntado: te escribo en cuanto haya una fecha nueva para tu taller.'],
+    filas: [['🎁', esc(titulo)], ['🔑', 'Código <span style="font-family:monospace; letter-spacing:1px;">' + esc(codigo) + '</span>'], ...(caduca ? [['⏳', 'Válido hasta el ' + esc(caduca)]] : [])],
+    calendario: null,
+    boton: { antes: 'Tu código sigue sin usar. Cuando te encaje una fecha, la eliges aquí:', url: `${WEB}/regalo/?c=${encodeURIComponent(codigo)}`, texto: 'Ver mi regalo' },
+    cuerpo: ['Si hay días que te vienen mejor, contesta a este correo y lo tengo en cuenta.'],
+  });
+  return enviar({ para: email, asunto: 'Te aviso cuando haya otra fecha para tu taller', html, texto: aTexto(html) });
 }
 
 async function correoBienvenidaPlus({ email, nombre, hasta, regalo, nivel, portal }) {
@@ -284,6 +310,6 @@ module.exports = {
   cabeceras, limpio, emailValido, eur, datos, taller, edicion, eventoId, pasada, producto, cerrarSiCompleto,
   nuevoCodigo, normalizarCodigo, personaPorEmail, eventoTaller, ocupadas, ingreso,
   fichaToken, urlFicha, OPCIONES_FICHA,
-  correoPlazaTaller, correoBonoComprador, correoBienvenidaPlus, avisoOtto, invitarIdentity,
+  correoPlazaTaller, correoBonoComprador, correoOtraFecha, correoBienvenidaPlus, intentar, avisoOtto, invitarIdentity,
   darPlus, fechaCorta, VALIDEZ_BONO_DIAS, fuenteDatos, modoPrueba,
 };
