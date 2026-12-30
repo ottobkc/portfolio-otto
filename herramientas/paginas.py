@@ -71,7 +71,7 @@ REYES_SVG = '''<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" r
 <path d="M58 118h108v44H58z" fill="#1c1715"/><path d="M142 118h24v44h-24z" fill="#0f0c0b"/>
 <path d="M50 36h124v12H50zM50 186h124v12H50z" fill="#2a2320"/><path d="M50 36h124v3H50zM50 186h124v3H50z" fill="#6b5d55"/>
 <path d="M150 56h16v132h-16z" fill="#1c1715"/>
-<text x="68" y="78" font-family="MD Texto,Arial" font-weight="700" font-size="19" fill="#1c1715">Reyes</text><text x="68" y="100" font-family="MD Texto,Arial" font-weight="500" font-size="13" fill="#1c1715">12 deseos</text>
+<text x="68" y="78" font-family="MD Texto,Arial" font-weight="700" font-size="19" fill="#1c1715">Reyes</text><text x="68" y="100" font-family="MD Texto,Arial" font-weight="500" font-size="13" fill="#1c1715">12 fotos</text>
 <text x="68" y="146" font-family="MD Texto,Arial" font-weight="700" font-size="14" fill="#fff">6 enero</text>
 </svg>'''
 
@@ -115,8 +115,8 @@ def construir(g):
     <!-- Carta a los Reyes: se enseña sola hasta el 6 de enero incluido -->
     <section id="reyes-portada" hidden style="background:#f0701d;color:#17191c;">
       <div class="envoltura estrecho" style="padding-top:44px;padding-bottom:44px;">
-        <h2 style="color:inherit;">¿Qué les pides a los Reyes?</h2>
-        <p style="font-size:1.1rem;margin:12px 0 22px;">Escribe tu carta fotográfica, compártela y deja que tus amigos te llenen el carrete de deseos. Se revela el 6 de enero.</p>
+        <h2 style="color:inherit;">¿Cuál es tu propósito fotográfico para 2027?</h2>
+        <p style="font-size:1.1rem;margin:12px 0 22px;">Escríbeselo a los Reyes, comparte tu carta y que tus amigos te propongan las fotos que les gustaría ver tuyas. Se revelan el 6 de enero.</p>
         <a href="/reyes/" style="display:inline-block;background:#17191c;color:#fff;font-weight:600;padding:15px 22px;border-radius:4px;text-decoration:none;">Escribir mi carta</a>
       </div>
     </section>
@@ -1209,15 +1209,15 @@ def construir(g):
       <div id="ry-inicio">
         <div class="ry-hero">SVG</div>
         <div class="ry-caja">
-          <h1>Mi carta fotográfica a los Reyes</h1>
-          <p>Cuéntales qué te gustaría fotografiar en 2027. Comparte tu carta y tus amigos te dejan deseos en el carrete. El día 6 lo revelas.</p>
+          <h1>¿Cuál es tu propósito fotográfico para 2027?</h1>
+          <p>Escríbeselo a los Reyes y comparte tu carta. Tus amigos te proponen las fotos que les gustaría ver tuyas y el día 6 revelas el carrete.</p>
           <a class="ry-b" id="ry-volver" href="#" hidden>Volver a mi carrete</a>
           <form id="ry-crear" autocomplete="off">
             <label for="ry-nombre">Tu nombre</label>
             <input id="ry-nombre" maxlength="24" required placeholder="Como te llaman tus amigos">
-            <label for="ry-texto">Queridos Reyes, este año quiero fotografiar… <span class="ry-cont" id="ry-q">180</span></label>
-            <textarea id="ry-texto" maxlength="180" required placeholder="a mi abuelo en el huerto, antes de que se me olvide pedírselo"></textarea>
-            <label for="ry-email">Tu correo, para avisarte de cada deseo</label>
+            <label for="ry-texto">Queridos Reyes, mi propósito es… <span class="ry-cont" id="ry-q">180</span></label>
+            <textarea id="ry-texto" maxlength="180" required placeholder="Hacer más fotos a mi familia y menos a mi café"></textarea>
+            <label for="ry-email">Tu correo, para avisarte de cada propuesta</label>
             <input id="ry-email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="Si quieres. No se enseña a nadie">
             <input class="ry-trampa" id="ry-web" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="ry-m" id="ry-e1" role="alert"></p>
@@ -1250,11 +1250,11 @@ def construir(g):
         <p>En este móvil se abre solo. En otro, entra en mirardespacio.es/reyes con tu clave:</p>
         <p class="ry-clave" id="ry-k"></p>
         <form id="ry-avisos" autocomplete="off">
-          <label for="ry-email2">¿Te aviso cuando te dejen un deseo?</label>
+          <label for="ry-email2">¿Te aviso cuando te propongan una foto?</label>
           <input id="ry-email2" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="Tu correo">
           <button class="ry-b" type="submit">Avisarme</button>
         </form>
-        <div id="ry-avisos-si"><p style="margin-top:22px">Te aviso por correo cuando te dejen deseos y el día 6.</p><button class="ry-l" id="ry-sin">No me avises más</button></div>
+        <div id="ry-avisos-si"><p style="margin-top:22px">Te aviso por correo cuando te propongan fotos y el día 6.</p><button class="ry-l" id="ry-sin">No me avises más</button></div>
         <p class="ry-m" id="ry-e4" role="status"></p>
         <hr class="ry-sep">
         <button class="ry-l" id="ry-borrar">Borrar mi carta</button>
@@ -1266,23 +1266,23 @@ def construir(g):
           <div class="ry-carta" id="ry-c2"></div>
           <form id="ry-deseo" autocomplete="off">
             <label for="ry-d"><span id="ry-al"></span> <span class="ry-cont" id="ry-dq">110</span></label>
-            <textarea id="ry-d" maxlength="110" required placeholder="Una foto que te gustaría que hiciera"></textarea>
+            <textarea id="ry-d" maxlength="110" required placeholder="La foto que te gustaría ver"></textarea>
             <p style="margin:10px 0 0"><small>¿No se te ocurre nada? Prueba con una de estas:</small></p>
             <div class="ry-chips" id="ry-chips"><button type="button">Una foto de alguien a quien quieres, sin que pose</button><button type="button">Un sitio que vaya a desaparecer pronto</button><button type="button">La misma ventana en verano y en invierno</button><button type="button">Algo pequeño que nadie mire</button></div>
             <label for="ry-f">Tu nombre, si quieres</label>
             <input id="ry-f" maxlength="24" placeholder="O déjalo en secreto">
             <input class="ry-trampa" id="ry-web2" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="ry-m" id="ry-e5" role="alert"></p>
-            <button class="ry-b si" type="submit">Dejar mi deseo</button>
+            <button class="ry-b si" type="submit">Proponer esta foto</button>
           </form>
-          <p id="ry-lleno" hidden>Su carrete ya está lleno: no caben más deseos.</p>
+          <p id="ry-lleno" hidden>Su carrete ya está lleno: no caben más propuestas.</p>
         </div>
         <div id="ry-a2" hidden><h1>Ya está en el carrete</h1><p id="ry-ap"></p></div>
         <div class="ry-tira"><div class="ry-fr" id="ry-fr2"></div></div>
-        <h2 id="ry-yt">¿Y tú qué quieres fotografiar?</h2>
-        <p id="ry-yp">Escribe tu carta y que te dejen deseos a ti.</p>
+        <h2 id="ry-yt">¿Y cuál es tu propósito?</h2>
+        <p id="ry-yp">Escribe tu carta y que te propongan fotos a ti.</p>
         <a class="ry-b si" id="ry-mia" href="/reyes/">Escribir la mía</a>
-        <button class="ry-b" id="ry-otro" hidden>Dejar otro deseo</button>
+        <button class="ry-b" id="ry-otro" hidden>Proponer otra foto</button>
         <p style="margin-top:24px"><button class="ry-l" id="ry-denuncia">Avisar de que esta carta es ofensiva</button></p>
         <p class="ry-m" id="ry-e6" role="status"></p>
       </div>
@@ -1291,13 +1291,13 @@ def construir(g):
         <div id="ry-s1"><h1>Hoy se revela</h1><p id="ry-sp"></p>
           <div class="ry-tira"><div class="ry-fr" id="ry-fr3"></div></div>
           <button class="ry-b si" id="ry-rev">Revelar mi carrete</button></div>
-        <div id="ry-s2" hidden><h1>Tu hoja de contactos</h1><p>Estos son los deseos que te han dejado. Cuando hagas una de las fotos, márcala.</p>
+        <div id="ry-s2" hidden><h1>Tu hoja de contactos</h1><p>Estas son las fotos que les gustaría ver tuyas. Cuando hagas una, márcala.</p>
           <div class="ry-hoja" id="ry-hoja"></div>
           <p class="ry-m" id="ry-sn" role="status"></p>
           <button class="ry-b si" id="ry-hs">Compartir la hoja en stories</button></div>
         <hr class="ry-sep">
         <h2>¿Empiezas por una?</h2>
-        <p>En las salidas de Mirar Despacio se camina, se mira y se hacen pocas fotos. Trae uno de tus deseos.</p>
+        <p>En las salidas de Mirar Despacio se camina, se mira y se hacen pocas fotos. Trae una de tus propuestas.</p>
         <a class="ry-b" href="/salidas/">Ver las próximas salidas</a>
         <p style="margin-top:24px"><button class="ry-l" id="ry-borrar2">Borrar mi carta</button></p>
       </div>
@@ -1313,8 +1313,8 @@ def construir(g):
       <button class="ry-b" id="ry-grande">Ver grande para hacer captura</button>
       <button class="ry-b" id="ry-cerrar">Cerrar</button>
     </dialog>'''.replace('SVG', REYES_SVG)
-    escribir('/reyes/', pagina('/reyes/', 'Mi carta fotográfica a los Reyes · Mirar Despacio',
-        'Escribe qué quieres fotografiar en 2027, comparte tu carta y deja que tus amigos te llenen el carrete de deseos. Se revela el 6 de enero.',
+    escribir('/reyes/', pagina('/reyes/', '¿Cuál es tu propósito fotográfico para 2027? · Mirar Despacio',
+        'Escribe tu propósito, comparte tu carta a los Reyes y que tus amigos te propongan las fotos que les gustaría ver tuyas. Se revelan el 6 de enero.',
         cuerpo, og_img=DOM + '/assets/reyes-compartir.jpg',
         extra_head=f'''
   <link rel="stylesheet" href="{g['v']('reyes.css')}">''', extra_pie=f'''

@@ -49,7 +49,7 @@ const PIE = (url) => `<span style="font-size:13px;color:#8a8378;">Este enlace es
 function correo(tipo, c, codigo) {
   const url = enlacePrivado(codigo, c.clave);
   const n = (c.deseos || []).length;
-  const base = { nombre: c.nombre, filas: [[n ? '🎞️' : '✉️', n ? `${n} de ${Math.min(MAX, Math.max(12, Math.ceil(n / 12) * 12))} fotogramas llenos` : `Quiero fotografiar ${esc(c.texto)}`]], calendario: null };
+  const base = { nombre: c.nombre, filas: [[n ? '🎞️' : '✉️', n ? `${n} de ${Math.min(MAX, Math.max(12, Math.ceil(n / 12) * 12))} fotogramas llenos` : `Tu propósito: ${esc(c.texto)}`]], calendario: null };
   let asunto, html;
   if (tipo === 'creada') {
     asunto = 'Tu carta a los Reyes ya está en marcha';
@@ -57,19 +57,19 @@ function correo(tipo, c, codigo) {
       filas: [['🔑', `Tu clave: <strong>${esc(c.clave)}</strong>`]],
       intro: ['Guarda este correo: con el botón de abajo vuelves a tu carrete desde cualquier móvil.'],
       boton: { url, texto: 'Abrir mi carrete', antes: '' },
-      cuerpo: ['Te escribiré cuando te dejen deseos y el 6 de enero, para revelarlo.', PIE(url)] });
+      cuerpo: ['Te escribiré cuando te propongan fotos y el 6 de enero, para revelarlo.', PIE(url)] });
   } else if (tipo === 'deseo') {
     const k = c.nuevos || 1;
-    asunto = k === 1 ? 'Te han dejado un deseo en el carrete' : `Te han dejado ${k} deseos en el carrete`;
-    html = tarjeta({ ...base, titulo: k === 1 ? 'Tienes un deseo nuevo' : `Tienes ${k} deseos nuevos`,
-      intro: [revelado() ? 'Entra y mira qué foto te han pedido.' : k === 1 ? 'Alguien te ha pedido una foto. Cuál, lo sabrás el día 6.' : 'Te han pedido más fotos. Cuáles, lo sabrás el día 6.'],
-      boton: { url, texto: revelado() ? 'Ver mis deseos' : 'Actualizar mi story', antes: '' },
+    asunto = k === 1 ? 'Te han propuesto una foto' : `Te han propuesto ${k} fotos`;
+    html = tarjeta({ ...base, titulo: k === 1 ? 'Tienes una propuesta nueva' : `Tienes ${k} propuestas nuevas`,
+      intro: [revelado() ? 'Entra y mira qué foto te proponen.' : k === 1 ? 'Alguien quiere ver una foto tuya. Cuál, lo sabrás el día 6.' : 'Te han propuesto más fotos. Cuáles, lo sabrás el día 6.'],
+      boton: { url, texto: revelado() ? 'Ver mis propuestas' : 'Actualizar mi story', antes: '' },
       cuerpo: revelado() ? [PIE(url)] : ['Tu imagen para stories ya sale con el carrete más lleno, por si quieres volver a subirla.', PIE(url)] });
   } else {
     asunto = 'Ya puedes revelar tu carrete';
     html = tarjeta({ ...base, titulo: 'Hoy se revela',
-      intro: [n === 0 ? 'Han llegado los Reyes. Esta vez nadie te dejó deseos, pero la carta sigue siendo tuya.'
-        : `Han llegado los Reyes y tienes ${n === 1 ? 'un deseo' : n + ' deseos'} esperando.`],
+      intro: [n === 0 ? 'Han llegado los Reyes. Esta vez nadie te propuso fotos, pero el propósito sigue siendo tuyo.'
+        : `Han llegado los Reyes y tienes ${n === 1 ? 'una propuesta' : n + ' propuestas'} esperando.`],
       boton: { url, texto: n ? 'Revelar mi carrete' : 'Ver mi carta', antes: '' },
       cuerpo: ['Y si te apetece hacer alguna de esas fotos en compañía, mira las <a href="https://mirardespacio.es/salidas/?utm_source=email&utm_campaign=reyes" style="color:#1a1814;">próximas salidas</a>.',
         '<span style="font-size:13px;color:#8a8378;">Es el último correo de tu carta. Tu dirección se borra ahora.</span>'] });

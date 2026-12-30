@@ -45,3 +45,4 @@
 .ry-d.sola{padding:0;width:auto;background:none}.ry-d.sola img{max-height:94dvh;margin:0}.ry-d.sola>:not(img){display:none}
 @media(prefers-reduced-motion:reduce){.ry *{animation:none!important}}
 .md-franja,.md-visor{display:none!important}
+.ry-carta b{display:block;font-size:.95rem;margin-bottom:6px;color:#565b62}.ry-carta span{display:block}

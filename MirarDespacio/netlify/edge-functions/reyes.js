@@ -15,8 +15,8 @@ export default async (request, context) => {
   } catch (e) { console.error('reyes', e.message); }
   let html = (await res.text()).replace('</head>', '  <meta name="robots" content="noindex">\n</head>');
   if (c && c.nombre) {
-    const t = esc(`La carta fotográfica de ${c.nombre} a los Reyes`);
-    const d = esc(`Este año quiere fotografiar ${c.texto}. Déjale un deseo en el carrete.`);
+    const t = esc(`El propósito fotográfico de ${c.nombre} para 2027`);
+    const d = esc(`«${c.texto}». ¿Qué foto te gustaría ver de ${c.nombre}? Propónsela.`);
     const pon = (re, v) => { html = html.replace(re, (_, a, b) => a + v + b); };
     pon(/(<title>)[^<]*(<\/title>)/, t);
     pon(/(<meta property="og:title" content=")[^"]*(")/, t);

@@ -141,8 +141,8 @@ async function atender(event) {
         const url = `${R.WEB}${c}/#moderar=${R.firma(c)}`;
         const que = d.denuncias === 3 ? 'Lleva 3 avisos y se ha ocultado sola.' : 'Sigue publicada hasta que la mires.';
         await enviar({ para, asunto: `Carta a los Reyes: alguien ha avisado de «${d.nombre}»`,
-          texto: `${que}\n\n${d.nombre}: quiero fotografiar ${d.texto}\n\nOcultarla o dejarla: ${url}`,
-          html: `<p>${que}</p><p><strong>${esc(d.nombre)}</strong>: quiero fotografiar ${esc(d.texto)}</p><p><a href="${url}">Ocultarla o dejarla</a></p>` }).catch(() => {});
+          texto: `${que}\n\n${d.nombre}: ${d.texto}\n\nOcultarla o dejarla: ${url}`,
+          html: `<p>${que}</p><p><strong>${esc(d.nombre)}</strong>: ${esc(d.texto)}</p><p><a href="${url}">Ocultarla o dejarla</a></p>` }).catch(() => {});
       }
       return res(200, { ok: true });
     }

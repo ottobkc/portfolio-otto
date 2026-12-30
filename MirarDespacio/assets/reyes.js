@@ -13,7 +13,7 @@
   var mia = null, carta = null;
   var ERR = {
     faltan: 'Falta algo por escribir.', email: 'Revisa el correo, parece que falta algo.', palabra: 'Hay una palabra que no pasa el filtro. Prueba a decirlo de otra forma.',
-    enlace: 'Sin enlaces, correos ni teléfonos, por favor.', lento: 'Demasiados intentos seguidos. Prueba dentro de un rato.', lleno: 'Su carrete ya está lleno: no caben más deseos.',
+    enlace: 'Sin enlaces, correos ni teléfonos, por favor.', lento: 'Demasiados intentos seguidos. Prueba dentro de un rato.', lleno: 'Su carrete ya está lleno: no caben más propuestas.',
     clave: 'No encuentro ninguna carta con esa clave.', cerrado: 'Los Reyes ya han pasado. El año que viene, más.', 'no-existe': 'Esta carta ya no está.'
   };
   function pedir(datos) {
@@ -22,7 +22,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw { codigo: j.error, st: r.status }; return j; }); });
   }
   var texto = function (e) { return ERR[e && e.codigo] || 'No ha salido. Mira la conexión y prueba otra vez.'; };
-  var plural = function (n) { return n === 1 ? '1 deseo' : n + ' deseos'; };
+  var plural = function (n) { return n === 1 ? '1 propuesta' : n + ' propuestas'; };
   var hueco = function (n) { return n < 12 ? 12 : n < 24 ? 24 : 36; };
   function fotogramas(el, n, antes) {
     el.innerHTML = '';
@@ -31,6 +31,10 @@
       if (i < n) d.className = i >= antes ? 'on nuevo' : 'on';
       el.appendChild(d);
     }
+  }
+  function tarjeta(id, titulo, t) {
+    var a = document.createElement('b'), d = document.createElement('span'); a.textContent = titulo; d.textContent = t;
+    $(id).innerHTML = ''; $(id).appendChild(a); $(id).appendChild(d);
   }
   function vista(v) {
     ['cargando', 'inicio', 'mio', 'amigo', 'seis', 'nada', 'mod'].forEach(function (x) { $(x).hidden = x !== v; });
@@ -64,15 +68,15 @@
     var n = mia.n, antes = Math.min(yo.n || 0, n), nuevos = n - antes;
     if (mia.revelado) return pintarSeis();
     $('t').textContent = 'El carrete de ' + mia.nombre;
-    $('p').textContent = !n ? 'Todavía está vacío. Comparte tu carta para que te dejen deseos.'
-      : (nuevos && antes ? (nuevos === 1 ? 'Tienes un deseo nuevo. ' : 'Tienes ' + nuevos + ' deseos nuevos. ') : '') + 'Llevas ' + plural(n) + ' sin revelar. Qué dicen, el 6 de enero.';
+    $('p').textContent = !n ? 'Todavía está vacío. Comparte tu carta para que te propongan fotos.'
+      : (nuevos && antes ? (nuevos === 1 ? 'Tienes una propuesta nueva. ' : 'Tienes ' + nuevos + ' propuestas nuevas. ') : '') + 'Llevas ' + plural(n) + ' sin revelar. Qué dicen, el 6 de enero.';
     fotogramas($('fr1'), n, antes);
     var hoy = new Date(), d = Math.round((new Date(2027, 0, 6) - new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) / 864e5);
     $('dias').textContent = d > 1 ? 'Quedan ' + d + ' días para revelarlo.' : d === 1 ? 'Se revela mañana.' : 'Se revela hoy.';
-    $('c1').textContent = 'Queridos Reyes, este año quiero fotografiar ' + mia.texto;
+    tarjeta('c1', 'Mi propósito fotográfico para 2027', mia.texto);
     $('k').textContent = mia.clave;
     $('story').textContent = n ? 'Actualizar mi story' : 'Compartir en stories';
-    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent('He escrito mi carta fotográfica a los Reyes. Déjame un deseo en el carrete: https://' + WEB + mia.codigo);
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent('Este es mi propósito fotográfico para 2027. ¿Qué foto te gustaría ver mía? Propónmela aquí: https://' + WEB + mia.codigo);
     $('ver').href = '/reyes/' + mia.codigo + '/?amigo=1';
     $('avisos').hidden = mia.avisos; $('avisos-si').hidden = !mia.avisos;
     yo.n = n; guardar(); vista('mio');
@@ -103,7 +107,7 @@
   $('sin').addEventListener('click', function () { avisos(''); });
   [$('borrar'), $('borrar2')].forEach(function (b) {
     b.addEventListener('click', function () {
-      if (!b.dataset.si) { b.dataset.si = 1; b.textContent = '¿Seguro? Se borran la carta y los deseos. Toca otra vez para borrar'; return; }
+      if (!b.dataset.si) { b.dataset.si = 1; b.textContent = '¿Seguro? Se borran la carta y las propuestas. Toca otra vez para borrar'; return; }
       pedir({ a: 'borrar', clave: yo.clave }).then(function () { yo = {}; try { localStorage.removeItem(LS); } catch (e) {} location.href = '/reyes/'; })
         .catch(function (x) { b.textContent = texto(x); });
     });
@@ -112,9 +116,9 @@
   // ---------------------------------------------------------------- Dejar un deseo
   function pintarAmigo() {
     var n = carta.n, lleno = n >= carta.max;
-    $('at').textContent = 'Déjale un deseo a ' + carta.nombre;
-    $('c2').textContent = 'Queridos Reyes, este año quiero fotografiar ' + carta.texto;
-    $('al').textContent = '¿Qué foto quieres que haga ' + carta.nombre + '?';
+    $('at').textContent = '¿Qué foto te gustaría ver de ' + carta.nombre + '?';
+    tarjeta('c2', 'Su propósito fotográfico para 2027', carta.texto);
+    $('al').textContent = 'Tu propuesta';
     $('deseo').hidden = lleno; $('lleno').hidden = !lleno;
     if (yo.codigo) { $('yt').textContent = 'Tu carrete'; $('yp').textContent = 'Mira si te han dejado algo nuevo.'; $('mia').textContent = 'Volver a mi carrete'; $('mia').href = '/reyes/' + yo.codigo + '/'; }
     else if (!carta.abierto) { $('yp').textContent = 'Ven un día a una salida y lo hacemos en la calle.'; $('mia').textContent = 'Ver las salidas'; $('mia').href = '/salidas/'; }
@@ -128,7 +132,7 @@
     e.preventDefault(); $('e5').textContent = ''; enviando(this, true); var f = this;
     pedir({ a: 'deseo', c: codigo, texto: $('d').value, firma: $('f').value, web: $('web2').value }).then(function (r) {
       carta.n = r.n; evento('reyes-deseo'); $('d').value = ''; $('d').dispatchEvent(new Event('input'));
-      $('ap').textContent = 'Tu deseo está en el fotograma ' + r.n + '. ' + (carta.revelado ? carta.nombre + ' ya puede leerlo.' : carta.nombre + ' no podrá leerlo hasta el 6 de enero.');
+      $('ap').textContent = 'Tu propuesta está en el fotograma ' + r.n + '. ' + (carta.revelado ? carta.nombre + ' ya puede leerla.' : carta.nombre + ' no podrá leerla hasta el 6 de enero.');
       $('a1').hidden = true; $('a2').hidden = false; $('otro').hidden = r.n >= carta.max; $('denuncia').hidden = true;
       fotogramas($('fr2'), r.n, r.n - 1); scrollTo(0, 0);
     }).catch(function (x) { $('e5').textContent = texto(x); }).then(function () { enviando(f, false); });
@@ -142,7 +146,7 @@
   // ---------------------------------------------------------------- Día 6
   function pintarSeis(anim) {
     var l = mia.deseos || [], n = l.length;
-    $('sp').textContent = n ? 'Es 6 de enero y tienes ' + plural(n) + ' esperando.' : 'Esta vez nadie te ha dejado deseos, pero la carta sigue siendo tuya: ' + mia.texto + '.';
+    $('sp').textContent = n ? 'Es 6 de enero y tienes ' + plural(n) + ' esperando.' : 'Esta vez nadie te ha propuesto fotos, pero el propósito sigue siendo tuyo: ' + mia.texto;
     if (new Date().getDate() !== 6) $('sp').textContent = n ? 'Tienes ' + plural(n) + ' esperando.' : $('sp').textContent;
     fotogramas($('fr3'), n, n); $('rev').hidden = !n; $('s1').hidden = !!yo.rev && n > 0; $('s2').hidden = !(yo.rev && n);
     var h = $('hoja'); h.innerHTML = '';
@@ -195,12 +199,11 @@
     var c = mia, n = c.n, total = hueco(n), rollo = Math.floor((total - 12) / 12), ini = rollo * 12;
     return lienzo(NAR, '/assets/logo-md-blanco.png').then(function (r) {
       var k = r[0], g = r[1];
-      g.fillStyle = FILM; g.font = '700 78px ' + TIT; g.fillText('La carta fotográfica', 540, 320);
-      poner(g, encajar(g, 'de ' + c.nombre, 920, 104, 78, 44, 700, TIT), 540, 328);
+      g.fillStyle = FILM; g.font = '700 78px ' + TIT; g.fillText('Mi propósito fotográfico', 540, 320); g.fillText('para 2027', 540, 410);
       g.save(); g.translate(540, 680); g.rotate(-0.022);
       g.fillStyle = '#b14a0a'; g.fillRect(-433, -192, 890, 412); g.fillStyle = '#fbfbfa'; g.fillRect(-445, -205, 890, 412);
-      g.fillStyle = FILM; g.font = '600 35px ' + TXT; g.fillText('Queridos Reyes, este año quiero fotografiar', 0, -140);
-      var b = encajar(g, c.texto, 790, 290, 62, 32, 400, TIT); poner(g, b, 0, -112 + (290 - b.alto) / 2); g.restore();
+      g.fillStyle = FILM; g.font = '600 35px ' + TXT; g.textAlign = 'left'; g.fillText('Queridos Reyes:', -395, -140); g.textAlign = 'right'; g.fillText(c.nombre, 395, 172, 700); g.textAlign = 'center';
+      var b = encajar(g, c.texto, 790, 230, 62, 30, 400, TIT); poner(g, b, 0, -112 + (230 - b.alto) / 2); g.restore();
       // Dos tiras de seis fotogramas: se van encendiendo con cada deseo
       for (var f = 0; f < 2; f++) {
         var y = 948 + f * 218; g.fillStyle = FILM; g.fillRect(0, y, 1080, 206);
@@ -210,8 +213,8 @@
           g.fillStyle = on ? FILM : '#c9a48e'; g.font = '700 ' + (on ? 60 : 34) + 'px ' + TIT; g.fillText(on ? '?' : String(m + 1), 92 + i * 179, y + (on ? 124 : 115));
         }
       }
-      g.fillStyle = FILM; g.font = '700 60px ' + TIT; g.fillText(n >= c.max ? 'Mi carrete está lleno' : 'Déjame un deseo', 540, 1456);
-      g.font = '400 36px ' + TXT; g.fillText(!n ? 'Lo revelo el 6 de enero' : 'Ya tengo ' + plural(n) + '. Lo revelo el 6 de enero', 540, 1508);
+      g.fillStyle = FILM; g.font = '700 60px ' + TIT; g.fillText(n >= c.max ? 'Mi carrete está lleno' : '¿Qué foto te gustaría ver mía?', 540, 1456);
+      g.font = '400 36px ' + TXT; g.fillText(!n ? 'Las propuestas se revelan el 6 de enero' : 'Ya tengo ' + plural(n) + '. Se revela' + (n === 1 ? '' : 'n') + ' el 6 de enero', 540, 1508);
       g.font = '600 34px ' + TXT; g.fillText(WEB + c.codigo, 540, 1590);   // la pegatina del enlace va aquí encima
       return aImagen(k);
     });
@@ -220,7 +223,7 @@
     var l = mia.deseos, n = l.length, co = n < 7 ? 2 : n < 25 ? 3 : 4, cw = 1032 / co, fw = cw - 12, filas = Math.ceil(n / co), H = Math.min([0, 0, 380, 300, 250][co], Math.floor(1120 / filas)), y0 = 470 + (1120 - filas * H) / 2;
     return lienzo(FILM, '/assets/logo-md-blanco.png').then(function (r) {
       var k = r[0], g = r[1]; g.fillStyle = '#fbfbfa';
-      poner(g, encajar(g, 'Las fotos que me han pedido por Reyes', 900, 180, 72, 40, 700, TIT), 540, 262); g.textAlign = 'left';
+      poner(g, encajar(g, 'Las fotos que quieren ver mías en 2027', 900, 180, 72, 40, 700, TIT), 540, 262); g.textAlign = 'left';
       l.forEach(function (x, i) {
         var X = 30 + (i % co) * cw, Y = y0 + Math.floor(i / co) * H, h = H - 14;
         g.fillStyle = ['#ece9e4', '#d8d4ce', '#f8f6f2'][(i * 2 + Math.floor(i / co)) % 3]; g.fillRect(X, Y, fw, h); g.fillStyle = FILM;
@@ -265,7 +268,7 @@
   // ---------------------------------------------------------------- Revisar una carta (enlace firmado del correo de Otto)
   function moderar(oculta) {
     pedir({ a: 'moderar', c: codigo, t: hash.moderar, oculta: oculta }).then(function (r) {
-      $('mc').textContent = r.nombre + ': quiero fotografiar ' + r.texto; $('me').textContent = r.oculta ? 'Ahora está oculta.' : 'Ahora está publicada.'; vista('mod');
+      $('mc').textContent = r.nombre + ': ' + r.texto; $('me').textContent = r.oculta ? 'Ahora está oculta.' : 'Ahora está publicada.'; vista('mod');
     }).catch(function () { vista('nada'); });
   }
   $('m1').addEventListener('click', function () { moderar(true); }); $('m0').addEventListener('click', function () { moderar(false); });
