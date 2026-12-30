@@ -22,6 +22,10 @@
 [functions."tareas-diarias"]
   schedule = "15 7 * * *"
 
+# Carta a los Reyes: avisos de deseos en cola y el correo del 6 de enero (solo diciembre y enero)
+[functions."reyes-avisos"]
+  schedule = "*/20 7-22 * 1,12 *"
+
 [functions."limpieza-fotos"]
   schedule = "0 4 * * 1"
 

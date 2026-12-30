@@ -62,6 +62,20 @@ EPISODIO_URL = {
 }
 
 
+# Dibujo de la carta a los Reyes: un carrete con la película asomando
+REYES_SVG = '''<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un carrete de 35 milímetros con la película asomando">
+<path d="M-900 196h2800v24H-900z" fill="#c9540f"/><ellipse cx="112" cy="198" rx="78" ry="9" fill="#8f3706"/><path d="M160 184h1700v14H150z" fill="#a84307"/>
+<g><path d="M150 62h1700v122H150z" fill="#1c1715"/><g fill="#f0701d"><path d="M174 68h7v10h-7zM174 168h7v10h-7z"/><path d="M187 68h7v10h-7zM187 168h7v10h-7z"/><path d="M200 68h7v10h-7zM200 168h7v10h-7z"/><path d="M213 68h7v10h-7zM213 168h7v10h-7z"/><path d="M226 68h7v10h-7zM226 168h7v10h-7z"/><path d="M239 68h7v10h-7zM239 168h7v10h-7z"/><path d="M252 68h7v10h-7zM252 168h7v10h-7z"/><path d="M265 68h7v10h-7zM265 168h7v10h-7z"/><path d="M278 68h7v10h-7zM278 168h7v10h-7z"/><path d="M291 68h7v10h-7zM291 168h7v10h-7z"/><path d="M304 68h7v10h-7zM304 168h7v10h-7z"/><path d="M317 68h7v10h-7zM317 168h7v10h-7z"/><path d="M330 68h7v10h-7zM330 168h7v10h-7z"/><path d="M343 68h7v10h-7zM343 168h7v10h-7z"/><path d="M356 68h7v10h-7zM356 168h7v10h-7z"/><path d="M369 68h7v10h-7zM369 168h7v10h-7z"/><path d="M382 68h7v10h-7zM382 168h7v10h-7z"/><path d="M395 68h7v10h-7zM395 168h7v10h-7z"/><path d="M408 68h7v10h-7zM408 168h7v10h-7z"/><path d="M421 68h7v10h-7zM421 168h7v10h-7z"/><path d="M434 68h7v10h-7zM434 168h7v10h-7z"/><path d="M447 68h7v10h-7zM447 168h7v10h-7z"/><path d="M460 68h7v10h-7zM460 168h7v10h-7z"/><path d="M473 68h7v10h-7zM473 168h7v10h-7z"/><path d="M486 68h7v10h-7zM486 168h7v10h-7z"/><path d="M499 68h7v10h-7zM499 168h7v10h-7z"/><path d="M512 68h7v10h-7zM512 168h7v10h-7z"/><path d="M525 68h7v10h-7zM525 168h7v10h-7z"/><path d="M538 68h7v10h-7zM538 168h7v10h-7z"/><path d="M551 68h7v10h-7zM551 168h7v10h-7z"/><path d="M564 68h7v10h-7zM564 168h7v10h-7z"/><path d="M577 68h7v10h-7zM577 168h7v10h-7z"/><path d="M590 68h7v10h-7zM590 168h7v10h-7z"/><path d="M603 68h7v10h-7zM603 168h7v10h-7z"/><path d="M616 68h7v10h-7zM616 168h7v10h-7z"/><path d="M629 68h7v10h-7zM629 168h7v10h-7z"/><path d="M642 68h7v10h-7zM642 168h7v10h-7z"/><path d="M655 68h7v10h-7zM655 168h7v10h-7z"/><path d="M668 68h7v10h-7zM668 168h7v10h-7z"/><path d="M681 68h7v10h-7zM681 168h7v10h-7z"/><path d="M694 68h7v10h-7zM694 168h7v10h-7z"/><path d="M707 68h7v10h-7zM707 168h7v10h-7z"/><path d="M720 68h7v10h-7zM720 168h7v10h-7z"/><path d="M733 68h7v10h-7zM733 168h7v10h-7z"/><path d="M746 68h7v10h-7zM746 168h7v10h-7z"/><path d="M759 68h7v10h-7zM759 168h7v10h-7z"/><path d="M772 68h7v10h-7zM772 168h7v10h-7z"/><path d="M785 68h7v10h-7zM785 168h7v10h-7z"/><path d="M798 68h7v10h-7zM798 168h7v10h-7z"/><path d="M811 68h7v10h-7zM811 168h7v10h-7z"/><path d="M824 68h7v10h-7zM824 168h7v10h-7z"/><path d="M837 68h7v10h-7zM837 168h7v10h-7z"/><path d="M850 68h7v10h-7zM850 168h7v10h-7z"/><path d="M863 68h7v10h-7zM863 168h7v10h-7z"/><path d="M876 68h7v10h-7zM876 168h7v10h-7z"/><path d="M889 68h7v10h-7zM889 168h7v10h-7z"/><path d="M902 68h7v10h-7zM902 168h7v10h-7z"/><path d="M915 68h7v10h-7zM915 168h7v10h-7z"/><path d="M928 68h7v10h-7zM928 168h7v10h-7z"/><path d="M941 68h7v10h-7zM941 168h7v10h-7z"/><path d="M954 68h7v10h-7zM954 168h7v10h-7z"/><path d="M967 68h7v10h-7zM967 168h7v10h-7z"/><path d="M980 68h7v10h-7zM980 168h7v10h-7z"/><path d="M993 68h7v10h-7zM993 168h7v10h-7z"/><path d="M1006 68h7v10h-7zM1006 168h7v10h-7z"/><path d="M1019 68h7v10h-7zM1019 168h7v10h-7z"/><path d="M1032 68h7v10h-7zM1032 168h7v10h-7z"/><path d="M1045 68h7v10h-7zM1045 168h7v10h-7z"/><path d="M1058 68h7v10h-7zM1058 168h7v10h-7z"/><path d="M1071 68h7v10h-7zM1071 168h7v10h-7z"/><path d="M1084 68h7v10h-7zM1084 168h7v10h-7z"/><path d="M1097 68h7v10h-7zM1097 168h7v10h-7z"/><path d="M1110 68h7v10h-7zM1110 168h7v10h-7z"/><path d="M1123 68h7v10h-7zM1123 168h7v10h-7z"/><path d="M1136 68h7v10h-7zM1136 168h7v10h-7z"/><path d="M1149 68h7v10h-7zM1149 168h7v10h-7z"/><path d="M1162 68h7v10h-7zM1162 168h7v10h-7z"/><path d="M1175 68h7v10h-7zM1175 168h7v10h-7z"/><path d="M1188 68h7v10h-7zM1188 168h7v10h-7z"/><path d="M1201 68h7v10h-7zM1201 168h7v10h-7z"/><path d="M1214 68h7v10h-7zM1214 168h7v10h-7z"/><path d="M1227 68h7v10h-7zM1227 168h7v10h-7z"/><path d="M1240 68h7v10h-7zM1240 168h7v10h-7z"/><path d="M1253 68h7v10h-7zM1253 168h7v10h-7z"/><path d="M1266 68h7v10h-7zM1266 168h7v10h-7z"/><path d="M1279 68h7v10h-7zM1279 168h7v10h-7z"/><path d="M1292 68h7v10h-7zM1292 168h7v10h-7z"/><path d="M1305 68h7v10h-7zM1305 168h7v10h-7z"/><path d="M1318 68h7v10h-7zM1318 168h7v10h-7z"/><path d="M1331 68h7v10h-7zM1331 168h7v10h-7z"/><path d="M1344 68h7v10h-7zM1344 168h7v10h-7z"/><path d="M1357 68h7v10h-7zM1357 168h7v10h-7z"/><path d="M1370 68h7v10h-7zM1370 168h7v10h-7z"/><path d="M1383 68h7v10h-7zM1383 168h7v10h-7z"/><path d="M1396 68h7v10h-7zM1396 168h7v10h-7z"/><path d="M1409 68h7v10h-7zM1409 168h7v10h-7z"/><path d="M1422 68h7v10h-7zM1422 168h7v10h-7z"/><path d="M1435 68h7v10h-7zM1435 168h7v10h-7z"/><path d="M1448 68h7v10h-7zM1448 168h7v10h-7z"/><path d="M1461 68h7v10h-7zM1461 168h7v10h-7z"/></g><g fill="#4a2c1c"><path d="M186 86h92v74h-92z"/><path d="M290 86h92v74h-92z"/><path d="M394 86h92v74h-92z"/><path d="M498 86h92v74h-92z"/><path d="M602 86h92v74h-92z"/><path d="M706 86h92v74h-92z"/><path d="M810 86h92v74h-92z"/><path d="M914 86h92v74h-92z"/><path d="M1018 86h92v74h-92z"/><path d="M1122 86h92v74h-92z"/><path d="M1226 86h92v74h-92z"/></g><g fill="#6e3f22"><path d="M186 160l34-38 22 22 14-12 22 28z"/><circle cx="256" cy="104" r="8"/><path d="M290 160v-26h18v-16h20v22h16v-30h22v18h16v32z"/></g></g>
+<path d="M96 22h32v18H96z" fill="#2a2320"/><path d="M96 22h9v18h-9z" fill="#5a4d46"/>
+<path d="M58 44h108v148H58z" fill="#f7f5f1"/><path d="M142 44h24v148h-24z" fill="#d5cfc6"/><path d="M58 44h12v148H58z" fill="#fff"/>
+<path d="M58 118h108v44H58z" fill="#1c1715"/><path d="M142 118h24v44h-24z" fill="#0f0c0b"/>
+<path d="M50 36h124v12H50zM50 186h124v12H50z" fill="#2a2320"/><path d="M50 36h124v3H50zM50 186h124v3H50z" fill="#6b5d55"/>
+<path d="M150 56h16v132h-16z" fill="#1c1715"/>
+<text x="68" y="78" font-family="MD Texto,Arial" font-weight="700" font-size="19" fill="#1c1715">Reyes</text><text x="68" y="100" font-family="MD Texto,Arial" font-weight="500" font-size="13" fill="#1c1715">12 deseos</text>
+<text x="68" y="146" font-family="MD Texto,Arial" font-weight="700" font-size="14" fill="#fff">6 enero</text>
+</svg>'''
+
+
 def construir(g):
     pagina, escribir, cld, datos = g['pagina'], g['escribir'], g['cld'], g['datos']
     DOM, SPOTIFY, INSTAGRAM, EMAIL = g['DOM'], g['SPOTIFY'], g['INSTAGRAM'], g['EMAIL']
@@ -97,6 +111,16 @@ def construir(g):
         </figure>
       </div>
     </section>
+
+    <!-- Carta a los Reyes: se enseña sola hasta el 6 de enero incluido -->
+    <section id="reyes-portada" hidden style="background:#f0701d;color:#17191c;">
+      <div class="envoltura estrecho" style="padding-top:44px;padding-bottom:44px;">
+        <h2 style="color:inherit;">¿Qué les pides a los Reyes?</h2>
+        <p style="font-size:1.1rem;margin:12px 0 22px;">Escribe tu carta fotográfica, compártela y deja que tus amigos te llenen el carrete de deseos. Se revela el 6 de enero.</p>
+        <a href="/reyes/" style="display:inline-block;background:#17191c;color:#fff;font-weight:600;padding:15px 22px;border-radius:4px;text-decoration:none;">Escribir mi carta</a>
+      </div>
+    </section>
+    <script>if (Date.now() < Date.parse('2027-01-06T23:00:00Z')) document.getElementById('reyes-portada').hidden = false;</script>
 
     <section class="seccion oscura">
       <div class="envoltura estrecho" style="text-align:center;">
@@ -1172,6 +1196,130 @@ def construir(g):
         'A qué hora es hoy la hora dorada y la hora azul en Madrid, y los próximos siete días. Con ajustes de cámara para empezar y sitios donde verla.',
         cuerpo, extra_pie=f'''
   <script defer src="{g['v']('hora-dorada.js')}"></script>'''))
+
+
+    # ------------------------------------------------------------ CARTA A LOS REYES (dic. 2026)
+    # /reyes/ y /reyes/<codigo>/ son la misma página: assets/reyes.js decide qué enseña.
+    # Los datos los guarda netlify/functions/reyes.js (ottokols.es).
+    cuerpo = '''
+    <div class="ry" id="ry">
+      <noscript><p class="ry-caja">Esta página necesita JavaScript.</p></noscript>
+      <div class="ry-caja" id="ry-cargando" hidden><p>Abriendo la carta…</p></div>
+
+      <div id="ry-inicio">
+        <div class="ry-hero">SVG</div>
+        <div class="ry-caja">
+          <h1>Mi carta fotográfica a los Reyes</h1>
+          <p>Cuéntales qué te gustaría fotografiar en 2027. Comparte tu carta y tus amigos te dejan deseos en el carrete. El día 6 lo revelas.</p>
+          <a class="ry-b" id="ry-volver" href="#" hidden>Volver a mi carrete</a>
+          <form id="ry-crear" autocomplete="off">
+            <label for="ry-nombre">Tu nombre</label>
+            <input id="ry-nombre" maxlength="24" required placeholder="Como te llaman tus amigos">
+            <label for="ry-texto">Queridos Reyes, este año quiero fotografiar… <span class="ry-cont" id="ry-q">180</span></label>
+            <textarea id="ry-texto" maxlength="180" required placeholder="a mi abuelo en el huerto, antes de que se me olvide pedírselo"></textarea>
+            <label for="ry-email">Tu correo, para avisarte de cada deseo</label>
+            <input id="ry-email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="Si quieres. No se enseña a nadie">
+            <input class="ry-trampa" id="ry-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="ry-m" id="ry-e1" role="alert"></p>
+            <button class="ry-b si" type="submit">Escribir mi carta</button>
+          </form>
+          <p style="margin-top:16px"><small>No hace falta cámara, ni registrarse, ni hacer fotos buenas. Tu nombre y tu carta los ve quien tenga el enlace. El correo solo es para los avisos y se borra después del día 6. <a href="/privacidad/">Privacidad</a>.</small></p>
+          <hr class="ry-sep">
+          <form id="ry-entrar" autocomplete="off">
+            <h2>¿Ya la escribiste?</h2>
+            <label for="ry-clave">Tu clave</label>
+            <input id="ry-clave" maxlength="40" autocapitalize="none" placeholder="niebla-farola-1234">
+            <p class="ry-m" id="ry-e2" role="alert"></p>
+            <button class="ry-b" type="submit">Abrir mi carrete</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="ry-caja" id="ry-mio" hidden>
+        <h1 id="ry-t"></h1><p id="ry-p"></p>
+        <div class="ry-tira"><div class="ry-fr" id="ry-fr1"></div></div>
+        <p id="ry-dias" style="font-weight:600"></p>
+        <button class="ry-b si" id="ry-story">Compartir en stories</button>
+        <a class="ry-b" id="ry-wa" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+        <button class="ry-b" id="ry-copiar">Copiar mi enlace</button>
+        <p style="margin:10px 0 0"><a class="ry-l" id="ry-ver" style="display:inline-block">Ver lo que ven mis amigos</a></p>
+        <p class="ry-m" id="ry-e3" role="status"></p>
+        <div class="ry-carta" id="ry-c1"></div>
+        <hr class="ry-sep">
+        <h2>Para volver</h2>
+        <p>En este móvil se abre solo. En otro, entra en mirardespacio.es/reyes con tu clave:</p>
+        <p class="ry-clave" id="ry-k"></p>
+        <form id="ry-avisos" autocomplete="off">
+          <label for="ry-email2">¿Te aviso cuando te dejen un deseo?</label>
+          <input id="ry-email2" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="Tu correo">
+          <button class="ry-b" type="submit">Avisarme</button>
+        </form>
+        <div id="ry-avisos-si"><p style="margin-top:22px">Te aviso por correo cuando te dejen deseos y el día 6.</p><button class="ry-l" id="ry-sin">No me avises más</button></div>
+        <p class="ry-m" id="ry-e4" role="status"></p>
+        <hr class="ry-sep">
+        <button class="ry-l" id="ry-borrar">Borrar mi carta</button>
+      </div>
+
+      <div class="ry-caja" id="ry-amigo" hidden>
+        <div id="ry-a1">
+          <h1 id="ry-at"></h1>
+          <div class="ry-carta" id="ry-c2"></div>
+          <form id="ry-deseo" autocomplete="off">
+            <label for="ry-d"><span id="ry-al"></span> <span class="ry-cont" id="ry-dq">110</span></label>
+            <textarea id="ry-d" maxlength="110" required placeholder="Una foto que te gustaría que hiciera"></textarea>
+            <p style="margin:10px 0 0"><small>¿No se te ocurre nada? Prueba con una de estas:</small></p>
+            <div class="ry-chips" id="ry-chips"><button type="button">Una foto de alguien a quien quieres, sin que pose</button><button type="button">Un sitio que vaya a desaparecer pronto</button><button type="button">La misma ventana en verano y en invierno</button><button type="button">Algo pequeño que nadie mire</button></div>
+            <label for="ry-f">Tu nombre, si quieres</label>
+            <input id="ry-f" maxlength="24" placeholder="O déjalo en secreto">
+            <input class="ry-trampa" id="ry-web2" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="ry-m" id="ry-e5" role="alert"></p>
+            <button class="ry-b si" type="submit">Dejar mi deseo</button>
+          </form>
+          <p id="ry-lleno" hidden>Su carrete ya está lleno: no caben más deseos.</p>
+        </div>
+        <div id="ry-a2" hidden><h1>Ya está en el carrete</h1><p id="ry-ap"></p></div>
+        <div class="ry-tira"><div class="ry-fr" id="ry-fr2"></div></div>
+        <h2 id="ry-yt">¿Y tú qué quieres fotografiar?</h2>
+        <p id="ry-yp">Escribe tu carta y que te dejen deseos a ti.</p>
+        <a class="ry-b si" id="ry-mia" href="/reyes/">Escribir la mía</a>
+        <button class="ry-b" id="ry-otro" hidden>Dejar otro deseo</button>
+        <p style="margin-top:24px"><button class="ry-l" id="ry-denuncia">Avisar de que esta carta es ofensiva</button></p>
+        <p class="ry-m" id="ry-e6" role="status"></p>
+      </div>
+
+      <div class="ry-caja" id="ry-seis" hidden>
+        <div id="ry-s1"><h1>Hoy se revela</h1><p id="ry-sp"></p>
+          <div class="ry-tira"><div class="ry-fr" id="ry-fr3"></div></div>
+          <button class="ry-b si" id="ry-rev">Revelar mi carrete</button></div>
+        <div id="ry-s2" hidden><h1>Tu hoja de contactos</h1><p>Estos son los deseos que te han dejado. Cuando hagas una de las fotos, márcala.</p>
+          <div class="ry-hoja" id="ry-hoja"></div>
+          <p class="ry-m" id="ry-sn" role="status"></p>
+          <button class="ry-b si" id="ry-hs">Compartir la hoja en stories</button></div>
+        <hr class="ry-sep">
+        <h2>¿Empiezas por una?</h2>
+        <p>En las salidas de Mirar Despacio se camina, se mira y se hacen pocas fotos. Trae uno de tus deseos.</p>
+        <a class="ry-b" href="/salidas/">Ver las próximas salidas</a>
+        <p style="margin-top:24px"><button class="ry-l" id="ry-borrar2">Borrar mi carta</button></p>
+      </div>
+
+      <div class="ry-caja" id="ry-nada" hidden><h1 id="ry-nt">Esta carta ya no está</h1><p id="ry-np">Puede que la hayan borrado o que falte algo en el enlace.</p><a class="ry-b si" href="/reyes/">Escribir la mía</a></div>
+      <div class="ry-caja" id="ry-mod" hidden><h1>Revisar carta</h1><div class="ry-carta" id="ry-mc"></div><p id="ry-me"></p><button class="ry-b si" id="ry-m1">Ocultarla</button><button class="ry-b" id="ry-m0">Dejarla publicada</button></div>
+    </div>
+    <dialog class="ry-d" id="ry-dlg" aria-label="Compartir en stories">
+      <img id="ry-img" alt="Tu imagen para stories" width="1080" height="1920">
+      <ol id="ry-pasos"></ol>
+      <p class="ry-m" id="ry-e7" role="status"></p>
+      <button class="ry-b si" id="ry-va">Copiar enlace y abrir Instagram</button>
+      <button class="ry-b" id="ry-grande">Ver grande para hacer captura</button>
+      <button class="ry-b" id="ry-cerrar">Cerrar</button>
+    </dialog>'''.replace('SVG', REYES_SVG)
+    escribir('/reyes/', pagina('/reyes/', 'Mi carta fotográfica a los Reyes · Mirar Despacio',
+        'Escribe qué quieres fotografiar en 2027, comparte tu carta y deja que tus amigos te llenen el carrete de deseos. Se revela el 6 de enero.',
+        cuerpo, og_img=DOM + '/assets/reyes-compartir.jpg',
+        extra_head=f'''
+  <link rel="stylesheet" href="{g['v']('reyes.css')}">''', extra_pie=f'''
+  <script defer src="{g['v']('reyes.js')}"></script>''').replace('\n  <script defer src="/js/guia.js"></script>', ''))
+
 
 
     cuerpo = '''

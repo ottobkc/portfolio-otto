@@ -47,6 +47,12 @@
   status = 200
   force  = true
 
+# Carta fotográfica a los Reyes: cada carta (/reyes/nombre-ab12/) usa la misma página
+[[redirects]]
+  from   = "/reyes/*"
+  to     = "/reyes/index.html"
+  status = 200
+
 # Calendario para suscribirse (Google/Apple): lo genera una función de ottokols.es
 [[redirects]]
   from   = "/agenda.ics"

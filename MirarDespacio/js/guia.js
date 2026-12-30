@@ -11,7 +11,7 @@
 // - Cualquier elemento [data-guia-form] de la página (p. ej. /guia/) usa el mismo envío.
 (function () {
   var CLAVE = 'md_guia', DIAS = 30, API = '/api/f/guia';
-  var NO = /^\/(socios|cuaderno|acceso|retos|guia|juego|juegos|talleres|salidas|regalo|tienda|tutorias|mirar-despacio-plus)(\/|$)/;
+  var NO = /^\/(reyes|socios|cuaderno|acceso|retos|guia|juego|juegos|talleres|salidas|regalo|tienda|tutorias|mirar-despacio-plus)(\/|$)/;
   var leer = function () { try { return JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { return null; } };
   var guardar = function (v) { try { localStorage.setItem(CLAVE, JSON.stringify(v)); } catch (e) {} };
   var track = function (n) { try { window.umami && window.umami.track(n); } catch (e) {} };
