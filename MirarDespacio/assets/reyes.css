@@ -1,4 +1,5 @@
 /* Carta fotográfica a los Reyes (/reyes/) */
+.ry{overflow-x:clip}
 .ry{--film:#1c1715;--nar:#f0701d;--cera:#d8321f;font-size:1.06rem}
 .ry [hidden]{display:none!important}
 .ry-hero{background:var(--nar);height:clamp(170px,44vw,300px);overflow:hidden}
