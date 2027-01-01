@@ -110,6 +110,8 @@ export function calcular(f) {
 
 // ===================== Datos =====================
 const fechaMov = (m) => m.fechaManual ? m.fechaManual : (m.fecha && m.fecha.toDate ? isoDe(m.fecha.toDate()) : hoyISO());
+// Pagos del modo de prueba de Stripe (los marca el webhook): no son dinero, no cuentan en ninguna cifra
+const esPrueba = (m) => !!m.prueba || /^\[PRUEBA\]/.test(m.concepto || '');
 // Base imponible e IVA de un cobro sin factura (si no los tiene apuntados, con el IVA por defecto)
 function partesCobro(m) {
   if (m.base != null && m.cuotaIva != null) return { base: num(m.base), cuota: num(m.cuotaIva) };
@@ -214,7 +216,7 @@ function conservar(id, html) {
 function cifras(r) {
   const fac = facturas.filter((f) => f.estado !== 'borrador' && enRango(f.fecha, r));
   const facIds = new Set(facturas.map((f) => f.id));
-  const cobSinFac = movimientos.filter((m) => m.tipo !== 'gasto' && !(m.facturaId && facIds.has(m.facturaId)) && enRango(fechaMov(m), r));
+  const cobSinFac = movimientos.filter((m) => m.tipo !== 'gasto' && !esPrueba(m) && !(m.facturaId && facIds.has(m.facturaId)) && enRango(fechaMov(m), r));
   const gas = movimientos.filter((m) => m.tipo === 'gasto' && enRango(fechaMov(m), r));
   let ingBase = 0, ivaRep = 0, ret = 0, gasBase = 0, ivaSop = 0;
   // En recargo de equivalencia (comercio) el IVA cobrado no se ingresa: es ingreso y no va al 303
@@ -751,27 +753,28 @@ function pintarCobros() {
   }
   if (!$('cxPerCobCaja').contains(document.activeElement)) $('cxPerCobCaja').innerHTML = selPeriodo('cxPerCob', perCob, 'cx.pintar()');
   // Pagos hechos en el modo de prueba de Stripe: se pueden borrar de golpe (cobros y plazas de taller)
-  const pruebas = movimientos.filter((m) => m.prueba);
+  const pruebas = movimientos.filter(esPrueba);
   let avisoP = $('cxPruebas');
   if (!avisoP) { avisoP = document.createElement('div'); avisoP.id = 'cxPruebas'; $('cxListaCob').before(avisoP); }
   avisoP.innerHTML = pruebas.length ? `<div class="cx-aviso" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px;">
-    <span>🧪 ${pruebas.length} pago${pruebas.length > 1 ? 's' : ''} del modo de prueba de Stripe (${eur(pruebas.reduce((n, m) => n + num(m.importe), 0))}). Cuentan en el resumen hasta que los borres.</span>
+    <span>🧪 ${pruebas.length} pago${pruebas.length > 1 ? 's' : ''} del modo de prueba de Stripe (${eur(pruebas.reduce((n, m) => n + num(m.importe), 0))}). No cuentan en tus cuentas; bórralos cuando quieras.</span>
     <button class="small danger" onclick="cx.borrarPruebas()">Borrar datos de prueba</button></div>` : '';
   $('cxListaCob').innerHTML = lista.map((m) => {
     const conFac = m.facturaId && facIds.has(m.facturaId);
     return `<div class="cx-fila">
       <div class="cx-fecha">${fechaES(fechaMov(m))}</div>
       <div class="cx-quien"><b>${esc(m.concepto || nombreCat(m.categoria))}</b><div class="person-meta">${esc(nombreCat(m.categoria))} · ${esc(METODOS[m.metodo] || m.metodo || '')}${m.quien || m.nombre || m.email ? ' · ' + esc(m.quien || m.nombre || m.email) : ''}${m.origen === 'auto' ? ' · automático' : ''}</div></div>
-      <div class="cx-tags">${conFac ? `<span class="tag t-plus" style="cursor:pointer" onclick="cx.ver('facturas');cx.abrirFactura('${m.facturaId}')">${esc(m.facturaNumero || 'factura')}</span>` : m.categoria === 'donativo' ? '<span class="tag t-off">donativo</span>' : `<button class="small secondary" onclick="cx.facturaDeCobro('${m.id}')">Hacer factura</button>`}</div>
+      <div class="cx-tags">${conFac ? `<span class="tag t-plus" style="cursor:pointer" onclick="cx.ver('facturas');cx.abrirFactura('${m.facturaId}')">${esc(m.facturaNumero || 'factura')}</span>` : esPrueba(m) ? '<span class="tag t-off">prueba · no cuenta</span>' : m.categoria === 'donativo' ? '<span class="tag t-off">donativo</span>' : `<button class="small secondary" onclick="cx.facturaDeCobro('${m.id}')">Hacer factura</button>`}</div>
       <div class="cx-imp">${eur(m.importe)}</div>
       <div>${m.origen === 'manual' && !conFac ? `<button class="small danger" onclick="cx.borrarMov('${m.id}')" title="Borrar">✕</button>` : ''}</div>
     </div>`;
   }).join('') || '<div class="empty" style="padding:16px;">Sin cobros en este periodo</div>';
-  $('cxTotCob').textContent = lista.length ? `${lista.length} cobros · ${eur(lista.reduce((n, m) => n + num(m.importe), 0))}` : '';
+  const reales = lista.filter((m) => !esPrueba(m));
+  $('cxTotCob').textContent = reales.length ? `${reales.length} cobros · ${eur(reales.reduce((n, m) => n + num(m.importe), 0))}` : '';
 }
 // Borra los cobros marcados como prueba y las plazas de taller que crearon esos pagos
 async function borrarPruebas() {
-  const pruebas = movimientos.filter((m) => m.prueba);
+  const pruebas = movimientos.filter(esPrueba);
   if (!pruebas.length || !confirm(`¿Borrar ${pruebas.length} pagos de prueba y las plazas de taller que crearon? Las personas de prueba se quedan: bórralas desde Personas si quieres.`)) return;
   try {
     let plazas = 0;
@@ -808,6 +811,7 @@ async function borrarMov(id) {
 }
 function facturaDeCobro(id) {
   const m = movimientos.find((x) => x.id === id); if (!m) return;
+  if (esPrueba(m)) return C.aviso('Es un pago de prueba: no se le hace factura', true);
   const iva = m.ivaPct != null ? Number(m.ivaPct) : Number(aj().ivaDefecto);
   const p = m.personId ? C.personas().find((x) => x.id === m.personId) : C.personas().find((x) => m.email && x.email && x.email.toLowerCase() === m.email.toLowerCase());
   nuevaFactura({
@@ -823,7 +827,7 @@ function facturaDeCobro(id) {
 // Los cobros de MD+ son los movimientos de las categorías de MD+ (los apunta Stripe solo, o tú al
 // renovar desde Accesos y MD+ poniendo lo que te ha pagado). Aquí se ven por persona y por periodo.
 const CATS_PLUS = ['mirar-despacio-plus', 'regalo-plus'];
-const esPlus = (m) => m.tipo !== 'gasto' && CATS_PLUS.includes(m.categoria);
+const esPlus = (m) => m.tipo !== 'gasto' && !esPrueba(m) && CATS_PLUS.includes(m.categoria);
 const nombreP = (p) => [p.name, p.apellidos].filter(Boolean).join(' ') || p.email || 'Sin nombre';
 function cobrosDe(p) {
   const em = String(p.email || '').toLowerCase();

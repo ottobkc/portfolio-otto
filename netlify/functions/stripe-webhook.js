@@ -56,6 +56,7 @@ exports.handler = async (event, context) => {
       await fs.collection('ingresos').doc('stripe-' + o.id).set({
         tipo: 'ingreso', fecha: FieldValue.serverTimestamp(), metodo: 'stripe', origen: 'auto', importe, email,
         pagoId: o.id, categoria: 'revisar', concepto: 'Pago de Stripe a revisar (error: ' + String(e.message).slice(0, 100) + ')',
+        ...(ev.livemode === false ? { prueba: true } : {}),
       }, { merge: true }).catch(() => {});
     }
     await T.avisoOtto('⚠️ Aviso de Stripe con error, revísalo', [['Evento', ev.type], ['Email', email || '—'], ['Importe', T.eur(importe)], ['Error', e.message]], email).catch(() => {});
