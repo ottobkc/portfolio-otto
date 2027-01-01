@@ -340,8 +340,7 @@
       <p>El fotómetro tiene delante una escena casi negra con bombillas muy brillantes y no sabe qué es lo importante. Un neón o un escaparate pueden hacer que exponga poco y deje oscuro lo que te interesa; una gran zona negra, que queme las luces.</p>
       <ul class="lista">
         <li><strong>Mide lo que quieres que se vea</strong> (una cara, un escaparate, una fachada iluminada), no la bombilla, y decide qué pasa con el fondo.</li>
-        <li>Si tu cámara tiene compensación, prueba <strong>+1 EV</strong> cuando un fondo muy brillante oscurezca al sujeto.</li>
-        <li>En negativo de color, ante la duda, mejor pasarse que quedarse corto: la película perdona bastante la sobreexposición, pero lo que queda sin luz no se recupera.</li>
+        <li>Si tu cámara tiene compensación, prueba <strong>+1 EV</strong> cuando un fondo muy brillante oscurezca al sujeto, y revisa el resultado.</li>
         <li>En una compacta sin compensación, muévete: que la luz que importa ocupe más encuadre, acércate y no pongas una farola en el centro.</li>
       </ul>
     </section>
@@ -509,11 +508,11 @@
     // ¿Qué cámara tienes?
     (function () {
       var C = {
-        manual: ['Manual', 'Controlas: velocidad, diafragma y el ISO del fotómetro.', 'Abre el diafragma, elige la velocidad según el movimiento y mide con cuidado lo que quieres que se vea. Apunta los ajustes de cada foto: cuando lleguen los escaneos, sabrás qué funcionó.'],
-        apertura: ['Prioridad a la apertura', 'Controlas: el diafragma. La cámara elige la velocidad.', 'Abre el diafragma al máximo y vigila la velocidad que elige: si baja de 1/30 s, apóyate en algo o busca más luz.'],
-        velocidad: ['Prioridad a la velocidad', 'Controlas: la velocidad. La cámara elige el diafragma.', 'Elige una velocidad segura para tu pulso (1/60 s para empezar) y comprueba que el objetivo puede abrir lo suficiente. Si la cámara avisa de falta de luz, busca una escena más iluminada.'],
-        compacta: ['Compacta automática', 'Controlas: normalmente el encuadre y el disparo, quizá el flash o algún modo.', 'Busca luz abundante y uniforme, sujeta firme con los codos pegados y evita sujetos rápidos. Acércate para que la luz que importa llene el encuadre.'],
-        flash: ['Compacta con flash automático', 'Controlas: poco. Puede que no deje apagar el flash.', 'Mira si tiene modo noche o paisaje. Si no, trabaja dentro del alcance del flash con sujetos cerca, sabiendo que el fondo quedará oscuro.']
+        manual: ['Manual', 'Controlas: velocidad, diafragma y el ISO del fotómetro.', 'Abre el diafragma, elige la velocidad según el movimiento y mide con cuidado. Apunta los ajustes para poder comparar cuando lleguen los escaneos.'],
+        apertura: ['Prioridad a la apertura', 'Controlas: el diafragma. La cámara elige la velocidad.', 'Abre el diafragma y vigila la velocidad que elige: comprueba que no sea demasiado lenta. A pulso, 1/60 s es un punto de partida más seguro que 1/15 s.'],
+        velocidad: ['Prioridad a la velocidad', 'Controlas: la velocidad. La cámara elige el diafragma.', 'Elige una velocidad adecuada para el movimiento y comprueba que el objetivo puede abrir lo suficiente. Si la luz no llega, puede que no consiga una exposición correcta: busca una escena más iluminada.'],
+        compacta: ['Compacta automática', 'Controlas: normalmente el encuadre y el disparo, quizá el flash o algún modo.', 'Busca luz abundante, sujeta firme y evita sujetos rápidos. Acércate para que la luz que importa ocupe más parte del encuadre.'],
+        flash: ['Compacta con flash automático', 'Controlas: poco. Puede que no deje apagar el flash.', 'Mira si tiene modo noche, paisaje o flash apagado. Si no, trabaja dentro del alcance del flash, sabiendo que el fondo puede quedar oscuro.']
       };
       var res = document.getElementById('cam-res'), bs = document.querySelectorAll('.camaras button');
       bs.forEach(function (b) {
