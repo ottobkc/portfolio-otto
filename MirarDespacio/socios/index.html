@@ -697,6 +697,7 @@
     var MANUALES = [
       { id: 'atardecer', titulo: 'Callejera al atardecer', icono: '☼', texto: 'Leer la luz que baja, medir cuando cambia cada minuto, siluetas y la hora azul.' },
       { id: 'nocturna', titulo: 'Callejera nocturna', icono: '✦', texto: 'Las luces de la ciudad, ISO alto sin miedo, escaparates, reflejos y movimiento.' },
+      { id: 'nocturna-analogica', titulo: 'Nocturna en analógico', icono: '◐', texto: 'Las luces de Navidad en carrete ISO 800: tu cámara, la medición, el flash y tus fotos reveladas.', tag: 'Manual del taller · tus fotos del carrete' },
       { id: 'composicion', titulo: 'Composición en la calle', icono: '⊞', texto: 'Encuadre, líneas, capas, vacío y romper reglas a propósito. Vale con el móvil.' },
       { id: 'iniciacion', titulo: 'Primeros pasos', icono: '◎', texto: 'Los botones que importan y el triángulo de exposición, con simulador.' },
     ];
@@ -709,7 +710,7 @@
       if (admin) document.getElementById('bManualesDesc').textContent = 'Como admin ves todos';
       document.getElementById('listaManuales').innerHTML = mios.map(function (m) {
         return '<a href="/manuales/' + m.id + '/" class="tool-card"><div class="tool-icon">' + m.icono + '</div><div class="resource-body">' +
-          '<h3>' + m.titulo + '</h3><p>' + m.texto + '</p><span class="tool-tag">Manual del taller · retos para casa</span></div><span class="launch-arrow">→</span></a>';
+          '<h3>' + m.titulo + '</h3><p>' + m.texto + '</p><span class="tool-tag">' + (m.tag || 'Manual del taller · retos para casa') + '</span></div><span class="launch-arrow">→</span></a>';
       }).join('');
       bloque.hidden = false;
     }
