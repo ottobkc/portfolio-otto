@@ -21,7 +21,8 @@ const MANUALES = {
     durante: ['f/2 contra f/11', 'Congela y mueve', 'Tres de la misma', 'Sol y sombra', 'Cinco sin caras'],
     despues: ['Tres diafragmas', 'Congelado o movido', 'Media hora sin automático'] },
   'nocturna-analogica': { titulo: 'Nocturna en analógico', listo: true,
-    despues: [] }, // sin retos para casa: las fotos son de carrete y llegan reveladas
+    // sin retos para casa: cuando llegan los escaneos, cada uno sube sus 4 mejores y sus 2 peores fotos del carrete
+    despues: ['Tu mejor foto', 'Otra buena (2)', 'Otra buena (3)', 'Otra buena (4)', 'Una que no salió', 'Otra que no salió'] },
   composicion: { titulo: 'Composición en la calle', listo: true,
     durante: ['Cinco encuadres, un sitio', 'Sigue la línea', 'Tres capas', 'Espacio negativo', 'La correcta y la otra'],
     despues: ['Un sitio, cinco encuadres', 'Tres capas', 'Rompe una regla'] },

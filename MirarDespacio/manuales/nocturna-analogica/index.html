@@ -141,6 +141,52 @@
     .portada { background: linear-gradient(180deg, #2b4a6f 0%, #1b2233 45%, #0e0f15 100%); }
     .portada::after { background: repeating-linear-gradient(90deg, rgba(232,130,26,0) 0 38px, rgba(232,130,26,.35) 38px 40px, rgba(232,52,122,0) 40px 77px, rgba(232,52,122,.3) 77px 79px); }
     .portada h1 em { color: #f2c27a; }
+
+    /* Guía de edición */
+    .ed-pasos { counter-reset: paso; list-style: none; padding: 0; margin: 18px 0; }
+    .ed-pasos li { counter-increment: paso; position: relative; padding: 0 0 12px 46px; }
+    .ed-pasos li::before { content: counter(paso); position: absolute; left: 0; top: -4px; font: 300 30px/1 var(--serif); color: var(--naranja); }
+    .ed-programa { display: inline-block; font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; background: var(--tinta); color: var(--papel); padding: 6px 10px; border-radius: 999px; margin: 28px 0 0; }
+    .ed-programa.movil { background: var(--papel-2); color: var(--tinta); border: 1px solid var(--linea); }
+    .ed-tabla { width: 100%; border-collapse: collapse; margin: 14px 0 8px; font-size: 15px; }
+    .ed-tabla th { text-align: left; font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); padding: 8px 8px 8px 0; border-bottom: 1.5px solid var(--tinta); }
+    .ed-tabla td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+    .ed-tabla td:first-child { font-weight: 600; white-space: nowrap; }
+    .ed-tabla td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 560px) {
+      .ed-tabla thead { display: none; }
+      .ed-tabla tr { display: block; border-bottom: 1px solid var(--linea); padding: 10px 0; }
+      .ed-tabla td { display: block; border: 0; padding: 2px 0; white-space: normal !important; }
+      .ed-tabla td:nth-child(2) { color: var(--rosa); font-weight: 600; }
+    }
+    .ed-ajuste { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; border: 1px solid var(--linea); background: #fff; border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+    .ed-ajuste h3 { margin: 0; font-size: 19px; }
+    .ed-ajuste p { grid-column: 1; margin: 0; font-size: 15px; color: var(--gris); }
+    .ed-ajuste a { grid-column: 2; grid-row: 1 / span 2; text-decoration: none; font: 600 14px/1 var(--sans); background: var(--tinta); color: var(--papel); padding: 12px 16px; border-radius: 999px; white-space: nowrap; }
+    @media (max-width: 560px) { .ed-ajuste { grid-template-columns: 1fr; } .ed-ajuste a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; } }
+    .ed-zip { margin: 4px 0 0; font-size: 15px; color: var(--gris); }
+    .ed-zip a { font-weight: 600; color: var(--tinta); }
+    details.ed-instalar { background: var(--papel-2); border-radius: 14px; padding: 14px 18px; margin: 16px 0; }
+    details.ed-instalar summary { cursor: pointer; font-weight: 600; }
+    details.ed-instalar p:last-child { margin-bottom: 0; }
+
+    /* Qué cámara tienes */
+    .camaras { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+    .camaras button { font: 500 15px/1 var(--sans); padding: 10px 14px; border: 1.5px solid var(--tinta); background: #fff; color: var(--tinta); border-radius: 999px; cursor: pointer; }
+    .camaras button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+    .cam-res { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 18px 20px; margin: 0 0 18px; }
+    .cam-res h3 { margin: 0 0 6px; }
+    .cam-res p:last-child { margin-bottom: 0; }
+    .cam-res .que { font: 600 20px/1.2 var(--mano); color: var(--rosa); margin: 0 0 8px; }
+    /* Lista para antes de salir */
+    .check { list-style: none; padding: 0; margin: 16px 0; }
+    .check li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+    .check input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--rosa); }
+    .check li.hecho span { opacity: .55; text-decoration: line-through; }
+    /* Las mejores y las peores */
+    .carrete-fotos { display: grid; gap: 0; }
+    .reto-casa.peor { border-style: dashed; }
+    .reto-casa.peor .num { color: var(--azul); }
   </style>
   <link rel="manifest" href="/app.webmanifest">
   <meta name="theme-color" content="#17191c">
@@ -156,7 +202,7 @@
       <a href="/socios/" class="logo-md" title="Mirar Despacio+"><img src="/assets/logo-md-blanco.png" alt="Mirar Despacio" width="150" height="50"></a>
       <div class="marca">Manual del taller</div>
       <h1>La noche,<br><em>en carrete</em></h1>
-      <p class="sub">Las luces de Navidad de Madrid, con película y sin red.</p>
+      <p class="sub">Las luces de Navidad de Madrid, con película ISO 800 y sin ver nada hasta el revelado.</p>
       <span class="nota">con Beatriz Tamarit y Otto</span>
     </div>
   </header>
@@ -164,9 +210,18 @@
   <nav class="indice" aria-label="Índice">
     <ul>
       <li><a href="#antes">Antes</a></li>
+      <li><a href="#iso">ISO 800</a></li>
+      <li><a href="#exposicion">Exposición</a></li>
+      <li><a href="#camara">Tu cámara</a></li>
+      <li><a href="#flash">Flash</a></li>
       <li><a href="#medir">Medir la luz</a></li>
-      <li><a href="#carrete">El carrete</a></li>
-      <li><a href="#despues">Después</a></li>
+      <li><a href="#pulso">Enfoque y pulso</a></li>
+      <li><a href="#largas">Largas exposiciones</a></li>
+      <li><a href="#ejercicios">Ejercicios</a></li>
+      <li><a href="#errores">Errores</a></li>
+      <li><a href="#lista">Antes de salir</a></li>
+      <li><a href="#edicion">Edición</a></li>
+      <li><a href="#fotos">Tus fotos</a></li>
     </ul>
   </nav>
 
@@ -174,53 +229,252 @@
 
     <section id="antes">
       <p class="antetitulo">Antes de salir</p>
-      <h2>Lo que vamos a <em>hacer.</em></h2>
-      <p class="entradilla">Empezamos con una introducción corta a la exposición nocturna y a cómo se comporta la película con poca luz. Salimos a fotografiar las luces de Navidad de Madrid con ejercicios y propuestas creativas, y por el camino resolvemos dudas y revisamos los ajustes de cada cámara.</p>
+      <h2>Lo que vamos <em>a hacer.</em></h2>
+      <p class="entradilla">Empezamos a cubierto, con algo caliente, y una introducción corta a cómo se comporta la película con poca luz. Después salimos a fotografiar las luces de Navidad de Madrid con ejercicios, y por el camino revisamos los ajustes de cada cámara.</p>
       <p>No buscamos fotos técnicamente perfectas, sino aprender a mirar la noche y ver todo lo que la analógica puede hacer con ella.</p>
-
       <h3>Qué traer</h3>
       <ul class="lista">
-        <li><strong>Tu cámara analógica de 35 mm</strong>, mejor con control manual de velocidad y apertura. Si no sabes si la tuya lo tiene, escríbeme antes y lo miramos.</li>
-        <li><strong>Un fotómetro, si lo tienes.</strong> Si no, la app Lghtmtr en el móvil. Yo llevo uno de mano, así que no te quedas sin medir.</li>
-        <li><strong>Ropa de abrigo y ganas de experimentar.</strong> Vamos a estar mucho rato en la calle, quietos esperando la foto.</li>
-        <li><strong>El carrete va incluido</strong> (ISO 800, uno por persona), y también su revelado y escaneado.</li>
+        <li><strong>Cámara:</strong> si tienes una analógica de 35 mm, tráela. Si no, no pasa nada: La Peliculera nos presta cámaras para el taller.</li>
+        <li><strong>El carrete va incluido</strong> (ISO 800, uno por persona), y también su revelado y escaneado, que hace La Peliculera.</li>
+        <li><strong>Un fotómetro, si lo tienes.</strong> Si no, la app Lghtmtr en el móvil.</li>
+        <li><strong>Ropa de abrigo.</strong> Vamos a pasar rato en la calle, quietos esperando la foto.</li>
       </ul>
-      <p class="aparte">Nada de flash: mata las luces, que es lo que venimos a fotografiar. Con gente alrededor, la mochila por delante y la correa puesta.</p>
+      <p class="aparte">Con gente alrededor, la mochila por delante y la correa de la cámara puesta.</p>
+
+      <div class="luz" id="calculadora">
+        <label>¿Cuándo se hace de noche el día <input type="date" id="dia"> en <select id="ciudad" aria-label="Ciudad"></select></label>
+        <div class="franja">
+          <div><span>Hora dorada desde</span><b id="h-dorada">—</b></div>
+          <div><span>Puesta de sol</span><b id="h-puesta">—</b></div>
+          <div><span>Hora azul desde</span><b id="h-azul">—</b></div>
+          <div><span>Ya es de noche</span><b id="h-noche">—</b></div>
+        </div>
+        <p class="falta" id="falta"></p>
+        <small id="luz-nota"></small>
+        <small>Si repites solo otro día: en la hora azul todavía hay color en el cielo y las luces ya están encendidas.</small>
+      </div>
+    </section>
+
+    <section id="iso">
+      <p class="antetitulo">La película</p>
+      <h2>Qué significa disparar <em>con ISO 800.</em></h2>
+      <p class="entradilla">La noche exige trabajar con la luz que hay: farolas, escaparates, neones, ventanas, coches. Una película ISO 800 te da más margen, pero no convierte la oscuridad en luz.</p>
+      <p>El ISO indica la sensibilidad de la película. Una ISO 800 es <strong>tres pasos más sensible que una ISO 100</strong> y dos más que una ISO 200: puedes usar velocidades algo más rápidas, diafragmas más cerrados o fotografiar escenas con menos luz. Aun así, una calle con farolas no es un parque oscuro.</p>
+      <h3>Qué puedes esperar</h3>
+      <ul class="lista">
+        <li>Más posibilidades de disparar a pulso en calles iluminadas.</li>
+        <li>Más margen para gente en movimiento, aunque no garantiza congelarla.</li>
+        <li>Grano más visible que en una película lenta. De noche es parte del encanto: no intentes quitarlo.</li>
+        <li>Colores que cambian con cada luz: las bombillas cálidas tiran a naranja; neones y farolas, a verdes y azules. Y las luces fuertes dejan un halo, que en las luces de Navidad queda muy bien.</li>
+      </ul>
+      <p class="aparte azul"><strong>ISO 800 no es visión nocturna.</strong> La película sigue necesitando luz. Y tienes pocas fotos: piensa antes de apretar.</p>
+    </section>
+
+    <section id="exposicion">
+      <p class="antetitulo">La parte técnica</p>
+      <h2>Los tres controles <em>de la exposición.</em></h2>
+      <p>La exposición depende de la relación entre el diafragma, la velocidad y la sensibilidad. En una cámara manual los equilibras tú; en una compacta automática decide la cámara.</p>
+      <h3>Diafragma (f/)</h3>
+      <p>Controla cuánta luz entra. Un número pequeño, como f/2.8, es una abertura grande y deja entrar más luz; uno alto, como f/8, deja entrar menos. De noche suele interesar abrir todo lo que permita el objetivo.</p>
+      <h3>Velocidad de obturación</h3>
+      <p>Es el tiempo que la película recibe luz. 1/125 s es breve; 1/15 s, larga. Cuanto más lenta, más luz, pero también más riesgo de que la foto salga movida, por tu pulso o porque el sujeto se mueve.</p>
+      <h3>Sensibilidad</h3>
+      <p>La pone el carrete. En cámaras con lectura DX, comprueba que reconoce el ISO 800. En algunas manuales eliges el ISO en el fotómetro, pero eso solo cambia la medición, no la sensibilidad real de la película.</p>
+    </section>
+
+    <section id="camara">
+      <p class="antetitulo">Según lo que tengas en la mano</p>
+      <h2>¿Qué cámara <em>tienes?</em></h2>
+      <p>Pulsa la tuya y te dice qué puedes controlar y cómo plantear la noche.</p>
+      <div class="camaras" role="group" aria-label="Tipo de cámara">
+        <button type="button" data-cam="manual" aria-pressed="false">Manual</button>
+        <button type="button" data-cam="apertura" aria-pressed="false">Prioridad a la apertura (A/Av)</button>
+        <button type="button" data-cam="velocidad" aria-pressed="false">Prioridad a la velocidad (S/Tv)</button>
+        <button type="button" data-cam="compacta" aria-pressed="false">Compacta automática</button>
+        <button type="button" data-cam="flash" aria-pressed="false">Compacta con flash automático</button>
+      </div>
+      <div class="cam-res" id="cam-res" hidden></div>
+
+      <h3>Si puedes elegir velocidad y diafragma</h3>
+      <p>No hay una combinación universal. Estos son puntos de partida, no recetas:</p>
+      <table class="ajustes">
+        <thead><tr><th>Situación</th><th>Para empezar</th><th>Qué vigilar</th></tr></thead>
+        <tbody>
+          <tr><td>Calle bien iluminada</td><td data-t="Para empezar">1/60 s · f/2–f/2.8</td><td data-t="Qué vigilar">Gente quieta o con movimiento moderado.</td></tr>
+          <tr><td>Escaparate o neón</td><td data-t="Para empezar">1/30–1/60 s · f/2–f/2.8</td><td data-t="Qué vigilar">Las luces brillantes pueden engañar al fotómetro.</td></tr>
+          <tr><td>Persona en zona iluminada</td><td data-t="Para empezar">1/125 s si hay luz; abre el diafragma</td><td data-t="Qué vigilar">Para que no salga movida.</td></tr>
+          <tr><td>Interior con luz tenue</td><td data-t="Para empezar">1/15–1/30 s · diafragma abierto</td><td data-t="Qué vigilar">Apoya la cámara, y que el sujeto se quede quieto.</td></tr>
+          <tr><td>Escena muy oscura</td><td data-t="Para empezar">Trípode y exposición más larga</td><td data-t="Qué vigilar">Puede necesitar segundos: mira <a href="#largas">reciprocidad</a>.</td></tr>
+        </tbody>
+      </table>
+      <p>A pulso, 1/60 s es un punto de partida más seguro que 1/15 s, pero no una garantía: influyen la focal, tu postura y lo estable que estés. Con objetivos largos, velocidades más rápidas.</p>
+      <p>En <strong>prioridad a la apertura</strong>, abre el diafragma y vigila que la cámara no elija una velocidad demasiado lenta. En <strong>prioridad a la velocidad</strong>, elige una velocidad adecuada al movimiento; si no hay luz suficiente, puede que no consiga exponer bien.</p>
+
+      <h3>Si es una compacta automática</h3>
+      <p>Muchas compactas sencillas no dejan elegir nada: miden la luz y deciden solas. La estrategia no es forzar controles que no existen, sino <strong>buscar escenas que la cámara pueda resolver</strong>.</p>
+      <ul class="lista">
+        <li>Mira si tiene flash automático, forzado o modo noche, y si reconoce el ISO 800 (código DX).</li>
+        <li>Sujétala firme, con los codos pegados, y aprieta sin brusquedad.</li>
+        <li>Busca luz abundante y uniforme: escaparates, marquesinas, entradas iluminadas, calles comerciales.</li>
+        <li>Acércate al motivo si quieres que destaque, sabiendo que la cámara puede elegir una velocidad lenta.</li>
+      </ul>
+      <p><strong>Suelen funcionar:</strong> retratos cerca de una fuente de luz (bajo una farola o junto a un escaparate, sin la luz detrás), detalles iluminados como carteles, reflejos o neones, calles con luces repartidas y siluetas a propósito.</p>
+      <p><strong>Mejor evitar:</strong> rincones casi oscuros esperando que el ISO 800 lo arregle, sujetos rápidos con poca luz, apuntar directamente a una farola y confiar en que el flash ilumine fondos lejanos.</p>
+    </section>
+
+    <section id="flash">
+      <p class="antetitulo">Con o sin</p>
+      <h2>El flash: <em>cuándo usarlo.</em></h2>
+      <p>El flash integrado sirve para retratos cercanos, pero cambia la foto: ilumina lo que está cerca, deja el fondo oscuro y puede dar sombras duras y reflejos.</p>
+      <ul class="lista">
+        <li><strong>Retrato cercano:</strong> el sujeto dentro del alcance que indique el fabricante.</li>
+        <li><strong>Sin flash:</strong> conservas el color y el ambiente de las luces. Necesitas suficiente luz y una cámara capaz de exponerla.</li>
+        <li><strong>Flash de relleno:</strong> si la cámara lo permite, ilumina la cara y mantiene parte de la luz ambiente.</li>
+      </ul>
+      <p class="aparte">Con las luces de Navidad, casi siempre mejor sin flash: son lo que venimos a fotografiar. Si tu compacta no deja apagarlo, busca un modo paisaje o noche, o trabaja dentro de su alcance.</p>
     </section>
 
     <section id="medir">
-      <p class="antetitulo">La parte técnica</p>
-      <h2>Medir la luz <em>de noche.</em></h2>
-      <p>De noche, el fotómetro se lía: tiene delante una escena casi negra con bombillas muy brillantes, y no sabe qué es lo importante.</p>
+      <p class="antetitulo">El fotómetro</p>
+      <h2>Por qué la noche <em>engaña.</em></h2>
+      <p>El fotómetro tiene delante una escena casi negra con bombillas muy brillantes y no sabe qué es lo importante. Un neón o un escaparate pueden hacer que exponga poco y deje oscuro lo que te interesa; una gran zona negra, que queme las luces.</p>
       <ul class="lista">
-        <li><strong>Mide lo que quieres que se vea</strong>, no la bombilla. Apunta a la zona de luz media (una cara iluminada, un escaparate, una fachada) y no al foco.</li>
-        <li><strong>En negativo de color, mejor pasarse que quedarse corto.</strong> La película perdona bastante la sobreexposición, pero lo que queda sin luz en el negativo no se recupera. Ante la duda, dale un punto más de luz.</li>
-        <li><strong>A mano alzada</strong>, una velocidad de 1/30 con un objetivo de 50 mm suele ser el límite razonable. Por debajo, apoya la cámara en algo.</li>
-        <li><strong>Exposiciones largas:</strong> a partir de un segundo la película pierde sensibilidad y necesita algo más de tiempo del que marca el fotómetro. Lo probamos en el taller.</li>
-      </ul>
-      <p class="aparte">En la zona de socios de Mirar Despacio+ tienes la calculadora de exposición nocturna en analógico: le dices lo que marca tu fotómetro y te da las combinaciones posibles. Entras desde <a href="/socios/">mirardespacio.es/socios</a>.</p>
-    </section>
-
-    <section id="carrete">
-      <p class="antetitulo">La película</p>
-      <h2>Un carrete de <em>ISO 800.</em></h2>
-      <p>Es una película rápida, pensada justo para esto: tiene sensibilidad de sobra para la noche sin necesitar trípode.</p>
-      <ul class="lista">
-        <li><strong>El grano</strong> se nota más que en una película lenta, y de noche es parte del encanto. No lo trates de arreglar.</li>
-        <li><strong>Los colores</strong> cambian con cada luz: las bombillas cálidas tiran a naranja o rojo, los neones y las farolas, a verdes y azules. Puede salir algo distinto de lo que viste, y no pasa nada.</li>
-        <li><strong>Las luces fuertes</strong> dejan un halo alrededor. En las luces de Navidad queda muy bien.</li>
-        <li><strong>Pocas fotos, y no ves nada hasta el revelado.</strong> Cada disparo cuenta: piensa antes de apretar.</li>
+        <li><strong>Mide lo que quieres que se vea</strong> (una cara, un escaparate, una fachada iluminada), no la bombilla, y decide qué pasa con el fondo.</li>
+        <li>Si tu cámara tiene compensación, prueba <strong>+1 EV</strong> cuando un fondo muy brillante oscurezca al sujeto.</li>
+        <li>En negativo de color, ante la duda, mejor pasarse que quedarse corto: la película perdona bastante la sobreexposición, pero lo que queda sin luz no se recupera.</li>
+        <li>En una compacta sin compensación, muévete: que la luz que importa ocupe más encuadre, acércate y no pongas una farola en el centro.</li>
       </ul>
     </section>
 
-    <section id="despues">
+    <section id="pulso">
+      <p class="antetitulo">Nitidez</p>
+      <h2>Enfoque <em>y pulso.</em></h2>
+      <p>De noche cuesta enfocar porque hay menos contraste. Con autofocus, apunta a un borde contrastado a la misma distancia que el sujeto, nunca a una zona negra. Con enfoque manual, calcula la distancia o usa la escala con cuidado.</p>
+      <p><strong>Para no mover la cámara:</strong> pies algo separados, codos pegados al cuerpo, las dos manos y dispara al final de una exhalación suave. Si hay una pared, una columna o una barandilla, apóyate.</p>
+      <p class="aparte azul">Hay dos movimientos distintos: el de la cámara y el del sujeto. Un trípode arregla el primero, pero no congela a una persona que se mueve durante una exposición larga.</p>
+    </section>
+
+    <section id="largas">
+      <p class="antetitulo">Cuando el tiempo se alarga</p>
+      <h2>Largas exposiciones <em>y reciprocidad.</em></h2>
+      <p>Con exposiciones muy largas, la película deja de responder en proporción al tiempo: es el <strong>fallo de reciprocidad</strong>. Puede necesitar más tiempo del que marca el fotómetro y cambiar algo los colores.</p>
+      <p>No todas las ISO 800 se comportan igual: mira la ficha técnica de la película por si publica una tabla de compensación. Si tu cámara es automática y no permite exposiciones largas, busca escenas con más luz.</p>
+      <p class="aparte">No pases sin más una medición de 1/30 s a varios segundos. Si haces largas, apunta los ajustes y prueba variaciones.</p>
+    </section>
+
+    <section id="ejercicios">
+      <p class="antetitulo">En la calle</p>
+      <h2>Una escena, <em>distintas decisiones.</em></h2>
+      <p>Elige una calle con escaparates o farolas. Antes de disparar, mira qué zonas tienen luz y qué quieres que sea lo importante. Márcalos cuando los hagas (se queda guardado en este móvil).</p>
+      <div class="ejercicio" data-ej="1">
+        <input type="checkbox" aria-label="Hecho">
+        <span class="cuando">cámara manual</span>
+        <h3>Ambiente, nitidez y un paso más</h3>
+        <p>Haz una foto priorizando el ambiente, otra priorizando la nitidez del sujeto y, si puedes, una tercera algo más clara u oscura. Apunta velocidad, diafragma y distancia.</p>
+      </div>
+      <div class="ejercicio" data-ej="2">
+        <input type="checkbox" aria-label="Hecho">
+        <span class="cuando">compacta</span>
+        <h3>De lejos y de cerca</h3>
+        <p>Una toma desde una posición general y otra acercándote al motivo iluminado. Luego compara cómo cambia la exposición cuando la luz principal ocupa más encuadre.</p>
+      </div>
+      <div class="ejercicio" data-ej="3">
+        <input type="checkbox" aria-label="Hecho">
+        <span class="cuando">con flash</span>
+        <h3>Con y sin</h3>
+        <p>Un sujeto cercano con flash y después sin flash, si la cámara lo permite. Fíjate en la diferencia entre el sujeto y el fondo.</p>
+      </div>
+      <p class="mano">No juzgues nada por el visor: hasta el revelado no sabes lo que tienes.</p>
+    </section>
+
+    <section id="errores">
+      <p class="antetitulo">Para no repetirlos</p>
+      <h2>Errores <em>frecuentes.</em></h2>
+      <dl class="errores">
+        <dt>Confundir ISO 800 con visión nocturna</dt><dd>La película sigue necesitando luz.</dd>
+        <dt>Una velocidad demasiado lenta a pulso</dt><dd>La foto sale movida aunque la exposición sea correcta.</dd>
+        <dt>Olvidar que el sujeto también se mueve</dt><dd>Una persona puede salir movida aunque la cámara esté apoyada.</dd>
+        <dt>Confiar demasiado en el flash</dt><dd>Tiene poco alcance y cambia la atmósfera.</dd>
+        <dt>No comprobar el DX</dt><dd>La cámara podría no leer el ISO que esperas.</dd>
+        <dt>Esperar lo mismo de todas las cámaras</dt><dd>Cada modelo mide, enfoca y automatiza a su manera.</dd>
+      </dl>
+    </section>
+
+    <section id="lista">
+      <p class="antetitulo">Cinco minutos antes</p>
+      <h2>Antes <em>de salir.</em></h2>
+      <ul class="check" id="check">
+        <li><input type="checkbox" id="c1"><span><label for="c1">El carrete es ISO 800 y la cámara lo reconoce, si usa DX.</label></span></li>
+        <li><input type="checkbox" id="c2"><span><label for="c2">Batería, flash y disparador funcionan.</label></span></li>
+        <li><input type="checkbox" id="c3"><span><label for="c3">Sé si puedo desactivar el flash automático.</label></span></li>
+        <li><input type="checkbox" id="c4"><span><label for="c4">Llevo la correa puesta y, si hace falta, algo donde apoyarme.</label></span></li>
+        <li><input type="checkbox" id="c5"><span><label for="c5">He mirado dónde está la luz y dónde pondría al sujeto.</label></span></li>
+        <li><input type="checkbox" id="c6"><span><label for="c6">Si mi cámara es manual, voy apuntando los ajustes.</label></span></li>
+      </ul>
+      <p class="aparte azul">La mejor estrategia: con controles manuales, decide qué priorizas (ambiente, nitidez o movimiento) y ajusta. Con una compacta, encuentra una escena con luz suficiente, compón con intención y estabiliza la cámara.</p>
+    </section>
+
+    <section id="edicion">
+      <p class="antetitulo">Cuando lleguen los escaneos</p>
+      <h2>Editar un carrete <em>sin que deje de parecerlo.</em></h2>
+      <p class="entradilla">Un escaneo ya viene con su color y su grano. La tentación es «arreglarlo» hasta que parezca digital, y entonces pierde justo lo que tenía.</p>
+      <p class="aparte"><strong>Ningún número de esta guía es una receta.</strong> Son orientaciones para saber hacia dónde mover cada control. Cada foto pide lo suyo: compara cada poco con el antes (en Lightroom, tecla \; en el móvil, deja el dedo pulsado sobre la foto).</p>
+      <h3>En qué orden</h3>
+      <ol class="ed-pasos">
+        <li><strong>Mira todo el carrete antes de tocar nada.</strong> Elige las que funcionan.</li>
+        <li><strong>Limpia el polvo:</strong> las motas blancas del escaneo, con el pincel corrector.</li>
+        <li><strong>Endereza y recorta</strong> si hace falta.</li>
+        <li><strong>La luz y después el color.</strong></li>
+        <li><strong>Para.</strong> Vuelve a mirarla al día siguiente.</li>
+      </ol>
+      <span class="ed-programa">Lightroom o Camera Raw</span>
+      <h3>Paso a paso</h3>
+      <table class="ed-tabla">
+        <thead><tr><th>Control</th><th>Orientación</th><th>Para qué</th></tr></thead>
+        <tbody>
+          <tr><td>Temperatura y matiz</td><td>poco</td><td>Si todo el carrete tira a un color que no viste (muy verde o muy magenta), corrígelo un poco. El tono cálido de las bombillas déjalo: es la noche.</td></tr>
+          <tr><td>Exposición</td><td>−0,3 a +0,3</td><td>Solo si la foto entera está claramente oscura o clara. La noche es oscura.</td></tr>
+          <tr><td>Altas luces</td><td>−20 a −50</td><td>Devuelve algo de color a letreros y escaparates.</td></tr>
+          <tr><td>Sombras</td><td>0 a +15</td><td>Subirlas mucho en un escaneo saca grano grueso y colores raros en las zonas negras.</td></tr>
+          <tr><td>Negros</td><td>−5 a −15</td><td>Que lo negro sea negro y no gris lechoso.</td></tr>
+          <tr><td>Contraste</td><td>0 a +10</td><td>Poco: la película ya tiene el suyo.</td></tr>
+          <tr><td>Reducción de ruido</td><td>0</td><td>El grano es de la película, no ruido. Si lo quitas, la foto se vuelve de plástico.</td></tr>
+          <tr><td>Enfoque</td><td>bajo, con máscara</td><td>Cantidad 20–30 y máscara alta, para no marcar el grano en las zonas lisas.</td></tr>
+        </tbody>
+      </table>
+      <span class="ed-programa movil">En el móvil, con Snapseed</span>
+      <ol class="ed-pasos">
+        <li><strong>Curación:</strong> toca encima de las motas de polvo para borrarlas.</li>
+        <li><strong>Ajustar imagen:</strong> Luces −20 a −40, Sombras 0 a +10, Contraste 0 a +10. Ambiente casi a 0.</li>
+        <li><strong>Balance de blancos:</strong> solo si la foto tiene un color que no viste.</li>
+        <li><strong>Detalles:</strong> Estructura y Nitidez casi a 0. El grano se queda.</li>
+        <li>Exportar → Guardar una copia.</li>
+      </ol>
+    </section>
+
+    <section id="fotos">
       <p class="antetitulo">Después del taller</p>
       <h2>Tus fotos <em>llegan después.</em></h2>
-      <ul class="lista">
-        <li>Al terminar dejamos los carretes para revelar y escanear.</li>
-        <li>Te llegan las fotos escaneadas por correo cuando estén listas.</li>
-        <li>Si tienes dudas con alguna, escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</li>
-      </ul>
+      <p class="entradilla">Al terminar dejamos los carretes a La Peliculera, que los revela y los escanea. Cuando estén, te llegan por correo y quedamos online para verlas juntos y comentarlas.</p>
+      <div class="enviar">
+        <h3>Sube tus 4 mejores y tus 2 peores</h3>
+        <ul>
+          <li>Cuando tengas los escaneos, sube aquí <strong>las 4 fotos del carrete que más te gusten</strong> y <strong>las 2 que peor te hayan salido</strong>. Una por hueco; mientras no la haya comentado, puedes cambiarla.</li>
+          <li>Las peores no son para sacarte los colores: de una foto fallida se aprende más que de una buena. Casi siempre se ve enseguida si fue la luz, el pulso o la medición.</li>
+          <li>En el texto, cuéntame con qué cámara la hiciste, qué buscabas y, si la cámara es manual, los ajustes que apuntaste.</li>
+          <li>Las comentamos en el visionado online y también te dejo un comentario aquí, debajo de cada foto. Te aviso por email.</li>
+        </ul>
+        <small>Si quieres, al subir una de las buenas puedes dejar que salga en el muro de Mirar Despacio. Tú decides.</small>
+      </div>
+      <div class="carrete-fotos">
+        <div class="reto-casa ej-despues" data-n="1"><span class="num">1</span><h3>Tu mejor foto</h3><p>La que enseñarías primero.</p><div class="ej-zona"></div></div>
+        <div class="reto-casa ej-despues" data-n="2"><span class="num">2</span><h3>Otra buena</h3><div class="ej-zona"></div></div>
+        <div class="reto-casa ej-despues" data-n="3"><span class="num">3</span><h3>Otra buena</h3><div class="ej-zona"></div></div>
+        <div class="reto-casa ej-despues" data-n="4"><span class="num">4</span><h3>Otra buena</h3><div class="ej-zona"></div></div>
+        <div class="reto-casa ej-despues peor" data-n="5"><span class="num">5</span><h3>Una que no salió</h3><p>Movida, oscura, quemada… La que más rabia te dio.</p><div class="ej-zona"></div></div>
+        <div class="reto-casa ej-despues peor" data-n="6"><span class="num">6</span><h3>Otra que no salió</h3><div class="ej-zona"></div></div>
+      </div>
+      <p>Si tienes dudas con alguna, escríbeme a <a href="mailto:info@mirardespacio.es">info@mirardespacio.es</a>.</p>
     </section>
 
   </main>
@@ -228,11 +482,56 @@
   <footer>
     <div class="envoltura">
       <p class="mano">la noche también se revela</p>
-      <p>Manual del taller Nocturna en analógico · Mirar Despacio · Otto Kols. Solo para quien ha hecho el taller: por favor, no lo compartas.</p>
+      <p>Manual del taller Nocturna en analógico · Mirar Despacio · Parte teórica de Beatriz Tamarit. Cámaras, carretes y revelado: La Peliculera. Solo para quien ha hecho el taller: por favor, no lo compartas.</p>
+      <p><small>Los valores de exposición son orientativos. Consulta el manual de tu cámara y la ficha técnica del carrete: el resultado depende del objetivo, del fotómetro, de la luz, del revelado y del escaneado.</small></p>
     </div>
   </footer>
 
+  <script>
+    // Ejercicios y lista de antes de salir: solo se guardan en este navegador
+    (function () {
+      var CLAVE = 'md-manual-nocturna-analogica';
+      var hechos = {};
+      try { hechos = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (e) { hechos = {}; }
+      function guarda() { try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (e) { /* sin almacenamiento: no pasa nada */ } }
+      document.querySelectorAll('.ejercicio').forEach(function (el) {
+        var id = 'e' + el.getAttribute('data-ej'), caja = el.querySelector('input');
+        caja.checked = !!hechos[id]; el.classList.toggle('hecho', caja.checked);
+        caja.addEventListener('change', function () { hechos[id] = caja.checked; el.classList.toggle('hecho', caja.checked); guarda(); });
+      });
+      document.querySelectorAll('#check li').forEach(function (li) {
+        var caja = li.querySelector('input'), id = caja.id;
+        caja.checked = !!hechos[id]; li.classList.toggle('hecho', caja.checked);
+        caja.addEventListener('change', function () { hechos[id] = caja.checked; li.classList.toggle('hecho', caja.checked); guarda(); });
+      });
+    })();
+
+    // ¿Qué cámara tienes?
+    (function () {
+      var C = {
+        manual: ['Manual', 'Controlas: velocidad, diafragma y el ISO del fotómetro.', 'Abre el diafragma, elige la velocidad según el movimiento y mide con cuidado lo que quieres que se vea. Apunta los ajustes de cada foto: cuando lleguen los escaneos, sabrás qué funcionó.'],
+        apertura: ['Prioridad a la apertura', 'Controlas: el diafragma. La cámara elige la velocidad.', 'Abre el diafragma al máximo y vigila la velocidad que elige: si baja de 1/30 s, apóyate en algo o busca más luz.'],
+        velocidad: ['Prioridad a la velocidad', 'Controlas: la velocidad. La cámara elige el diafragma.', 'Elige una velocidad segura para tu pulso (1/60 s para empezar) y comprueba que el objetivo puede abrir lo suficiente. Si la cámara avisa de falta de luz, busca una escena más iluminada.'],
+        compacta: ['Compacta automática', 'Controlas: normalmente el encuadre y el disparo, quizá el flash o algún modo.', 'Busca luz abundante y uniforme, sujeta firme con los codos pegados y evita sujetos rápidos. Acércate para que la luz que importa llene el encuadre.'],
+        flash: ['Compacta con flash automático', 'Controlas: poco. Puede que no deje apagar el flash.', 'Mira si tiene modo noche o paisaje. Si no, trabaja dentro del alcance del flash con sujetos cerca, sabiendo que el fondo quedará oscuro.']
+      };
+      var res = document.getElementById('cam-res'), bs = document.querySelectorAll('.camaras button');
+      bs.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var d = C[b.getAttribute('data-cam')];
+          bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          res.innerHTML = '<h3>' + d[0] + '</h3><p class="que">' + d[1] + '</p><p>' + d[2] + '</p>';
+          res.hidden = false;
+          try { localStorage.setItem('md-manual-nocturna-analogica-camara', b.getAttribute('data-cam')); } catch (e) {}
+        });
+      });
+      try { var g = localStorage.getItem('md-manual-nocturna-analogica-camara'); if (g) { var b = document.querySelector('.camaras [data-cam="' + g + '"]'); if (b) b.click(); } } catch (e) {}
+    })();
+  </script>
   <script src="/js/sesion.js"></script>
+  <script src="/js/hilo.js"></script>
+  <script src="/js/ejercicios-taller.js" data-taller="nocturna-analogica"></script>
+  <script src="/js/horas-luz.js"></script>
   <script src="/js/instalar.js" defer></script>
   <script defer src="/assets/sello.js?v=9748e2d4"></script>
 </body>
